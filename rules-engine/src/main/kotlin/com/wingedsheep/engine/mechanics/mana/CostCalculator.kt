@@ -20,6 +20,7 @@ import com.wingedsheep.sdk.core.ManaCost
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.core.ManaSymbol
 import com.wingedsheep.sdk.model.CardDefinition
+import com.wingedsheep.sdk.model.CardFace
 import com.wingedsheep.sdk.model.CharacteristicValue
 import com.wingedsheep.sdk.scripting.ChoiceSlot
 import com.wingedsheep.sdk.scripting.values.EntityNumericProperty
@@ -273,15 +274,16 @@ class CostCalculator(
         state: GameState,
         chosenTargets: List<EntityId> = emptyList(),
         fromZone: Zone? = null,
+        spellFace: CardFace? = null,
     ): Boolean {
         return when (target) {
             SpellCostTarget.SelfCast -> false
             is SpellCostTarget.YouCast -> {
                 val controller = sourceController(state, sourceId)
                 controller == casterId &&
-                    matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState)
+                    matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState, spellFace)
             }
-            is SpellCostTarget.AnyCaster -> matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState)
+            is SpellCostTarget.AnyCaster -> matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState, spellFace)
             is SpellCostTarget.AnyCasterTargeting ->
                 castTargetingMatches(state, sourceId, target.targetFilter, chosenTargets)
             is SpellCostTarget.OpponentsCastTargeting ->
@@ -292,7 +294,7 @@ class CostCalculator(
                 if (fromZone == null || fromZone !in target.zones) return false
                 val sourceController = sourceController(state, sourceId) ?: return false
                 if (sourceController == casterId) return false
-                matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState)
+                matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState, spellFace)
             }
             is SpellCostTarget.YouCastFromZones -> {
                 // Source must be controlled by the caster, the spell must be cast from one of the
@@ -300,7 +302,7 @@ class CostCalculator(
                 if (fromZone == null || fromZone !in target.zones) return false
                 val sourceController = sourceController(state, sourceId) ?: return false
                 if (sourceController != casterId) return false
-                matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState)
+                matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState, spellFace)
             }
             // FaceDown / Morph targets are spell-cast modifiers only when applied to a face-down cast.
             // calculateEffectiveCost is only called for face-up casts; face-down handling is in
@@ -1284,14 +1286,15 @@ class CostCalculator(
         filter: GameObjectFilter,
         sourceEntityId: EntityId? = null,
         state: GameState? = null,
-        projectedState: com.wingedsheep.engine.mechanics.layers.ProjectedState? = null
+        projectedState: com.wingedsheep.engine.mechanics.layers.ProjectedState? = null,
+        spellFace: CardFace? = null
     ): Boolean {
         if (filter.cardPredicates.isEmpty() && filter.anyOf.isEmpty()) return true
         // Conjunction over card predicates; OR lives inside a CardPredicate.Or.
-        if (!filter.cardPredicates.all { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState) }) return false
+        if (!filter.cardPredicates.all { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState, spellFace) }) return false
         // Recursive union (`or` infix): match if any branch matches.
         if (filter.anyOf.isNotEmpty()) {
-            return filter.anyOf.any { matchesCardDefinition(cardDef, it, sourceEntityId, state, projectedState) }
+            return filter.anyOf.any { matchesCardDefinition(cardDef, it, sourceEntityId, state, projectedState, spellFace) }
         }
         return true
     }
@@ -1301,9 +1304,13 @@ class CostCalculator(
         predicate: CardPredicate,
         sourceEntityId: EntityId? = null,
         state: GameState? = null,
-        projectedState: com.wingedsheep.engine.mechanics.layers.ProjectedState? = null
+        projectedState: com.wingedsheep.engine.mechanics.layers.ProjectedState? = null,
+        spellFace: CardFace? = null
     ): Boolean {
-        val typeLine = cardDef.typeLine
+        val typeLine = spellFace?.typeLine ?: cardDef.typeLine
+        val manaCost = spellFace?.manaCost ?: cardDef.manaCost
+        val colors = spellFace?.manaCost?.colors ?: cardDef.colors
+        val keywords = spellFace?.keywords ?: cardDef.keywords
         return when (predicate) {
             CardPredicate.IsCreature -> typeLine.isCreature
             CardPredicate.IsLand -> typeLine.isLand
@@ -1314,7 +1321,7 @@ class CostCalculator(
             CardPredicate.IsSorcery -> typeLine.isSorcery
             CardPredicate.HasAdventure -> cardDef.isAdventure
             CardPredicate.IsDoubleFaced -> cardDef.isDoubleFaced
-            CardPredicate.HasNoAbilities -> cardDef.oracleText.isBlank()
+            CardPredicate.HasNoAbilities -> (spellFace?.oracleText ?: cardDef.oracleText).isBlank()
             // Cost calculation has no resolution-time chosenValues. This predicate is only
             // meaningful inside effect pipelines (e.g. Winding Way), so fail closed here.
             is CardPredicate.HasCardTypeFromVariable -> false
@@ -1331,20 +1338,20 @@ class CostCalculator(
             CardPredicate.HasNonManaActivatedAbility -> cardDef.hasNonManaActivatedAbility
             CardPredicate.HasActivatedAbility -> cardDef.hasActivatedAbility
 
-            is CardPredicate.HasColor -> predicate.color in cardDef.colors
-            is CardPredicate.NotColor -> predicate.color !in cardDef.colors
+            is CardPredicate.HasColor -> predicate.color in colors
+            is CardPredicate.NotColor -> predicate.color !in colors
             // CostCalculator has no resolution-time chosen color; no static answer here.
             CardPredicate.HasChosenColor -> false
-            CardPredicate.IsColorless -> cardDef.colors.isEmpty()
-            CardPredicate.IsColored -> cardDef.colors.isNotEmpty()
-            CardPredicate.IsMulticolored -> cardDef.colors.size > 1
-            CardPredicate.IsMonocolored -> cardDef.colors.size == 1
+            CardPredicate.IsColorless -> colors.isEmpty()
+            CardPredicate.IsColored -> colors.isNotEmpty()
+            CardPredicate.IsMulticolored -> colors.size > 1
+            CardPredicate.IsMonocolored -> colors.size == 1
 
             is CardPredicate.HasSubtype -> typeLine.hasSubtype(predicate.subtype)
             is CardPredicate.NotSubtype -> !typeLine.hasSubtype(predicate.subtype)
             is CardPredicate.HasAnyOfSubtypes -> predicate.subtypes.any { typeLine.hasSubtype(it) }
             is CardPredicate.HasBasicLandType -> typeLine.hasSubtype(Subtype(predicate.landType))
-            is CardPredicate.NameEquals -> cardDef.name == predicate.name
+            is CardPredicate.NameEquals -> (spellFace?.name ?: cardDef.name) == predicate.name
             // Room-name distinctness is a resolution-time search filter, not a cost concern.
             CardPredicate.NameNotSharedWithControlledRoom -> false
             CardPredicate.NameNotSharedWithControlledToken -> false
@@ -1355,15 +1362,15 @@ class CostCalculator(
             is CardPredicate.OriginallyPrintedInSet ->
                 cardDef.setCode?.equals(predicate.setCode, ignoreCase = true) == true
 
-            is CardPredicate.HasKeyword -> predicate.keyword in cardDef.keywords
-            is CardPredicate.NotKeyword -> predicate.keyword !in cardDef.keywords
+            is CardPredicate.HasKeyword -> predicate.keyword in keywords
+            is CardPredicate.NotKeyword -> predicate.keyword !in keywords
 
-            is CardPredicate.ManaValueEquals -> cardDef.manaCost.cmc == predicate.value
-            is CardPredicate.ManaValueAtMost -> cardDef.manaCost.cmc <= predicate.max
+            is CardPredicate.ManaValueEquals -> manaCost.cmc == predicate.value
+            is CardPredicate.ManaValueAtMost -> manaCost.cmc <= predicate.max
             // CostCalculator has no chosen-number context; predicate has no static answer here.
             CardPredicate.ManaValueAtMostX -> false
             CardPredicate.ManaValueEqualsX -> false
-            is CardPredicate.ManaValueAtLeast -> cardDef.manaCost.cmc >= predicate.min
+            is CardPredicate.ManaValueAtLeast -> manaCost.cmc >= predicate.min
             // CostCalculator has no entity context; predicate has no static answer here.
             is CardPredicate.ManaValueAtMostEntity -> false
             is CardPredicate.ManaValueAtMostEntityManaSpent -> false
@@ -1377,11 +1384,11 @@ class CostCalculator(
             is CardPredicate.PowerLessThanEntity -> false
             // A printed card's power never exceeds its own base power statically (they're equal).
             CardPredicate.PowerGreaterThanBase -> false
-            CardPredicate.ManaValueIsEven -> cardDef.manaCost.cmc % 2 == 0
-            CardPredicate.ManaValueIsOdd -> cardDef.manaCost.cmc % 2 != 0
-            CardPredicate.HasXInManaCost -> cardDef.manaCost.hasX
+            CardPredicate.ManaValueIsEven -> manaCost.cmc % 2 == 0
+            CardPredicate.ManaValueIsOdd -> manaCost.cmc % 2 != 0
+            CardPredicate.HasXInManaCost -> manaCost.hasX
             is CardPredicate.ColoredManaSymbolsAtLeast ->
-                cardDef.manaCost.coloredSymbolCount(predicate.colors.toSet()) >= predicate.min
+                manaCost.coloredSymbolCount(predicate.colors.toSet()) >= predicate.min
 
             is CardPredicate.PowerEquals -> cardDef.creatureStats?.basePower == predicate.value
             // CostCalculator has no X context; predicate has no static answer here.
@@ -1420,7 +1427,7 @@ class CostCalculator(
 
             CardPredicate.SharesCreatureTypeWithSource -> {
                 if (sourceEntityId == null) return true
-                val spellSubtypes = cardDef.typeLine.subtypes
+                val spellSubtypes = typeLine.subtypes
                 if (spellSubtypes.isEmpty()) return false
                 val sourceSubtypes = if (projectedState != null) {
                     projectedState.getSubtypes(sourceEntityId)
@@ -1439,9 +1446,9 @@ class CostCalculator(
                 val chosenType = state.getEntity(sourceEntityId)
                     ?.chosenCreatureType()
                     ?: return false
-                val spellSubtypes = cardDef.typeLine.subtypes.map { it.value }
+                val spellSubtypes = typeLine.subtypes.map { it.value }
                 spellSubtypes.any { it.equals(chosenType, ignoreCase = true) } ||
-                    (com.wingedsheep.sdk.core.Keyword.CHANGELING in cardDef.keywords &&
+                    (com.wingedsheep.sdk.core.Keyword.CHANGELING in keywords &&
                         chosenType in Subtype.ALL_CREATURE_TYPES)
             }
             is CardPredicate.SharesCreatureTypeWith -> true
@@ -1461,7 +1468,7 @@ class CostCalculator(
                 val chosenColor = state.getEntity(sourceEntityId)
                     ?.chosenColor()
                     ?: return false
-                cardDef.colors.contains(chosenColor)
+                colors.contains(chosenColor)
             }
 
             is CardPredicate.HasSubtypeFromVariable -> true
@@ -1473,19 +1480,19 @@ class CostCalculator(
                 val chosenName = (state.getEntity(sourceEntityId)
                     ?.get<CastChoicesComponent>()?.chosen?.get(predicate.slot)
                     as? ChoiceValue.TextChoice)?.text ?: return false
-                cardDef.name.equals(chosenName, ignoreCase = true)
+                (spellFace?.name ?: cardDef.name).equals(chosenName, ignoreCase = true)
             }
             is CardPredicate.CardTypeEqualsChosenComponent -> {
                 if (sourceEntityId == null || state == null) return false
                 val chosenType = (state.getEntity(sourceEntityId)
                     ?.get<CastChoicesComponent>()?.chosen?.get(predicate.slot)
                     as? ChoiceValue.TextChoice)?.text ?: return false
-                cardDef.typeLine.cardTypes.any { it.displayName.equals(chosenType, ignoreCase = true) }
+                typeLine.cardTypes.any { it.displayName.equals(chosenType, ignoreCase = true) }
             }
 
-            is CardPredicate.And -> predicate.predicates.all { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState) }
-            is CardPredicate.Or -> predicate.predicates.any { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState) }
-            is CardPredicate.Not -> !matchesCardPredicate(cardDef, predicate.predicate, sourceEntityId, state, projectedState)
+            is CardPredicate.And -> predicate.predicates.all { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState, spellFace) }
+            is CardPredicate.Or -> predicate.predicates.any { matchesCardPredicate(cardDef, it, sourceEntityId, state, projectedState, spellFace) }
+            is CardPredicate.Not -> !matchesCardPredicate(cardDef, predicate.predicate, sourceEntityId, state, projectedState, spellFace)
 
             CardPredicate.IsActivatedOrTriggeredAbility -> false
             CardPredicate.IsTriggeredAbility -> false
@@ -1848,17 +1855,18 @@ class CostCalculator(
         alternativeCost: ManaCost,
         casterId: EntityId? = null,
         chosenTargets: List<EntityId> = emptyList(),
+        spellFace: CardFace? = null,
     ): ManaCost {
         var totalIncrease = 0
         var totalReduction = 0
         for ((sourceId, ability) in scanBattlefieldModifySpellCost(state)) {
             if (casterId != null) {
-                if (!targetMatchesSpell(ability.target, cardDef, casterId, sourceId, state, chosenTargets)) continue
+                if (!targetMatchesSpell(ability.target, cardDef, casterId, sourceId, state, chosenTargets, spellFace = spellFace)) continue
                 if (!gatingApplies(state, casterId, cardDef, ability)) continue
             } else {
                 // Legacy callers without a caster retain their existing global-tax behavior.
                 val target = ability.target as? SpellCostTarget.AnyCaster ?: continue
-                if (!matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState)) continue
+                if (!matchesCardDefinition(cardDef, target.filter, sourceId, state, state.projectedState, spellFace)) continue
             }
             when (val mod = ability.modification) {
                 is CostModification.IncreaseGeneric -> totalIncrease += mod.amount
@@ -1891,7 +1899,7 @@ class CostCalculator(
         // Stack-native targeting taxes also apply to alternative/free base costs.
         if (casterId != null) {
             for ((sourceId, ability) in scanStackModifySpellCost(state)) {
-                if (!targetMatchesSpell(ability.target, cardDef, casterId, sourceId, state, chosenTargets)) continue
+                if (!targetMatchesSpell(ability.target, cardDef, casterId, sourceId, state, chosenTargets, spellFace = spellFace)) continue
                 when (val mod = ability.modification) {
                     is CostModification.IncreaseGeneric -> totalIncrease += mod.amount
                     is CostModification.IncreaseGenericBy ->

@@ -3134,7 +3134,7 @@ class CastSpellEnumerator : ActionEnumerator {
 
         val cachedSources = context.availableManaSources
         val effectiveCost = context.costCalculator
-            .calculateEffectiveCostWithAlternativeBase(state, cardDef, face.manaCost, playerId)
+            .calculateEffectiveCostWithAlternativeBase(state, cardDef, face.manaCost, playerId, spellFace = face)
         if (!context.manaSolver.canPay(state, playerId, effectiveCost, precomputedSources = cachedSources)) return
 
         val autoTapPreview = if (context.skipAutoTapPreview) null else {
@@ -3350,7 +3350,7 @@ class CastSpellEnumerator : ActionEnumerator {
         if (!isInstantAdventure && !context.canPlaySorcerySpeed) return false
 
         val effectiveCost = context.costCalculator
-            .calculateEffectiveCostWithAlternativeBase(state, cardDef, face.manaCost, playerId)
+            .calculateEffectiveCostWithAlternativeBase(state, cardDef, face.manaCost, playerId, spellFace = face)
         val cachedSources = context.availableManaSources
         // Same payment context `CastSpellHandler.validatePayment` builds for this cast, so
         // conditional mana ("spend only to cast …") is judged identically on both sides and the

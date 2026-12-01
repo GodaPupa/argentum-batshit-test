@@ -1,0 +1,39 @@
+{
+  "schema": "manual-transmission/spell-face-development-checkpoint/v1",
+  "state": "DRAFT_NOT_FROZEN_QUALIFICATION_NOT_STARTED",
+  "predecessor": "8ba711c0395fedc59be5aff50c6034b3314a665c",
+  "created_utc": "2026-12-01T21:45:10.610Z",
+  "baseline": {
+    "class": "WoeCardsBatch12ScenarioTest",
+    "tests": 13,
+    "passed": 12,
+    "failed": 1,
+    "identity": "the Adventure half of an adventurer gets no discount — it is not a permanent spell",
+    "source": "9ae883029afe28e1969179b00343e2ebafc836e8"
+  },
+  "draft": {
+    "woe_class_tests": 13,
+    "woe_passed": 13,
+    "new_class_tests": 2,
+    "new_passed": 2,
+    "unfrozen": true
+  },
+  "toolchain": {
+    "jdk": "Temurin 21.0.13+9",
+    "gradle": "9.6.1",
+    "just": "1.59.0",
+    "locking": "existing gradle-locked semaphore with workspace conservative atomic hardlink shlock helper",
+    "formal_qualification_started": 0
+  },
+  "remaining": [
+    "selected-face gates including color and full identity nuances need review",
+    "permitted-zone, free-cast, alternative-cost and enumeration parity coverage",
+    "tax and instant/sorcery modifier regressions",
+    "normal and Surge composition and 14 mutation witnesses and controls",
+    "prospective inventory delta and exact bindings",
+    "successor source and verification freeze and receipt procedures",
+    "one authorized full hosted qualification"
+  ],
+  "historical_outcome": "FAILED_UNCHANGED",
+  "admitted": false
+}

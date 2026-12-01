@@ -1089,10 +1089,10 @@ class CastSpellHandler(
         val chosenTargetIds = action.targets.map { it.toEntityId() }
         var effectiveCost = if (playForFree) {
             if (cardDef != null) costCalculator.calculateEffectiveCostWithAlternativeBase(
-                state, cardDef, ManaCost.ZERO, action.playerId, chosenTargetIds
+                state, cardDef, ManaCost.ZERO, action.playerId, chosenTargetIds, spellFace = action.faceIndex?.let { cardDef.cardFaces.getOrNull(it) }
             ) else ManaCost.ZERO
         } else if (faceManaCostOverride != null && cardDef != null) {
-            costCalculator.calculateEffectiveCostWithAlternativeBase(state, cardDef, faceManaCostOverride, action.playerId, chosenTargetIds)
+            costCalculator.calculateEffectiveCostWithAlternativeBase(state, cardDef, faceManaCostOverride, action.playerId, chosenTargetIds, spellFace = action.faceIndex?.let { cardDef.cardFaces.getOrNull(it) })
         } else if (action.castForPrototype && !action.useAlternativeCost && cardDef != null) {
             val prototype = cardDef.keywordAbilities
                 .filterIsInstance<KeywordAbility.Prototype>()
@@ -2557,10 +2557,10 @@ class CastSpellHandler(
         val chosenTargetIdsForPayment = action.targets.map { it.toEntityId() }
         var effectiveCost = if (playForFreeInExecute) {
             if (cardDef != null) costCalculator.calculateEffectiveCostWithAlternativeBase(
-                currentState, cardDef, ManaCost.ZERO, action.playerId, chosenTargetIdsForPayment
+                currentState, cardDef, ManaCost.ZERO, action.playerId, chosenTargetIdsForPayment, spellFace = action.faceIndex?.let { cardDef.cardFaces.getOrNull(it) }
             ) else ManaCost.ZERO
         } else if (faceManaCostOverrideExecute != null && cardDef != null) {
-            costCalculator.calculateEffectiveCostWithAlternativeBase(currentState, cardDef, faceManaCostOverrideExecute, action.playerId, chosenTargetIdsForPayment)
+            costCalculator.calculateEffectiveCostWithAlternativeBase(currentState, cardDef, faceManaCostOverrideExecute, action.playerId, chosenTargetIdsForPayment, spellFace = action.faceIndex?.let { cardDef.cardFaces.getOrNull(it) })
         } else if (action.castForPrototype && !action.useAlternativeCost && cardDef != null) {
             val prototype = cardDef.keywordAbilities
                 .filterIsInstance<KeywordAbility.Prototype>()
