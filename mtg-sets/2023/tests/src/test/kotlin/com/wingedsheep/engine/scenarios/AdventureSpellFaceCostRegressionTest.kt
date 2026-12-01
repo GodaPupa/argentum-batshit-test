@@ -50,5 +50,31 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.resolveStack()
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
         }
+
+        test("a noncreature tax sees the Adventure face and preserves rejection state") {
+            fun gameWithPlains(count: Int) = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Thorn of Amethyst")
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)
+                .withLandsOnBattlefield(1, "Plains", count)
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val short = gameWithPlains(3)
+            val shortCard = short.findCardsInHand(1, "Threadbind Clique").first()
+            val shortBear = short.findPermanent("Grizzly Bears").shouldNotBeNull()
+            val before = short.state
+            short.execute(CastSpell(short.player1Id, shortCard, targets = listOf(ChosenTarget.Permanent(shortBear)), faceIndex = 0)).error shouldNotBe null
+            short.state shouldBe before
+            val full = gameWithPlains(4)
+            val fullCard = full.findCardsInHand(1, "Threadbind Clique").first()
+            val fullBear = full.findPermanent("Grizzly Bears").shouldNotBeNull()
+            full.execute(CastSpell(full.player1Id, fullCard, targets = listOf(ChosenTarget.Permanent(fullBear)), faceIndex = 0)).error shouldBe null
+            full.resolveStack()
+            full.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
     }
 }
