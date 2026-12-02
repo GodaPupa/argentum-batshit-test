@@ -1849,13 +1849,14 @@ class CastSpellHandler(
         cardDef: com.wingedsheep.sdk.model.CardDefinition,
         action: CastSpell
     ): List<AdditionalCost> {
-        if (action.chosenModes.isEmpty()) return cardDef.script.additionalCosts
-        val modalEffect = cardDef.script.spellEffect as? ModalEffect ?: return cardDef.script.additionalCosts
+        val script = action.faceIndex?.let { cardDef.cardFaces.getOrNull(it)?.script } ?: cardDef.script
+        if (action.chosenModes.isEmpty()) return script.additionalCosts
+        val modalEffect = script.spellEffect as? ModalEffect ?: return script.additionalCosts
 
         val perModeOverrides = action.chosenModes.mapNotNull { modeIndex ->
             modalEffect.modes.getOrNull(modeIndex)?.additionalCosts
         }
-        val base = if (perModeOverrides.isEmpty()) cardDef.script.additionalCosts else perModeOverrides.flatten()
+        val base = if (perModeOverrides.isEmpty()) script.additionalCosts else perModeOverrides.flatten()
         val escalate = EscalateCosts.additionalCostFor(modalEffect, action.chosenModes.size)
         return if (escalate == null) base else base + escalate
     }
