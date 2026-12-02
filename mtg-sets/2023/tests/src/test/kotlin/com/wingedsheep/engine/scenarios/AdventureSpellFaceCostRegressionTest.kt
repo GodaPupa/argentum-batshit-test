@@ -45,6 +45,16 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
                 )
             }
         })
+        cardRegistry.register(card("Test Creature Only Free Cast Permission") {
+            manaCost = "{0}"
+            typeLine = "Enchantment"
+            staticAbility {
+                ability = MayCastWithoutPayingManaCost(
+                    controllerOnly = true,
+                    spellFilter = GameObjectFilter.Creature,
+                )
+            }
+        })
         test("short Adventure cast preserves the complete game state") {
             val game = scenario()
                 .withPlayers("Player1", "Player2")
@@ -223,6 +233,28 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldBe null
             game.resolveStack()
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
+
+        test("creature filtered free permission does not authorize the Adventure") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Test Creature Only Free Cast Permission")
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val card = game.findCardsInHand(1, "Threadbind Clique").first()
+            val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            game.getLegalActions(1).none {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && cast.useWithoutPayingManaCost && it.isAffordable
+            } shouldBe true
+            val before = game.state
+            game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
+            game.state shouldBe before
         }
 
         test("once per turn face-filtered free permission is consumed") {
