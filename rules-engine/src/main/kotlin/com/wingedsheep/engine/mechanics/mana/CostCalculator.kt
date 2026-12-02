@@ -1320,6 +1320,15 @@ class CostCalculator(
         val manaCost = spellFace?.manaCost ?: cardDef.manaCost
         val colors = spellFace?.manaCost?.colors ?: cardDef.colors
         val keywords = spellFace?.keywords ?: cardDef.keywords
+        // A noncreature spell face has no power or toughness. Do not use the
+        // creature card's stats when deciding whether a spell modifier applies.
+        if (spellFace != null && !typeLine.isCreature && when (predicate) {
+                is CardPredicate.PowerEquals, is CardPredicate.PowerAtMost, is CardPredicate.PowerAtLeast,
+                is CardPredicate.ToughnessEquals, is CardPredicate.ToughnessAtMost, is CardPredicate.ToughnessAtLeast,
+                is CardPredicate.PowerOrToughnessAtLeast, is CardPredicate.PowerOrToughnessAtMost,
+                is CardPredicate.TotalPowerAndToughnessAtMost, CardPredicate.ToughnessGreaterThanPower -> true
+                else -> false
+            }) return false
         return when (predicate) {
             CardPredicate.IsCreature -> typeLine.isCreature
             CardPredicate.IsLand -> typeLine.isLand

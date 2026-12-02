@@ -174,9 +174,10 @@ def audit_all(evidence):
     require(len(lint_names)==len(lint_rows)==8 and not (set(lint_rows)&set(ordinary)),'lint exact eight additive ordinary identities')
     ordinary.update(lint_rows)
     require(sum(ordinary.values())==19429 and sum(baseline['ordinary']['skips'].values())==43,'lint compatibility inventory count drift')
-    # Successor: retain all baseline identities and add only the sixteen frozen regressions.
+    # Successor: retain all baseline identities and add only the seventeen frozen regressions.
     spell_face_names=(
         'short Adventure cast preserves the complete game state',
+        'power based reduction does not match a noncreature Adventure face',
         'full price Adventure cast resolves with Beluna present',
         'instant reduction makes the Adventure affordable in enumeration and execution',
         'graveyard Adventure permission uses the sorcery face for reduction',
@@ -194,9 +195,9 @@ def audit_all(evidence):
         'instant filtered free-cast rider is consumed by an Adventure',
     )
     spell_face_rows=Counter({'mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'+name:1 for name in spell_face_names})
-    require(len(spell_face_names)==len(spell_face_rows)==16 and not (set(spell_face_rows)&set(ordinary)),'spell-face exact additive ordinary identities')
+    require(len(spell_face_names)==len(spell_face_rows)==17 and not (set(spell_face_rows)&set(ordinary)),'spell-face exact additive ordinary identities')
     ordinary.update(spell_face_rows)
-    require(sum(ordinary.values())==19445 and sum(baseline['ordinary']['skips'].values())==43,'spell-face ordinary inventory count drift')
+    require(sum(ordinary.values())==19446 and sum(baseline['ordinary']['skips'].values())==43,'spell-face ordinary inventory count drift')
     result['cards']=check_rows(e/'cards',cards,baseline['cards']['skips'])
     result['ordinary']=check_rows(e/'ordinary',ordinary,baseline['ordinary']['skips'])
     contract=read(P.parent/'final-compatibility-inventory-r1-20261027'/'CLIENT64_CONTRACT.json')
