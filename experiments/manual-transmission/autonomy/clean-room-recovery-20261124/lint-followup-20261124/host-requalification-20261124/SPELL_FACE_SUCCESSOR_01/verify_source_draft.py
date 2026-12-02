@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import subprocess
 import sys
 
@@ -22,6 +23,7 @@ ENUMERATOR = 'rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/e
 TEST = 'mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt'
 ADDED = {CONTEXT, ENUMERATOR, TEST}
 DRAFT_CHANGED = {COST, HANDLER, FROM_ZONE, AUDIT}
+INVENTORY = NAMESPACE + '/SPELL_FACE_SUCCESSOR_01/PROSPECTIVE_ORDINARY_INVENTORY_DRAFT_02.json'
 
 
 def git(*args):
@@ -57,6 +59,32 @@ def validate_pins(old, new, read):
             'ordinary inventory contract')
 
 
+def validate_inventory(manifest, test_bytes, audit_bytes, historical_audit):
+    text = test_bytes.decode('utf-8')
+    names = re.findall(r'^\s*test\("([^\"]+)"\)', text, re.M)
+    require(len(names) == len(set(names)) == 17, 'exact distinct new test names')
+    prefix = 'mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'
+    require(manifest['state'] == 'DRAFT_NOT_FROZEN' and manifest['identities'] == [prefix + n for n in names],
+            'exact prospective test identities')
+    require(manifest['baseline_total'] == 19429 and manifest['baseline_historical_skips'] == 43 and
+            manifest['additive_total'] == 17 and manifest['successor_total'] == 19446 and
+            manifest['added_skips'] == 0 and manifest['test_sha256'] == hashlib.sha256(test_bytes).hexdigest(),
+            'prospective inventory and test bytes')
+    start = b'    # Successor: retain all baseline identities and add only the seventeen frozen regressions.\n'
+    end = b"    require(sum(ordinary.values())==19446 and sum(baseline['ordinary']['skips'].values())==43,'spell-face ordinary inventory count drift')\n"
+    require(audit_bytes.count(start) == audit_bytes.count(end) == 1, 'one bounded audit addition')
+    before, tail = audit_bytes.split(start)
+    addition, after = tail.split(end)
+    require(before + after == historical_audit, 'all historical audit bytes preserved')
+    rows = ["    spell_face_names=("] + ['        ' + repr(n) + ',' for n in names] + [
+        '    )',
+        "    spell_face_rows=Counter({'mtg-sets/2023/tests\\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\\t'+name:1 for name in spell_face_names})",
+        "    require(len(spell_face_names)==len(spell_face_rows)==17 and not (set(spell_face_rows)&set(ordinary)),'spell-face exact additive ordinary identities')",
+        '    ordinary.update(spell_face_rows)',
+    ]
+    require(addition.decode('utf-8') == '\n'.join(rows) + '\n', 'exact audit identities and checks')
+
+
 def validate_source(source):
     git('merge-base', '--is-ancestor', BASE, source)
     require(raw(source, AUTHORITY) == raw(BASE, AUTHORITY), 'original successor grant')
@@ -66,6 +94,8 @@ def validate_source(source):
     old = json.loads(raw(PREDECESSOR, PINS))
     new = json.loads(raw(source, PINS))
     validate_pins(old, new, lambda path: raw(source, path))
+    validate_inventory(json.loads(raw(source, INVENTORY)), raw(source, TEST), raw(source, AUDIT),
+                       raw(PREDECESSOR, AUDIT))
     return old, new
 
 
