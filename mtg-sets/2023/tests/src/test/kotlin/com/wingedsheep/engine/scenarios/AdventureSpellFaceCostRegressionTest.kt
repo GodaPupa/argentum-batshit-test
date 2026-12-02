@@ -2,6 +2,7 @@ package com.wingedsheep.engine.scenarios
 
 import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.engine.state.components.identity.PlayWithoutPayingCostComponent
 import com.wingedsheep.engine.support.ScenarioTestBase
 import com.wingedsheep.engine.support.GameTestDriver
 import com.wingedsheep.engine.support.TestCards
@@ -141,6 +142,31 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe true
             driver.bothPass()
             driver.getExileCardNames(you).contains("Mosswood Dreadknight") shouldBe true
+        }
+
+        test("free graveyard Adventure enumeration includes a noncreature tax") {
+            val driver = GameTestDriver()
+            driver.registerCards(TestCards.all)
+            driver.initMirrorMatch(Deck.of("Forest" to 40), skipMulligans = true, startingPlayer = 0)
+            driver.passPriorityUntil(Step.PRECOMBAT_MAIN)
+            val you = driver.player1
+            driver.putPermanentOnBattlefield(you, "Thorn of Amethyst")
+            val knight = driver.putCreatureOnBattlefield(you, "Mosswood Dreadknight")
+            val bolt = driver.putCardInHand(you, "Lightning Bolt")
+            driver.giveMana(you, Color.RED, 1)
+            driver.giveColorlessMana(you, 1)
+            driver.castSpell(you, bolt, listOf(knight)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.bothPass()
+            driver.addComponent(knight, PlayWithoutPayingCostComponent(you))
+            driver.legalActions(you).any {
+                it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
+            } shouldBe false
+            driver.giveColorlessMana(you, 1)
+            driver.legalActions(you).any {
+                it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
+            } shouldBe true
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe true
         }
 
         test("Beluna discounts the creature face cast after its Adventure") {

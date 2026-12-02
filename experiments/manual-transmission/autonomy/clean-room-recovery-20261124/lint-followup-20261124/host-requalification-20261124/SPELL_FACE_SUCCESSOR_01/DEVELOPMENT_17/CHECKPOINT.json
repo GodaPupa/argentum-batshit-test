@@ -1,0 +1,14 @@
+{
+  "schema": "manual-transmission/spell-face-development-checkpoint/v1",
+  "state": "FOCUSED_TEST_PASS_SUCCESSOR_NOT_FROZEN",
+  "test_class": "AdventureSpellFaceCostRegressionTest",
+  "tests": 15,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "prior_probe": "14 passed, 1 failed: free graveyard Adventure offered without mana for noncreature tax",
+  "change": "Permitted-zone free casts calculate chosen-face modifiers against a zero mana base and require resulting mana to be affordable",
+  "remaining": "Alternative-cost parity, additional-cost cases, successor integrity and frozen qualification",
+  "formal_qualification_started": 0,
+  "mutation_audits": "NOT_RUN"
+}

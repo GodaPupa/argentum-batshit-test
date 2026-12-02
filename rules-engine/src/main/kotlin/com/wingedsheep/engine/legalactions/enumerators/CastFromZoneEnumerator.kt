@@ -514,7 +514,13 @@ class CastFromZoneEnumerator : ActionEnumerator {
                     // cost increase) is not part of what it replaces, so it still applies on top.
                     val runtimeFixedAltCost = container.get<PlayWithFixedAlternativeManaCostComponent>()
                         ?.takeIf { it.controllerId == playerId }
-                    val baseCost = if (!playForFree && runtimeFixedAltCost != null) {
+                    val baseCost = if (playForFree && cardDef != null) {
+                        context.costCalculator.calculateEffectiveCostWithAlternativeBase(
+                            state, cardDef, ManaCost.ZERO, playerId, spellFace = prepareFace
+                        )
+                    } else if (playForFree) {
+                        ManaCost.ZERO
+                    } else if (runtimeFixedAltCost != null) {
                         runtimeFixedAltCost.fixedCost
                     } else {
                         baseEffectiveCost
@@ -532,7 +538,7 @@ class CastFromZoneEnumerator : ActionEnumerator {
                     if (!playForFree && runtimeCostIncrease != null) {
                         effectiveCost = effectiveCost + ManaCost.parse("{${runtimeCostIncrease.amount}}")
                     }
-                    val costString = if (playForFree) "{0}" else effectiveCost.toString()
+                    val costString = effectiveCost.toString()
                     // Hama, the Bloodbender: the fixed alternative cost is a *waterbend* cost, so its
                     // whole generic can be paid by tapping artifacts/creatures. Fold the tap help into
                     // affordability (CR 701.67); the tap metadata is attached to the emitted actions
@@ -543,8 +549,7 @@ class CastFromZoneEnumerator : ActionEnumerator {
                         isFromExile = sourceZoneLabel == "EXILE",
                         isFromHand = false
                     )
-                    val canAfford = playForFree ||
-                        context.manaSolver.canPay(
+                    val canAfford = context.manaSolver.canPay(
                             state, playerId, effectiveCost,
                             precomputedSources = context.availableManaSources, spellContext = spellContext
                         ) ||
