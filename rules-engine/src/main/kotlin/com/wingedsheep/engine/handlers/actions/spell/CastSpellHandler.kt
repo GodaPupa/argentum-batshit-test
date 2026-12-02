@@ -1326,7 +1326,12 @@ class CastSpellHandler(
                 ?.get<PlayWithFixedAlternativeManaCostComponent>()
                 ?.takeIf { it.controllerId == action.playerId }
             if (fixedAltCost != null) {
-                effectiveCost = fixedAltCost.fixedCost
+                effectiveCost = if (cardDef != null && action.faceIndex != null) {
+                    costCalculator.calculateEffectiveCostWithAlternativeBase(
+                        state, cardDef, fixedAltCost.fixedCost, action.playerId, chosenTargetIds,
+                        spellFace = cardDef.cardFaces.getOrNull(action.faceIndex)
+                    )
+                } else fixedAltCost.fixedCost
             }
             // Apply runtime mana tax from exile permissions (e.g., Soul Partition) on top of
             // whichever base applies (printed cost, or the fixed alternative above).
@@ -2783,7 +2788,12 @@ class CastSpellHandler(
                 ?.get<PlayWithFixedAlternativeManaCostComponent>()
                 ?.takeIf { it.controllerId == action.playerId }
             if (fixedAltCost != null) {
-                effectiveCost = fixedAltCost.fixedCost
+                effectiveCost = if (cardDef != null && action.faceIndex != null) {
+                    costCalculator.calculateEffectiveCostWithAlternativeBase(
+                        currentState, cardDef, fixedAltCost.fixedCost, action.playerId, chosenTargetIdsForPayment,
+                        spellFace = cardDef.cardFaces.getOrNull(action.faceIndex)
+                    )
+                } else fixedAltCost.fixedCost
             }
             // Apply runtime mana tax from exile permissions (e.g., Soul Partition) on top.
             val runtimeCostIncrease = currentState.getEntity(action.cardId)

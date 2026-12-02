@@ -521,7 +521,11 @@ class CastFromZoneEnumerator : ActionEnumerator {
                     } else if (playForFree) {
                         ManaCost.ZERO
                     } else if (runtimeFixedAltCost != null) {
-                        runtimeFixedAltCost.fixedCost
+                        if (cardDef != null && prepareFace != null) {
+                            context.costCalculator.calculateEffectiveCostWithAlternativeBase(
+                                state, cardDef, runtimeFixedAltCost.fixedCost, playerId, spellFace = prepareFace
+                            )
+                        } else runtimeFixedAltCost.fixedCost
                     } else {
                         baseEffectiveCost
                     }

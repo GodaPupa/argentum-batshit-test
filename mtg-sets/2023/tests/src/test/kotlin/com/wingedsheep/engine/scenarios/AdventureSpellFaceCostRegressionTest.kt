@@ -3,10 +3,12 @@ package com.wingedsheep.engine.scenarios
 import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.state.components.identity.PlayWithoutPayingCostComponent
+import com.wingedsheep.engine.state.components.identity.PlayWithFixedAlternativeManaCostComponent
 import com.wingedsheep.engine.support.ScenarioTestBase
 import com.wingedsheep.engine.support.GameTestDriver
 import com.wingedsheep.engine.support.TestCards
 import com.wingedsheep.sdk.core.Color
+import com.wingedsheep.sdk.core.ManaCost
 import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.dsl.Effects
@@ -162,6 +164,32 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
             } shouldBe false
+            driver.giveColorlessMana(you, 1)
+            driver.legalActions(you).any {
+                it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
+            } shouldBe true
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe true
+        }
+
+        test("graveyard Adventure fixed alternative cost includes a noncreature tax") {
+            val driver = GameTestDriver()
+            driver.registerCards(TestCards.all)
+            driver.initMirrorMatch(Deck.of("Forest" to 40), skipMulligans = true, startingPlayer = 0)
+            driver.passPriorityUntil(Step.PRECOMBAT_MAIN)
+            val you = driver.player1
+            driver.putPermanentOnBattlefield(you, "Thorn of Amethyst")
+            val knight = driver.putCreatureOnBattlefield(you, "Mosswood Dreadknight")
+            val bolt = driver.putCardInHand(you, "Lightning Bolt")
+            driver.giveMana(you, Color.RED, 1)
+            driver.giveColorlessMana(you, 1)
+            driver.castSpell(you, bolt, listOf(knight)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.bothPass()
+            driver.addComponent(knight, PlayWithFixedAlternativeManaCostComponent(you, ManaCost.ZERO))
+            driver.legalActions(you).any {
+                it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
+            } shouldBe false
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe false
             driver.giveColorlessMana(you, 1)
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
