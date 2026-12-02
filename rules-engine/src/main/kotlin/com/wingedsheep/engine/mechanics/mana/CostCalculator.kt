@@ -1281,6 +1281,15 @@ class CostCalculator(
      * @param state The current game state (for source-relative predicates)
      * @param projectedState The projected state (for source-relative predicates using projected types)
      */
+    /** Match an explicitly selected spell face while retaining whole-card identity. */
+    fun matchesSelectedSpellFace(
+        state: GameState,
+        cardDef: CardDefinition,
+        spellFace: CardFace,
+        filter: GameObjectFilter,
+        sourceEntityId: EntityId?,
+    ): Boolean = matchesCardDefinition(cardDef, filter, sourceEntityId, state, state.projectedState, spellFace)
+
     private fun matchesCardDefinition(
         cardDef: CardDefinition,
         filter: GameObjectFilter,

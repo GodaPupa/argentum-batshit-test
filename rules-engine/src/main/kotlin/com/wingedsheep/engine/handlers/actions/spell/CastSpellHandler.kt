@@ -4511,9 +4511,16 @@ class CastSpellHandler(
                     controllerId = action.playerId,
                     sourceId = pending.sourceId
                 )
-                predicateEvaluator.matches(
-                    currentCastState, currentCastState.projectedState, action.cardId, pending.spellFilter, freeCastEvalContext
-                )
+                val selectedFace = action.faceIndex?.let { cardDef?.cardFaces?.getOrNull(it) }
+                if (selectedFace != null && cardDef != null) {
+                    costCalculator.matchesSelectedSpellFace(
+                        currentCastState, cardDef, selectedFace, pending.spellFilter, pending.sourceId
+                    )
+                } else {
+                    predicateEvaluator.matches(
+                        currentCastState, currentCastState.projectedState, action.cardId, pending.spellFilter, freeCastEvalContext
+                    )
+                }
             }
             if (matchingFreeCastRiders.isNotEmpty()) {
                 currentCastState = currentCastState.copy(

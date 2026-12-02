@@ -8,6 +8,7 @@ import com.wingedsheep.engine.support.TestCards
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.dsl.card
+import com.wingedsheep.sdk.dsl.Effects
 import com.wingedsheep.sdk.scripting.MayCastWithoutPayingManaCost
 import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.core.Phase
@@ -227,6 +228,29 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             val before = game.state
             game.execute(CastSpell(game.player1Id, second, targets = listOf(ChosenTarget.Permanent(giant)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
             game.state shouldBe before
+        }
+
+        test("instant filtered free-cast rider is consumed by an Adventure") {
+            val ritual = card("Test Adventure Free Rider") {
+                manaCost = "{G}"
+                typeLine = "Sorcery"
+                spell { effect = Effects.GrantNextSpellFreeCast(GameObjectFilter.InstantOrSorcery) }
+            }
+            val driver = GameTestDriver()
+            driver.registerCards(TestCards.all + listOf(ritual))
+            driver.initMirrorMatch(Deck.of("Forest" to 40), skipMulligans = true, startingPlayer = 0)
+            driver.passPriorityUntil(Step.PRECOMBAT_MAIN)
+            val you = driver.player1
+            driver.giveMana(you, Color.GREEN, 1)
+            val ritualId = driver.putCardInHand(you, "Test Adventure Free Rider")
+            driver.castSpell(you, ritualId).isSuccess shouldBe true
+            driver.bothPass()
+            driver.state.pendingFreeCastSpells.size shouldBe 1
+            val bear = driver.putCreatureOnBattlefield(driver.player2, "Grizzly Bears")
+            driver.tapPermanent(bear)
+            val card = driver.putCardInHand(you, "Threadbind Clique")
+            driver.submit(CastSpell(you, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).isSuccess shouldBe true
+            driver.state.pendingFreeCastSpells.size shouldBe 0
         }
     }
 }
