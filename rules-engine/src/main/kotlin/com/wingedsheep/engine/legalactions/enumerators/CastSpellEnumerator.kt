@@ -3398,7 +3398,10 @@ class CastSpellEnumerator : ActionEnumerator {
             }
         }
         val canAfford = context.manaSolver
-            .canPay(state, playerId, effectiveCost, precomputedSources = cachedSources, spellContext = spellContext)
+            .canPay(state, playerId, effectiveCost, precomputedSources = cachedSources, spellContext = spellContext) &&
+            faceAdditionalCosts.size <= 1 && faceAdditionalCosts.all {
+                canPayAdditionalCostForAlternative(context, state, playerId, cardId, it)
+            }
         if (!canAfford) {
             // Secondary face is unaffordable. If the primary face is affordable, still surface
             // this face as a grayed-out option so the drag-to-play menu presents both and the
@@ -3418,6 +3421,9 @@ class CastSpellEnumerator : ActionEnumerator {
         }
 
         val targetReqs = face.script.targetRequirements
+        val faceAdditionalCostInfo = faceAdditionalCosts.firstNotNullOfOrNull {
+            additionalCostInfoForAlternative(context, state, playerId, cardId, it)
+        }
         val autoTapPreview = if (context.skipAutoTapPreview) null else {
             context.manaSolver
                 .solve(state, playerId, effectiveCost, precomputedSources = cachedSources)
@@ -3448,6 +3454,7 @@ class CastSpellEnumerator : ActionEnumerator {
                     action = CastSpell(playerId, cardId, faceIndex = 0),
                     hasXCost = hasXCost,
                     maxAffordableX = maxAffordableX,
+                    additionalCostInfo = faceAdditionalCostInfo,
                     manaCostString = manaCostString,
                     autoTapPreview = autoTapPreview,
                 )
@@ -3476,6 +3483,7 @@ class CastSpellEnumerator : ActionEnumerator {
                 xConstrainsTargetCount = firstInfo.xConstrainsCount,
                 hasXCost = hasXCost,
                 maxAffordableX = maxAffordableX,
+                additionalCostInfo = faceAdditionalCostInfo,
                 manaCostString = manaCostString,
                 autoTapPreview = autoTapPreview,
             )

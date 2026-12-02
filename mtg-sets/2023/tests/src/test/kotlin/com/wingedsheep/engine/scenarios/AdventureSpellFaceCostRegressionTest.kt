@@ -232,6 +232,34 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.state shouldBe before
         }
 
+        test("paid Adventure enumeration requires and offers the selected face sacrifice") {
+            fun gameWithCreature(creature: Boolean): TestGame {
+                val builder = scenario()
+                    .withPlayers("Player1", "Player2")
+                    .withCardInHand(1, "My Precious")
+                    .withLandsOnBattlefield(1, "Swamp", 2)
+                    .withCardInLibrary(1, "Forest")
+                    .withCardInLibrary(2, "Forest")
+                    .withActivePlayer(1)
+                    .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                if (creature) builder.withCardOnBattlefield(1, "Grizzly Bears")
+                return builder.build()
+            }
+            val without = gameWithCreature(false)
+            val noCard = without.findCardsInHand(1, "My Precious").first()
+            without.getLegalActions(1).any {
+                val cast = it.action as? CastSpell
+                cast?.cardId == noCard && cast.faceIndex == 0 && !cast.useWithoutPayingManaCost && it.isAffordable
+            } shouldBe false
+            val with = gameWithCreature(true)
+            val card = with.findCardsInHand(1, "My Precious").first()
+            val offered = with.getLegalActions(1).firstOrNull {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && !cast.useWithoutPayingManaCost && it.isAffordable
+            }.shouldNotBeNull()
+            offered.additionalCostInfo.shouldNotBeNull()
+        }
+
         test("free Adventure cast pays its selected face sacrifice") {
             val game = scenario()
                 .withPlayers("Player1", "Player2")
