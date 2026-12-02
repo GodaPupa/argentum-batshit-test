@@ -188,13 +188,14 @@ class EnumerationContext(
      */
     fun freeCastPermissionFor(
         cardId: EntityId,
-        castFromZone: com.wingedsheep.sdk.core.Zone = com.wingedsheep.sdk.core.Zone.HAND
+        castFromZone: com.wingedsheep.sdk.core.Zone = com.wingedsheep.sdk.core.Zone.HAND,
+        spellFace: com.wingedsheep.sdk.model.CardFace? = null
     ): Boolean {
         val cardDef = state.getEntity(cardId)
             ?.get<com.wingedsheep.engine.state.components.identity.CardComponent>()
             ?.let { cardRegistry.getCard(it.cardDefinitionId) }
             ?: return costCalculator.hasFreeCastPermission(state, playerId, null, castFromZone)
-        return costCalculator.hasFreeCastPermission(state, playerId, cardDef, castFromZone)
+        return costCalculator.hasFreeCastPermission(state, playerId, cardDef, castFromZone, spellFace)
     }
 
     // Alternative casting costs from battlefield permanents (e.g., Jodah's WUBRG, or Conspiracy

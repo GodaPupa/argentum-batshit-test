@@ -9,6 +9,7 @@ import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.scripting.MayCastWithoutPayingManaCost
+import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.core.Phase
 import com.wingedsheep.sdk.core.Step
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -21,6 +22,16 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             manaCost = "{0}"
             typeLine = "Enchantment"
             staticAbility { ability = MayCastWithoutPayingManaCost(controllerOnly = true) }
+        })
+        cardRegistry.register(card("Test Instant Sorcery Free Cast Permission") {
+            manaCost = "{0}"
+            typeLine = "Enchantment"
+            staticAbility {
+                ability = MayCastWithoutPayingManaCost(
+                    controllerOnly = true,
+                    spellFilter = GameObjectFilter.InstantOrSorcery,
+                )
+            }
         })
         test("short Adventure cast preserves the complete game state") {
             val game = scenario()
@@ -139,6 +150,30 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             val game = scenario()
                 .withPlayers("Player1", "Player2")
                 .withCardOnBattlefield(1, "Test Adventure Free Cast Permission")
+                .withCardOnBattlefield(1, "Thorn of Amethyst")
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)
+                .withLandsOnBattlefield(1, "Plains", 1)
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val card = game.findCardsInHand(1, "Threadbind Clique").first()
+            val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            game.getLegalActions(1).any {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && cast.useWithoutPayingManaCost && it.isAffordable
+            } shouldBe true
+            game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldBe null
+            game.resolveStack()
+            game.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
+
+        test("instant filtered free cast permission sees the Adventure face") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Test Instant Sorcery Free Cast Permission")
                 .withCardOnBattlefield(1, "Thorn of Amethyst")
                 .withCardInHand(1, "Threadbind Clique")
                 .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)

@@ -1668,12 +1668,13 @@ class CostCalculator(
         state: GameState,
         casterId: EntityId,
         spellCardDef: CardDefinition? = null,
-        castFromZone: com.wingedsheep.sdk.core.Zone? = null
+        castFromZone: com.wingedsheep.sdk.core.Zone? = null,
+        spellFace: CardFace? = null
     ): Boolean {
         // A state-held "the next matching spell you cast this turn can be cast without paying its
         // mana cost" rider (World War Hulk I) is checked first: it isn't tied to a battlefield
         // source and isn't restricted to a cast zone, so none of the per-source gates below apply.
-        if (hasFreeCastRider(state, casterId, spellCardDef)) return true
+        if (hasFreeCastRider(state, casterId, spellCardDef, spellFace)) return true
         for (entityId in state.getBattlefield()) {
             val container = state.getEntity(entityId) ?: continue
             val card = container.get<CardComponent>() ?: continue
@@ -1704,12 +1705,12 @@ class CostCalculator(
                 // hand (a generic "does any free-cast source exist?" probe) a filtered source still
                 // counts, since some castable spell may match.
                 if (spellCardDef != null && ability.spellFilter != GameObjectFilter.Any &&
-                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState)
+                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState, spellFace)
                 ) continue
                 return true
             }
         }
-        return hasEmblemFreeCastPermission(state, casterId, spellCardDef, castFromZone)
+        return hasEmblemFreeCastPermission(state, casterId, spellCardDef, castFromZone, spellFace)
     }
 
     /**
@@ -1738,7 +1739,8 @@ class CostCalculator(
     private fun hasFreeCastRider(
         state: GameState,
         casterId: EntityId,
-        spellCardDef: CardDefinition?
+        spellCardDef: CardDefinition?,
+        spellFace: CardFace? = null
     ): Boolean = state.pendingFreeCastSpells.any { rider ->
         rider.controllerId == casterId &&
             (
@@ -1749,7 +1751,8 @@ class CostCalculator(
                         rider.spellFilter,
                         rider.sourceId,
                         state,
-                        state.projectedState
+                        state.projectedState,
+                        spellFace
                     )
             )
     }
@@ -1769,7 +1772,8 @@ class CostCalculator(
         state: GameState,
         casterId: EntityId,
         spellCardDef: CardDefinition?,
-        castFromZone: com.wingedsheep.sdk.core.Zone?
+        castFromZone: com.wingedsheep.sdk.core.Zone?,
+        spellFace: CardFace? = null
     ): Boolean {
         for ((entityId, container) in state.entities) {
             val statics = container
@@ -1784,7 +1788,7 @@ class CostCalculator(
                 if (ability.fromExileOnly && castFromZone != com.wingedsheep.sdk.core.Zone.EXILE) continue
                 if (ability.controllerOnly && emblemController != casterId) continue
                 if (spellCardDef != null && ability.spellFilter != GameObjectFilter.Any &&
-                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState)
+                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState, spellFace)
                 ) continue
                 return true
             }
@@ -1803,14 +1807,15 @@ class CostCalculator(
         state: GameState,
         casterId: EntityId,
         spellCardDef: CardDefinition?,
-        castFromZone: com.wingedsheep.sdk.core.Zone? = null
+        castFromZone: com.wingedsheep.sdk.core.Zone? = null,
+        spellFace: CardFace? = null
     ): EntityId? {
         // An emblem's permission is always unlimited, so it covers this cast on its own and no
         // battlefield once-per-turn use should be consumed.
-        if (hasEmblemFreeCastPermission(state, casterId, spellCardDef, castFromZone)) return null
+        if (hasEmblemFreeCastPermission(state, casterId, spellCardDef, castFromZone, spellFace)) return null
         // Same for a pending "next spell you cast" rider — it pays for this cast and is itself
         // consumed by the cast, so a Zaffai-style once-per-turn use must not be burned as well.
-        if (hasFreeCastRider(state, casterId, spellCardDef)) return null
+        if (hasFreeCastRider(state, casterId, spellCardDef, spellFace)) return null
         var oncePerTurnCandidate: EntityId? = null
         for (entityId in state.getBattlefield()) {
             val container = state.getEntity(entityId) ?: continue
@@ -1827,7 +1832,7 @@ class CostCalculator(
                     if (controllerId != casterId) continue
                 }
                 if (spellCardDef != null && ability.spellFilter != GameObjectFilter.Any &&
-                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState)
+                    !matchesCardDefinition(spellCardDef, ability.spellFilter, entityId, state, state.projectedState, spellFace)
                 ) continue
                 if (ability.oncePerTurn) {
                     if (!state.isActiveTurnFor(casterId)) continue

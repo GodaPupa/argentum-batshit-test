@@ -755,7 +755,7 @@ class CastSpellHandler(
             }
             // Pass the spell's origin zone so a `fromExileOnly` source (Warped Space) validates an
             // exile cast while staying withheld from hand casts.
-            if (!costCalculator.hasFreeCastPermission(state, action.playerId, cardDef, castSourceZone(state, action.cardId))) {
+            if (!costCalculator.hasFreeCastPermission(state, action.playerId, cardDef, castSourceZone(state, action.cardId), action.faceIndex?.let { cardDef?.cardFaces?.getOrNull(it) })) {
                 return "'Without paying its mana cost' is not available (gate closed or no source on the battlefield)"
             }
         }
@@ -4148,7 +4148,7 @@ class CastSpellHandler(
             // left it for the stack — so a `fromExileOnly` source (Warped Space) is only consumed
             // for an actual exile cast.
             val castFromZone = castSourceZone(state, action.cardId)
-            val onceSource = costCalculator.oncePerTurnFreeCastSourceToConsume(currentCastState, action.playerId, cardDef, castFromZone)
+            val onceSource = costCalculator.oncePerTurnFreeCastSourceToConsume(currentCastState, action.playerId, cardDef, castFromZone, action.faceIndex?.let { cardDef?.cardFaces?.getOrNull(it) })
             if (onceSource != null) {
                 currentCastState = currentCastState.updateEntity(onceSource) { c ->
                     c.with(com.wingedsheep.engine.state.components.battlefield.MayCastWithoutPayingCostUsedThisTurnComponent)
