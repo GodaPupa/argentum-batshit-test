@@ -3,6 +3,10 @@ package com.wingedsheep.engine.scenarios
 import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.support.ScenarioTestBase
+import com.wingedsheep.engine.support.GameTestDriver
+import com.wingedsheep.engine.support.TestCards
+import com.wingedsheep.sdk.core.Color
+import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.core.Phase
 import com.wingedsheep.sdk.core.Step
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -72,6 +76,30 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0)).error shouldBe null
             game.resolveStack()
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
+
+        test("graveyard Adventure permission uses the sorcery face for reduction") {
+            val driver = GameTestDriver()
+            driver.registerCards(TestCards.all)
+            driver.initMirrorMatch(Deck.of("Forest" to 40), skipMulligans = true, startingPlayer = 0)
+            driver.passPriorityUntil(Step.PRECOMBAT_MAIN)
+            val you = driver.player1
+            driver.putCreatureOnBattlefield(you, "Haughty Djinn")
+            val knight = driver.putCreatureOnBattlefield(you, "Mosswood Dreadknight")
+            val bolt = driver.putCardInHand(you, "Lightning Bolt")
+            driver.giveMana(you, Color.RED, 1)
+            driver.castSpell(you, bolt, listOf(knight)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.bothPass()
+            driver.giveMana(you, Color.BLACK, 1)
+            val casts = driver.legalActions(you).filter {
+                it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight
+            }
+            casts.size shouldBe 1
+            casts.single().affordable shouldBe true
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.getExileCardNames(you).contains("Mosswood Dreadknight") shouldBe true
         }
 
         test("a noncreature tax sees the Adventure face and preserves rejection state") {
