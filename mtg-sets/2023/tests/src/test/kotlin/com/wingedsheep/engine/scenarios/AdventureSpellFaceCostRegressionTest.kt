@@ -211,6 +211,22 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
         }
 
+        test("free Adventure cast cannot bypass a mandatory face cost") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Test Adventure Free Cast Permission")
+                .withCardInHand(1, "My Precious")
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val card = game.findCardsInHand(1, "My Precious").first()
+            val before = game.state
+            game.execute(CastSpell(game.player1Id, card, faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
+            game.state shouldBe before
+        }
+
         test("instant filtered free cast permission sees the Adventure face") {
             val game = scenario()
                 .withPlayers("Player1", "Player2")

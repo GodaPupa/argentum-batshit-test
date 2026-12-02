@@ -1,0 +1,28 @@
+{
+  "state": "BLOCKED_MANDATORY_FACE_ADDITIONAL_COST_UNRESOLVED",
+  "parent": "ebb67d2bcead11af137b07d391a77fc766b74aa6",
+  "recorded_utc": "2026-12-02T18:55:39.527Z",
+  "test": "free Adventure cast cannot bypass a mandatory face cost",
+  "fixture": "My Precious / Allure of Power",
+  "expected": "reject a free Adventure cast when the caster has no creature to sacrifice, preserving state",
+  "observed": "cast returned error=null; assertion failed at line 226",
+  "test_results": {
+    "rows": 12,
+    "passed": 11,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "raw_xml": "FAILURE.xml",
+  "diagnosis": "Source inspection shows resolveAdditionalCostsForMode reads cardDef.script rather than the selected face script. The report establishes acceptance; attribution to this code path is a static inference. The origin and scope of the defect are not established by this run.",
+  "guard": "Draft enumerator withholds free-face offers when mandatory additional costs or waterbend are present; explicit direct-action validation still accepted this test.",
+  "qualification_started": 0,
+  "admitted": false,
+  "remaining": [
+    "Resolve mandatory selected-face additional-cost validation, payment and enumeration without omitting or weakening costs",
+    "Complete alternative-cost and modal-back face-predicate characteristics parity",
+    "14 mutation witness/control checks",
+    "freeze exact additive inventory, source bindings, workflow and receiving/readback",
+    "single fresh hosted qualification and independent evidence review"
+  ]
+}
