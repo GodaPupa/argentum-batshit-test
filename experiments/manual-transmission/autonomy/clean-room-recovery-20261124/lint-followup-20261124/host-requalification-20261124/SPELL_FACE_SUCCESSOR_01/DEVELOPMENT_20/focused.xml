@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-02T19:22:11.906Z" hostname="c251693eb3ee" time="17.144">
+  <properties/>
+  <testcase name="short Adventure cast preserves the complete game state" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.087"/>
+  <testcase name="full price Adventure cast resolves with Beluna present" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.093"/>
+  <testcase name="instant reduction makes the Adventure affordable in enumeration and execution" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.051"/>
+  <testcase name="graveyard Adventure permission uses the sorcery face for reduction" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.092"/>
+  <testcase name="free graveyard Adventure enumeration includes a noncreature tax" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.027"/>
+  <testcase name="graveyard Adventure fixed alternative cost includes a noncreature tax" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.026"/>
+  <testcase name="Beluna discounts the creature face cast after its Adventure" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.033"/>
+  <testcase name="a noncreature tax sees the Adventure face and preserves rejection state" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.007"/>
+  <testcase name="free Adventure cast still pays the chosen-face noncreature tax" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.01"/>
+  <testcase name="free Adventure cast cannot bypass a mandatory face cost" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.007"/>
+  <testcase name="paid Adventure enumeration requires and offers the selected face sacrifice" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.011"/>
+  <testcase name="free Adventure cast pays its selected face sacrifice" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.01"/>
+  <testcase name="instant filtered free cast permission sees the Adventure face" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.011"/>
+  <testcase name="creature filtered free permission does not authorize the Adventure" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.004"/>
+  <testcase name="once per turn face-filtered free permission is consumed" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.004"/>
+  <testcase name="instant filtered free-cast rider is consumed by an Adventure" classname="com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

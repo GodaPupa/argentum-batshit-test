@@ -164,6 +164,9 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
             } shouldBe false
+            val before = driver.state
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe false
+            driver.state shouldBe before
             driver.giveColorlessMana(you, 1)
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
@@ -189,7 +192,9 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
             } shouldBe false
+            val before = driver.state
             driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe false
+            driver.state shouldBe before
             driver.giveColorlessMana(you, 1)
             driver.legalActions(you).any {
                 it.sourceZone == "GRAVEYARD" && (it.action as? CastSpell)?.cardId == knight && it.affordable
