@@ -3359,8 +3359,10 @@ class CastSpellEnumerator : ActionEnumerator {
         // A free cast replaces the face's base mana cost, but applicable taxes still
         // see the chosen face. Keep the permission separate from the normal cast.
         var freeFaceOffered = false
+        val faceAdditionalCosts = face.script.additionalCosts
         if (context.freeCastPermissionFor(cardId, spellFace = face) &&
-            face.script.additionalCosts.isEmpty() && face.script.spellWaterbend == null
+            faceAdditionalCosts.size <= 1 && face.script.spellWaterbend == null &&
+            faceAdditionalCosts.all { canPayAdditionalCostForAlternative(context, state, playerId, cardId, it) }
         ) {
             val freeCost = context.costCalculator.calculateEffectiveCostWithAlternativeBase(
                 state, cardDef, ManaCost.ZERO, playerId, spellFace = face
@@ -3384,6 +3386,9 @@ class CastSpellEnumerator : ActionEnumerator {
                             minTargets = reqs.firstOrNull()?.effectiveMinCount ?: 1,
                             targetDescription = reqs.firstOrNull()?.description,
                             targetRequirements = if (infos.size > 1) infos else null,
+                            additionalCostInfo = faceAdditionalCosts.firstNotNullOfOrNull {
+                                additionalCostInfoForAlternative(context, state, playerId, cardId, it)
+                            },
                             manaCostString = freeCost.toString(),
                             autoTapPreview = preview,
                         )

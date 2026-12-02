@@ -224,6 +224,10 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
                 .build()
             val card = game.findCardsInHand(1, "My Precious").first()
             val before = game.state
+            game.getLegalActions(1).any {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && cast.useWithoutPayingManaCost && it.isAffordable
+            } shouldBe false
             game.execute(CastSpell(game.player1Id, card, faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
             game.state shouldBe before
         }
@@ -243,6 +247,11 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
                 .build()
             val card = game.findCardsInHand(1, "My Precious").first()
             val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            val offered = game.getLegalActions(1).firstOrNull {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && cast.useWithoutPayingManaCost && it.isAffordable
+            }.shouldNotBeNull()
+            offered.additionalCostInfo.shouldNotBeNull()
             val action = CastSpell(
                 game.player1Id, card, faceIndex = 0, useWithoutPayingManaCost = true,
                 additionalCostPayment = AdditionalCostPayment(sacrificedPermanents = listOf(bear)),

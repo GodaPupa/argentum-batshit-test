@@ -1,0 +1,4 @@
+scripts/test-class "AdventureSpellFaceCostRegressionTest" --no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4g -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=36461 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=36461
+test-class: AdventureSpellFaceCostRegressionTest -> :mtg-sets:2023:tests
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
