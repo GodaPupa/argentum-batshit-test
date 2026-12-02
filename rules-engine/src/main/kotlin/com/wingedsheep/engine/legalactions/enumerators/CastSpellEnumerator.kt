@@ -3356,6 +3356,42 @@ class CastSpellEnumerator : ActionEnumerator {
         // conditional mana ("spend only to cast …") is judged identically on both sides and the
         // X ceiling below can never offer more than validation will accept.
         val spellContext = spellPaymentContextFor(cardComponent)
+        // A free cast replaces the face's base mana cost, but applicable taxes still
+        // see the chosen face. Keep the permission separate from the normal cast.
+        var freeFaceOffered = false
+        if (context.freeCastPermissionFor(cardId) &&
+            face.script.additionalCosts.isEmpty() && face.script.spellWaterbend == null
+        ) {
+            val freeCost = context.costCalculator.calculateEffectiveCostWithAlternativeBase(
+                state, cardDef, ManaCost.ZERO, playerId, spellFace = face
+            )
+            if (context.manaSolver.canPay(state, playerId, freeCost, precomputedSources = cachedSources, spellContext = spellContext)) {
+                val reqs = face.script.targetRequirements
+                val infos = context.targetUtils.buildTargetInfos(state, playerId, reqs, cardId)
+                if (reqs.isEmpty() || context.targetUtils.allRequirementsSatisfied(infos)) {
+                    val first = infos.firstOrNull()
+                    val preview = if (context.skipAutoTapPreview) null else
+                        context.manaSolver.solve(state, playerId, freeCost, precomputedSources = cachedSources)
+                            ?.sources?.map { it.entityId }
+                    result.add(
+                        LegalAction(
+                            actionType = "CastWithoutPayingManaCost",
+                            description = "Cast ${face.name} without paying its mana cost",
+                            action = CastSpell(playerId, cardId, faceIndex = 0, useWithoutPayingManaCost = true),
+                            validTargets = first?.validTargets,
+                            requiresTargets = first != null,
+                            targetCount = first?.maxTargets ?: 1,
+                            minTargets = reqs.firstOrNull()?.effectiveMinCount ?: 1,
+                            targetDescription = reqs.firstOrNull()?.description,
+                            targetRequirements = if (infos.size > 1) infos else null,
+                            manaCostString = freeCost.toString(),
+                            autoTapPreview = preview,
+                        )
+                    )
+                    freeFaceOffered = true
+                }
+            }
+        }
         val canAfford = context.manaSolver
             .canPay(state, playerId, effectiveCost, precomputedSources = cachedSources, spellContext = spellContext)
         if (!canAfford) {
@@ -3373,7 +3409,7 @@ class CastSpellEnumerator : ActionEnumerator {
                     )
                 )
             }
-            return false
+            return freeFaceOffered
         }
 
         val targetReqs = face.script.targetRequirements
