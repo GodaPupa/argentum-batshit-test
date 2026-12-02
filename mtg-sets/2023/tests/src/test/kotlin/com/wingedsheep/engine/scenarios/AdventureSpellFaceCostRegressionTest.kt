@@ -51,6 +51,29 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
         }
 
+        test("instant reduction makes the Adventure affordable in enumeration and execution") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Haughty Djinn", summoningSickness = false)
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)
+                .withLandsOnBattlefield(1, "Plains", 2)
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val card = game.findCardsInHand(1, "Threadbind Clique").first()
+            val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            game.getLegalActions(1).any {
+                val cast = it.action as? CastSpell
+                cast?.cardId == card && cast.faceIndex == 0 && it.isAffordable
+            } shouldBe true
+            game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0)).error shouldBe null
+            game.resolveStack()
+            game.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
+
         test("a noncreature tax sees the Adventure face and preserves rejection state") {
             fun gameWithPlains(count: Int) = scenario()
                 .withPlayers("Player1", "Player2")
