@@ -1,0 +1,24 @@
+{
+  "schema": "manual-transmission/spell-face-development-checkpoint/v1",
+  "state": "DRAFT_AUDIT_INVENTORY_NOT_BOUND",
+  "source_predecessor": "9ae883029afe28e1969179b00343e2ebafc836e8",
+  "baseline": 19429,
+  "added": 16,
+  "expected": 19445,
+  "historical_skips": 43,
+  "checks": [
+    "Python parses",
+    "Removing one additive block reproduces previous audit bytes",
+    "Baseline accepted",
+    "Missing baseline identity rejected",
+    "Additive identity collision rejected",
+    "Missing historical skip rejected"
+  ],
+  "not_completed": [
+    "successor verifier and pin binding",
+    "full mandatory audit and integrity controls",
+    "prospective freeze",
+    "qualification"
+  ],
+  "formal_qualification_started": 0
+}

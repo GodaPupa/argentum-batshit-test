@@ -174,6 +174,29 @@ def audit_all(evidence):
     require(len(lint_names)==len(lint_rows)==8 and not (set(lint_rows)&set(ordinary)),'lint exact eight additive ordinary identities')
     ordinary.update(lint_rows)
     require(sum(ordinary.values())==19429 and sum(baseline['ordinary']['skips'].values())==43,'lint compatibility inventory count drift')
+    # Successor: retain all baseline identities and add only the sixteen frozen regressions.
+    spell_face_names=(
+        'short Adventure cast preserves the complete game state',
+        'full price Adventure cast resolves with Beluna present',
+        'instant reduction makes the Adventure affordable in enumeration and execution',
+        'graveyard Adventure permission uses the sorcery face for reduction',
+        'free graveyard Adventure enumeration includes a noncreature tax',
+        'graveyard Adventure fixed alternative cost includes a noncreature tax',
+        'Beluna discounts the creature face cast after its Adventure',
+        'a noncreature tax sees the Adventure face and preserves rejection state',
+        'free Adventure cast still pays the chosen-face noncreature tax',
+        'free Adventure cast cannot bypass a mandatory face cost',
+        'paid Adventure enumeration requires and offers the selected face sacrifice',
+        'free Adventure cast pays its selected face sacrifice',
+        'instant filtered free cast permission sees the Adventure face',
+        'creature filtered free permission does not authorize the Adventure',
+        'once per turn face-filtered free permission is consumed',
+        'instant filtered free-cast rider is consumed by an Adventure',
+    )
+    spell_face_rows=Counter({'mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'+name:1 for name in spell_face_names})
+    require(len(spell_face_names)==len(spell_face_rows)==16 and not (set(spell_face_rows)&set(ordinary)),'spell-face exact additive ordinary identities')
+    ordinary.update(spell_face_rows)
+    require(sum(ordinary.values())==19445 and sum(baseline['ordinary']['skips'].values())==43,'spell-face ordinary inventory count drift')
     result['cards']=check_rows(e/'cards',cards,baseline['cards']['skips'])
     result['ordinary']=check_rows(e/'ordinary',ordinary,baseline['ordinary']['skips'])
     contract=read(P.parent/'final-compatibility-inventory-r1-20261027'/'CLIENT64_CONTRACT.json')
