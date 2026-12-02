@@ -270,8 +270,8 @@
       "bytes": 66624
     },
     "experiments/manual-transmission/research/surge-bushwhacker-consolidated-proposal-20261114/audit_reports.py": {
-      "sha256": "aed497bac5eafd80fc141557768c7697472324d5da087cf1fe3fb66741075e81",
-      "bytes": 17257
+      "sha256": "f48978c55cab18803d291422e48c8cc52e69c5bc8341cf5d3cba3021880ce8da",
+      "bytes": 19140
     },
     "experiments/manual-transmission/research/surge-bushwhacker-consolidated-proposal-20261114/ogw-reckless-bushwhacker-printings-0.json": {
       "sha256": "f4478e061d99bb837e51ec28f191112f3b944cf40da036665732d9954eb9a40c",
@@ -770,8 +770,8 @@
       "bytes": 51925
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/actions/spell/CastSpellHandler.kt": {
-      "sha256": "9148bf731484bccd7112a27bb3ca1df27d5fa36fba6dc864bb6a05677d87145f",
-      "bytes": 331517
+      "sha256": "bbcc01cce50344ee93d8c6aa8330fc5271222cd20e2930010a07f91032e70b4e",
+      "bytes": 333120
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/continuations/CardSpecificContinuationResumer.kt": {
       "sha256": "beff0be2490afc6ace890a9d90931b8dfe3818606db69263883fc9b4227f8408",
@@ -834,12 +834,12 @@
       "bytes": 1988
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt": {
-      "sha256": "7752a9a5610ccc2d731b32ae011cf154c1fefcc487af80cdc008fdc52fa4a794",
-      "bytes": 162778
+      "sha256": "ddaaf22a2cb4c2a9a4f5af2ce4d7b870c4cdd8632b61275b1c5ce6e45ac7be4b",
+      "bytes": 163392
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt": {
-      "sha256": "abd76d4fefad00adae41ccb8a5d3393c66fd5705f8c88290d30319c124699f8f",
-      "bytes": 100994
+      "sha256": "599fa663eac4797ecdbdff0c05f3aa2f8c7dfeadfbd99e505decd1f35b8c0e63",
+      "bytes": 102846
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/stack/StackResolver.kt": {
       "sha256": "56ab70cadce1de3114673b8fe9ba68870662699619ecd082d6ae5b365ba38b73",
@@ -1516,6 +1516,18 @@
     "mtg-sdk/src/test/kotlin/com/wingedsheep/sdk/serialization/SelfAlternativeChoiceLintTest.kt": {
       "sha256": "cc203c2af5dfbf8755458e927a577ab1710995140bcb46aa623e93716930f2c7",
       "bytes": 5517
+    },
+    "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/EnumerationContext.kt": {
+      "sha256": "1176445e6ce35ad3abd4e8e767277621cd9a957e2afd85f9a314d9e80bbfac8c",
+      "bytes": 11486
+    },
+    "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastSpellEnumerator.kt": {
+      "sha256": "9c56b0e012fa13a3aa1190750dbcec1fdc0c2a07127195bc4695700ea3442893",
+      "bytes": 207645
+    },
+    "mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt": {
+      "sha256": "f1bcd3430f4009aab22913896e690bccb3fa1ee12d60b7d724fd0a0dd85405ba",
+      "bytes": 26122
     }
   },
   "workflow": {
@@ -1765,5 +1777,23 @@
       "retry_after_failure_allowed": false
     },
     "candidate03_prohibited": true
+  },
+  "spell_face_successor": {
+    "state": "DRAFT_NOT_FROZEN",
+    "source_predecessor": "9ae883029afe28e1969179b00343e2ebafc836e8",
+    "authority_commit": "cc5d7b8db123ffb3ea66f9ad01f662ad38bd88c7",
+    "baseline_bindings": 378,
+    "added_bindings": [
+      "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/EnumerationContext.kt",
+      "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastSpellEnumerator.kt",
+      "mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt"
+    ],
+    "binding_count": 381,
+    "ordinary_baseline": 19429,
+    "ordinary_additive": 17,
+    "ordinary_total": 19446,
+    "historical_skips": 43,
+    "qualification_limit": 1,
+    "qualification_started": 0
   }
 }
