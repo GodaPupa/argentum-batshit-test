@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-02T19:05:58.256Z" hostname="c251693eb3ee" time="35.906">
+  <properties/>
+  <testcase name="SP01 explicit alternative spends one generic and one red" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.229"/>
+  <testcase name="SP02 normal choice spends two generic and one red" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.264"/>
+  <testcase name="SP03 red requirement cannot be paid by two colorless" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.046"/>
+  <testcase name="SP04 red only cannot pay unreduced surge" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.008"/>
+  <testcase name="SP05 generic reduction preserves red and explicit choice" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.007"/>
+  <testcase name="SP06 equal effective prices do not imply selected alternative" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.251"/>
+  <testcase name="SP07 generic tax applies after alternative base" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.016"/>
+  <testcase name="SP08 granted alternative does not mark surge" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.01"/>
+  <testcase name="SP09 free cast does not mark surge" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.003"/>
+  <testcase name="SP10 no prior history cannot self qualify during cast" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.002"/>
+  <testcase name="SP11 sorcery timing still enforced" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.002"/>
+  <testcase name="SP12 flash composition uses prior spell still on stack" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.004"/>
+  <testcase name="SP13 serialized alternative action preserves discriminator" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.033"/>
+  <testcase name="SP14 serialized cast history and stack preserve chosen cost" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.029"/>
+  <testcase name="SP15 copied surge spell retains choice without another cast" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.007"/>
+  <testcase name="SP16 normal spell copy remains unmarked" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.005"/>
+  <testcase name="SP17 replay alternative payment and events exactly" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.011"/>
+  <testcase name="SP18 wrong actor and stale eligibility reject atomically" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.032"/>
+  <testcase name="SP19 cost composition JSON round trip" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.026"/>
+  <testcase name="SP20 normal and alternative legal menus are nonmutating" classname="com.wingedsheep.engine.scenarios.SurgeCostCompositionTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
