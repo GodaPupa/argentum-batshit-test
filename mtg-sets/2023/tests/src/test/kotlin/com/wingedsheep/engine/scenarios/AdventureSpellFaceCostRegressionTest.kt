@@ -132,6 +132,25 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             driver.getExileCardNames(you).contains("Mosswood Dreadknight") shouldBe true
         }
 
+        test("Beluna discounts the creature face cast after its Adventure") {
+            val driver = GameTestDriver()
+            driver.registerCards(TestCards.all)
+            driver.initMirrorMatch(Deck.of("Forest" to 40), skipMulligans = true, startingPlayer = 0)
+            driver.passPriorityUntil(Step.PRECOMBAT_MAIN)
+            val you = driver.player1
+            driver.putCreatureOnBattlefield(you, "Beluna Grandsquall")
+            val knight = driver.putCardInHand(you, "Mosswood Dreadknight")
+            driver.giveMana(you, Color.BLACK, 1)
+            driver.giveColorlessMana(you, 1)
+            driver.submit(CastSpell(playerId = you, cardId = knight, faceIndex = 0)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.getExileCardNames(you).contains("Mosswood Dreadknight") shouldBe true
+            driver.giveMana(you, Color.GREEN, 1)
+            driver.submit(CastSpell(playerId = you, cardId = knight)).isSuccess shouldBe true
+            driver.bothPass()
+            driver.assertPermanentExists(you, "Mosswood Dreadknight")
+        }
+
         test("a noncreature tax sees the Adventure face and preserves rejection state") {
             fun gameWithPlains(count: Int) = scenario()
                 .withPlayers("Player1", "Player2")
