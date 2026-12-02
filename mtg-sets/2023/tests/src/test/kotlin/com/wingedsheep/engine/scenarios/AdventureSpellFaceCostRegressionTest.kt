@@ -11,6 +11,7 @@ import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.dsl.Effects
 import com.wingedsheep.sdk.scripting.MayCastWithoutPayingManaCost
 import com.wingedsheep.sdk.scripting.GameObjectFilter
+import com.wingedsheep.sdk.scripting.AdditionalCostPayment
 import com.wingedsheep.sdk.core.Phase
 import com.wingedsheep.sdk.core.Step
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -225,6 +226,32 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             val before = game.state
             game.execute(CastSpell(game.player1Id, card, faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
             game.state shouldBe before
+        }
+
+        test("free Adventure cast pays its selected face sacrifice") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Test Adventure Free Cast Permission")
+                .withCardOnBattlefield(1, "Grizzly Bears")
+                .withCardInHand(1, "My Precious")
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val card = game.findCardsInHand(1, "My Precious").first()
+            val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            val action = CastSpell(
+                game.player1Id, card, faceIndex = 0, useWithoutPayingManaCost = true,
+                additionalCostPayment = AdditionalCostPayment(sacrificedPermanents = listOf(bear)),
+            )
+            game.execute(action).error shouldBe null
+            game.isOnBattlefield("Grizzly Bears") shouldBe false
+            game.isInGraveyard(1, "Grizzly Bears") shouldBe true
+            game.resolveStack()
+            game.isInExile(1, "My Precious") shouldBe true
         }
 
         test("instant filtered free cast permission sees the Adventure face") {
