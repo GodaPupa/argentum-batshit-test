@@ -33,6 +33,17 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
                 )
             }
         })
+        cardRegistry.register(card("Test Once Per Turn Instant Free Cast Permission") {
+            manaCost = "{0}"
+            typeLine = "Enchantment"
+            staticAbility {
+                ability = MayCastWithoutPayingManaCost(
+                    controllerOnly = true,
+                    spellFilter = GameObjectFilter.InstantOrSorcery,
+                    oncePerTurn = true,
+                )
+            }
+        })
         test("short Adventure cast preserves the complete game state") {
             val game = scenario()
                 .withPlayers("Player1", "Player2")
@@ -192,6 +203,30 @@ class AdventureSpellFaceCostRegressionTest : ScenarioTestBase() {
             game.execute(CastSpell(game.player1Id, card, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldBe null
             game.resolveStack()
             game.isInGraveyard(2, "Grizzly Bears") shouldBe true
+        }
+
+        test("once per turn face-filtered free permission is consumed") {
+            val game = scenario()
+                .withPlayers("Player1", "Player2")
+                .withCardOnBattlefield(1, "Test Once Per Turn Instant Free Cast Permission")
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardInHand(1, "Threadbind Clique")
+                .withCardOnBattlefield(2, "Grizzly Bears", tapped = true)
+                .withCardOnBattlefield(2, "Hill Giant", tapped = true)
+                .withCardInLibrary(1, "Forest")
+                .withCardInLibrary(2, "Forest")
+                .withActivePlayer(1)
+                .inPhase(Phase.PRECOMBAT_MAIN, Step.PRECOMBAT_MAIN)
+                .build()
+            val first = game.findCardsInHand(1, "Threadbind Clique").first()
+            val bear = game.findPermanent("Grizzly Bears").shouldNotBeNull()
+            game.execute(CastSpell(game.player1Id, first, targets = listOf(ChosenTarget.Permanent(bear)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldBe null
+            game.resolveStack()
+            val second = game.findCardsInHand(1, "Threadbind Clique").first()
+            val giant = game.findPermanent("Hill Giant").shouldNotBeNull()
+            val before = game.state
+            game.execute(CastSpell(game.player1Id, second, targets = listOf(ChosenTarget.Permanent(giant)), faceIndex = 0, useWithoutPayingManaCost = true)).error shouldNotBe null
+            game.state shouldBe before
         }
     }
 }
