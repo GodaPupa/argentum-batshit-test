@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_RECEIVING_INVOCATION_PENDING",
+  "status": "SPELL_FACE_SUCCESSOR_RECEIPT_PUBLISHED_READBACK_PENDING",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:28:53.121Z",
+  "updated_utc": "2026-12-06T07:30:22.422Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -205,12 +205,12 @@
     "remaining_downloads": 0,
     "remaining_receiving_invocations": 0
   },
-  "qualification_outcome": "UNSUCCESSFUL_ORDINARY_ASSERTION_AND_INCOMPLETE_INVENTORY",
+  "qualification_outcome": "HOSTED_SETUP_FAILURE_QUALIFICATION_NOT_STARTED",
   "spell_face_successor": {
     "authority": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/AUTHORIZATION.json",
-    "state": "ACTIVATION_OBSERVED_RUNTIME_PENDING",
+    "state": "HOSTED_SETUP_FAILURE_QUALIFICATION_NOT_STARTED",
     "formal_qualification_authorized": 1,
-    "formal_qualification_started": null,
+    "formal_qualification_started": 0,
     "hosted_activations": 1,
     "session": "6afe2f08-d3f4-83e9-a188-96ea6a8fa020",
     "prior_owner_and_lease": "PRESERVED",
@@ -246,7 +246,7 @@
       "readiness_helper_blob": "875bdb21b0408ebbbb59224ebb6ab7967870bb2c",
       "run_number": 2
     },
-    "runtime_counts_pending_original_artifact": true,
+    "runtime_counts_pending_original_artifact": false,
     "activation": {
       "event": "b021bae85ceee50d28a0f409831229f07c417219",
       "run_id": 47622653167,
@@ -259,17 +259,17 @@
       "conclusion": "failure"
     },
     "receiving": {
-      "state": "RECEIVING_INVOCATION_PENDING",
+      "state": "RECEIPT_PUBLISHED",
       "download_reservations": 1,
       "download_invocations": 1,
       "download_completed": 1,
-      "receiving_invocations": null,
-      "runtime_counts_pending_original_artifact": true,
+      "receiving_invocations": 1,
+      "runtime_counts_pending_original_artifact": false,
       "runtime_counts": {
-        "readiness_started": null,
-        "readiness_completed": null,
-        "qualification_started": null,
-        "qualification_completed": null
+        "readiness_started": 0,
+        "readiness_completed": 0,
+        "qualification_started": 0,
+        "qualification_completed": 0
       },
       "source_freeze_sha256": "26defdac2a605204bd091e9a26b2962cf7c4392b6bf651bc29702ad60fd1c185",
       "run_id": 47622653167,

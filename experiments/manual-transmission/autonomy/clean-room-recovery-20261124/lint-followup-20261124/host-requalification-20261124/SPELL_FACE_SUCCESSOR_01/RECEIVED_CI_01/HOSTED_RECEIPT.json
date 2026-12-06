@@ -1,0 +1,36 @@
+{
+  "schema": "manual-transmission/hosted-receiving-summary/v1",
+  "execution_environment": "github_hosted",
+  "local_pass": false,
+  "selected_plan": "B_HOSTED_ONCE",
+  "original_receiver_state": "FAILED_OR_INCOMPLETE_ORIGINAL_PRESERVED",
+  "original_receiver_receipt_sha256": "ef389eeabf53a7f757ccbb84a64f4bb952f2d7f3989b31f12cfe50e201b331c5",
+  "admitted": false,
+  "runtime": {
+    "hosted_run": {
+      "schema": "manual-transmission/hosted-run/v1",
+      "state": "ACTIVATION_OR_SETUP_FAILED_ORIGINAL_RUNTIME_EVIDENCE_PRESERVED",
+      "selected_plan": "B_HOSTED_ONCE",
+      "execution_environment": "github_hosted",
+      "local_pass": false,
+      "event": "b021bae85ceee50d28a0f409831229f07c417219",
+      "run_id": 47622653167,
+      "readiness_sequences_started": 0,
+      "readiness_sequences_completed": 0,
+      "qualification_starts": 0,
+      "qualification_completed": 0,
+      "admitted": false,
+      "ended_utc": "2026-12-06T07:24:50.328126+00:00"
+    },
+    "readiness_state": "NOT_STARTED",
+    "readiness_audit": null,
+    "missing_context": [
+      "HOSTED_RUN.json:source",
+      "HOSTED_RUN.json:source_tree",
+      "HOSTED_RUN.json:validation",
+      "HOSTED_RUN.json:job_id",
+      "HOSTED_READINESS.json"
+    ]
+  },
+  "state": "HOSTED_FAILED_OR_INCOMPLETE_ORIGINAL_PRESERVED"
+}
