@@ -1,0 +1,194 @@
+{
+  "actual_qualification_starts": 0,
+  "admitted": false,
+  "api_identity_verified": {
+    "artifact_bytes": 6633,
+    "artifact_digest": "sha256:cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
+    "artifact_id": 15975849504,
+    "independent_pretransport_binding_verified": true,
+    "job_id": 145996980575,
+    "new_api_requests": 0,
+    "observation_fields_match_metadata": true,
+    "run_id": 47622653167
+  },
+  "archive": {
+    "bytes": 6633,
+    "matches_published_metadata": true,
+    "repacked": false,
+    "sha256": "cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346"
+  },
+  "artifact_downloads": 0,
+  "branch": "manual-transmission/clean-room-recovery-20261124",
+  "builds_or_tests_invoked": 0,
+  "checks": {
+    "exact_live_branch_and_original_publication": {
+      "state": "PASS"
+    },
+    "genuine_original_manifests": {
+      "state": "PASS"
+    },
+    "immutable_publication": {
+      "state": "PASS"
+    },
+    "immutable_source_and_charter": {
+      "state": "PASS"
+    },
+    "independent_metadata": {
+      "state": "PASS"
+    },
+    "original_and_hosted_receiver_receipts": {
+      "state": "PASS"
+    },
+    "original_api_observations": {
+      "state": "PASS"
+    },
+    "original_archive_part_index": {
+      "state": "PASS"
+    },
+    "original_hosted_runtime_and_readiness": {
+      "state": "PASS"
+    },
+    "original_metadata_bound_archive_bytes": {
+      "state": "PASS"
+    },
+    "original_zip_safety_crc_and_staging": {
+      "state": "PASS"
+    },
+    "pretransport_independent_provenance": {
+      "state": "PASS"
+    },
+    "prospective_hosted_topology_and_new_grant": {
+      "state": "PASS"
+    }
+  },
+  "ci_activations": 0,
+  "complete_failure_evidence_readback": true,
+  "complete_readback": false,
+  "directory": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/RECEIVED_CI_01",
+  "exact_original_archive_bytes_verified": true,
+  "execution_environment": "github_hosted",
+  "expected_live_head": "a62d573313af08f9d3a9fd6fd279344885bc451b",
+  "finished_utc": "2026-12-06T07:32:19.929572+00:00",
+  "genuine_manifests_verified": true,
+  "hosted_qualification_pass_readback_verified": false,
+  "hosted_readiness": {
+    "available_context_bound_to_actual_provider": true,
+    "missing_context": [
+      "HOSTED_RUN.json:source",
+      "HOSTED_RUN.json:source_tree",
+      "HOSTED_RUN.json:validation",
+      "HOSTED_RUN.json:job_id",
+      "HOSTED_READINESS.json"
+    ],
+    "qualification_starts": 0,
+    "state": "NOT_STARTED"
+  },
+  "hosted_receipt_sha256": "d69efb498bcde08531db94db3883ed312ba610719daf5090c902d7c745c4de99",
+  "independent_api_bound_archive_bytes_verified": true,
+  "independent_raw_audit_verified": false,
+  "later_added_publication_files": [
+    "DIAGNOSIS.json",
+    "INDEPENDENT_READBACK.json",
+    "INDEPENDENT_READBACK_STDERR.txt",
+    "INDEPENDENT_READBACK_STDOUT.txt"
+  ],
+  "live_branch_verified": true,
+  "live_original_publication_files_verified": 12,
+  "live_readback_utc": "2026-12-06T07:32:19.929539+00:00",
+  "local_pass": false,
+  "metadata": {
+    "artifact_digest": "sha256:cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
+    "artifact_id": 15975849504,
+    "artifact_name": "manual-host-requalification-candidate02-20261124-47622653167",
+    "artifact_size": 6633,
+    "conclusion": "failure",
+    "event": "b021bae85ceee50d28a0f409831229f07c417219",
+    "first_parent": "e7d803d4835273e7d788a4aee38da3fbab7aa7a8",
+    "job_conclusion": "failure",
+    "job_id": 145996980575,
+    "run_id": 47622653167,
+    "validation": "0b9b1fc909044c1a356d94bdc9370f0bcfd51f2c"
+  },
+  "metadata_file_sha256": {
+    "EXPECTED.json": "d6840b9c1006302651648057b2fdde3562bd8d55a90a1cb2f8ac88bb31283b11",
+    "GITHUB_ARTIFACT.json": "04f58d73f874d38ce0af54f8fa265aa6da3174aa6526d5fd955dff12fec60646",
+    "GITHUB_JOB.json": "ef93cded3be2046e67028c8b699ae18804ac49781d54dc3ef05f80ded9f17c49",
+    "GITHUB_RUN.json": "f1a25ac26dcd6f4779e3f98e2d459f5d015b713bfa5b810d996f2deb0ffb05c2",
+    "META.json": "d6840b9c1006302651648057b2fdde3562bd8d55a90a1cb2f8ac88bb31283b11",
+    "RECEIVING_PROVENANCE.json": "e2c33d5e635851ef48810787d718cfe44fa29907f78e0c154c2bc5996e709cdf"
+  },
+  "nested_manifest": {
+    "qualification_starts": 0,
+    "state": "NOT_CREATED_QUALIFICATION_NOT_STARTED"
+  },
+  "observed_live_head": "a62d573313af08f9d3a9fd6fd279344885bc451b",
+  "original_ci_pass_readback_verified": false,
+  "original_receiver_blocker": "Activation or setup failed before readiness; original available context preserved, readiness and qualification starts zero",
+  "original_receiver_state": "FAILED_OR_INCOMPLETE_ORIGINAL_PRESERVED",
+  "outer_manifest": {
+    "exact": true,
+    "files": 5,
+    "sha256": "ae17f5111e2b9c4a15468be0b0cf09f491f724e4deb4acf0b2d93a1641fc6604"
+  },
+  "parts": [
+    {
+      "bytes": 6633,
+      "encoded_sha256": "8366773af916afd5b3ba5555e4f7c628ba9cdb01211393c24971999eb948ede2",
+      "file": "original.part0000.b64",
+      "sha256": "cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346"
+    }
+  ],
+  "parts_index_sha256": "73bb374b4f8d3b392ef20d71e320c0b4dcfe323a5ebe7283aaa57a7c6a37e6d2",
+  "phase2_games": 0,
+  "phase2_seeds": 0,
+  "pretransport_provenance": {
+    "claim_commit": "c320ec31bc86eedfaed6bdce805b4d32af39487f",
+    "expected_sha256": "d6840b9c1006302651648057b2fdde3562bd8d55a90a1cb2f8ac88bb31283b11",
+    "receiver_sha256": "59bc4e52d08b5fcf92189a7574339e2209e95ffd4108d5d6f599f3755930f8bf",
+    "successor_download_invocations": 1,
+    "successor_receiving_invocations": 1
+  },
+  "publication_files": 12,
+  "qualification_invocations": 0,
+  "read_only_auditor_invocations": 0,
+  "readback_program_sha256": "514c31a4d9ca2b5020ef676e51222ea75f9f43f13939b9252d39683b77bf28f6",
+  "receipt_commit": "cd29ba06ad6947af8966150824a1ba8cbcac3b4a",
+  "receipt_sha256": "ef389eeabf53a7f757ccbb84a64f4bb952f2d7f3989b31f12cfe50e201b331c5",
+  "receiver_failure_preserved": true,
+  "receiver_invocations": 0,
+  "recovery_id": "manual-host-requalification-20261124-01",
+  "repository": "GodaPupa/argentum-batshit-test",
+  "runtime_counter_reconciliation": {
+    "qualification_completed": 0,
+    "qualification_started": 0,
+    "readiness_completed": 0,
+    "readiness_started": 0
+  },
+  "schema": "manual-transmission/immutable-ci-readback/v1",
+  "scientific_admission": false,
+  "selected_plan": "B_HOSTED_ONCE",
+  "source": "dd29030c432e91018c88e693823a7bb46684d224",
+  "source_and_envelope_verified": false,
+  "source_bindings_verified": 381,
+  "source_pins_sha256": "30a789d1cd3fd01116faf00aec95612b3ead6fce867d2c6fc1cf6072e1f5c2b1",
+  "source_tree": "7bc43997be4b9c6facc0a584525cc3b0b0991384",
+  "source_verifier_invocations": 4,
+  "started_utc": "2026-12-06T07:32:13.611130+00:00",
+  "state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+  "topology": {
+    "carrier": "e7d803d4835273e7d788a4aee38da3fbab7aa7a8",
+    "event": "b021bae85ceee50d28a0f409831229f07c417219",
+    "local_pass": false,
+    "source": "dd29030c432e91018c88e693823a7bb46684d224",
+    "validation": "0b9b1fc909044c1a356d94bdc9370f0bcfd51f2c"
+  },
+  "zip": {
+    "crc": "PASS",
+    "directories": 0,
+    "files": 6,
+    "safe_unique_regular_files": true,
+    "staged_without_repacking": true,
+    "uncompressed_bytes": 14077
+  },
+  "zip_members_and_crc_verified": true
+}

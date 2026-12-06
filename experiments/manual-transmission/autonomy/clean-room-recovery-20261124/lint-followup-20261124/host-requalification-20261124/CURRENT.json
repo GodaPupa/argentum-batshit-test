@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:31:52.411Z",
+  "updated_utc": "2026-12-06T07:32:54.020Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -168,7 +168,7 @@
     "selected_plan": "B_HOSTED_ONCE",
     "retry_allowed": false
   },
-  "next": "No automatic retry: review Java setup version resolution and determine authorization for any additional hosted activation.",
+  "next": "No automatic retry: review setup-java version resolution and authorize any additional hosted activation before executing it.",
   "ci_receiving_reservation": {
     "run_id": 45695073375,
     "job_id": 139490227770,
@@ -284,7 +284,10 @@
       "report_sha256": "b2e4fc0389afd81881d9e39c3a483f50467b19c147f3d6f4c13781c24392c5eb",
       "archive_sha256": "cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
       "qualification_started": 0,
-      "admitted": false
+      "admitted": false,
+      "publication_state": "FAILURE_EVIDENCE_IMMUTABLE_AND_LIVE_READBACK_VERIFIED",
+      "publication_checked_head": "a62d573313af08f9d3a9fd6fd279344885bc451b",
+      "publication_report_sha256": "5411589e6dd905414ea3c7189077fa53e584bb65c8febba9a2d998a3ad415612"
     }
   }
 }
