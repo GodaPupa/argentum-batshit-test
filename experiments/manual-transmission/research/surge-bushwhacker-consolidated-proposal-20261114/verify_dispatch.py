@@ -605,7 +605,7 @@ def verify_spell_face_source_draft(source):
     base='8ba711c0395fedc59be5aff50c6034b3314a665c'
     prior='9ae883029afe28e1969179b00343e2ebafc836e8'
     ns=HOST_NAMESPACE+'/SPELL_FACE_SUCCESSOR_01'
-    auth=ns+'/AUTHORIZATION.json';inventory_path=ns+'/PROSPECTIVE_ORDINARY_INVENTORY_DRAFT_02.json'
+    auth=ns+'/AUTHORIZATION.json';inventory_path=ns+'/PROSPECTIVE_ORDINARY_INVENTORY_FROZEN.json'
     cost='rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt'
     handler='rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/actions/spell/CastSpellHandler.kt'
     zone='rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt'
@@ -626,7 +626,7 @@ def verify_spell_face_source_draft(source):
     for path,pin in new['bindings'].items():
         data=raw(source,path)
         check(pin==dict(sha256=digest(data),bytes=len(data)),'spell-face source binding '+path)
-    metadata=dict(state='DRAFT_NOT_FROZEN',source_predecessor=prior,
+    metadata=dict(state='FROZEN_FOR_QUALIFICATION',source_predecessor=prior,
                   authority_commit='cc5d7b8db123ffb3ea66f9ad01f662ad38bd88c7',
                   baseline_bindings=378,added_bindings=[context,enum,test],binding_count=381,
                   ordinary_baseline=19429,ordinary_additive=17,ordinary_total=19446,
@@ -635,7 +635,7 @@ def verify_spell_face_source_draft(source):
     data=raw(source,test);names=re.findall(r'^\s*test\("([^\"]+)"\)',data.decode(),re.M)
     inventory=json.loads(raw(source,inventory_path))
     prefix='mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'
-    check(len(names)==len(set(names))==17 and inventory['identities']==[prefix+n for n in names],'spell-face exact prospective identities')
+    check(inventory['state']=='FROZEN_FOR_QUALIFICATION' and len(names)==len(set(names))==17 and inventory['identities']==[prefix+n for n in names],'spell-face exact prospective identities')
     check((inventory['baseline_total'],inventory['additive_total'],inventory['successor_total'],inventory['baseline_historical_skips'],inventory['added_skips'])==(19429,17,19446,43,0),'spell-face inventory totals')
     check(inventory['test_sha256']==digest(data),'spell-face exact test bytes')
     current=raw(source,audit);historical=raw(prior,audit)
@@ -709,6 +709,8 @@ def verify_spell_face_authority_draft(envelope):
                 'source_freeze_sha256','receiver_sha256','receiver_blob','readback_sha256','readback_blob',
                 'readiness_contract_sha256','readiness_helper_sha256','readiness_helper_blob','run_number'}
     check(set(q)==set(frozen)|extensions,'spell-face exact freeze fields')
+    ledger=raw(source,ns+'/successor_receipt_ledger_DRAFT.py')
+    check(digest(ledger)==q['receiving_ledger_sha256'],'spell-face frozen receipt-accounting procedure')
     for filename,key in [('hosted_runtime_successor.py','readiness_helper'),('receive_successor.py','receiver'),('immutable_successor_readback.py','readback')]:
         path=ns+'/'+filename;data=raw(first,path)
         check(digest(data)==q[key+'_sha256'] and git('rev-parse',first+':'+path)==q[key+'_blob'],'spell-face '+key+' bytes')

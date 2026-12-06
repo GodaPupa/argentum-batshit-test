@@ -1,0 +1,33 @@
+{
+  "schema": "manual-transmission/prospective-ordinary-inventory-draft/v1",
+  "state": "FROZEN_FOR_QUALIFICATION",
+  "supersedes": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/PROSPECTIVE_ORDINARY_INVENTORY_DRAFT_02.json",
+  "baseline_total": 19429,
+  "baseline_historical_skips": 43,
+  "additive_total": 17,
+  "successor_total": 19446,
+  "added_skips": 0,
+  "test_path": "mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt",
+  "test_sha256": "f1bcd3430f4009aab22913896e690bccb3fa1ee12d60b7d724fd0a0dd85405ba",
+  "identities": [
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tshort Adventure cast preserves the complete game state",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tpower based reduction does not match a noncreature Adventure face",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tfull price Adventure cast resolves with Beluna present",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tinstant reduction makes the Adventure affordable in enumeration and execution",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tgraveyard Adventure permission uses the sorcery face for reduction",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tfree graveyard Adventure enumeration includes a noncreature tax",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tgraveyard Adventure fixed alternative cost includes a noncreature tax",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tBeluna discounts the creature face cast after its Adventure",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\ta noncreature tax sees the Adventure face and preserves rejection state",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tfree Adventure cast still pays the chosen-face noncreature tax",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tfree Adventure cast cannot bypass a mandatory face cost",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tpaid Adventure enumeration requires and offers the selected face sacrifice",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tfree Adventure cast pays its selected face sacrifice",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tinstant filtered free cast permission sees the Adventure face",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tcreature filtered free permission does not authorize the Adventure",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tonce per turn face-filtered free permission is consumed",
+    "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\tinstant filtered free-cast rider is consumed by an Adventure"
+  ],
+  "collision_check": "NO_COLLISION_AGAINST_RECONSTRUCTED_19429_BASELINE",
+  "formal_qualification_started": 0
+}
