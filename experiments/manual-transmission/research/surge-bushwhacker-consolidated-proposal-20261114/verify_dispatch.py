@@ -686,7 +686,7 @@ def verify_spell_face_authority_draft(envelope):
     check(current['safeguards']==prior['safeguards'] and current['safeguards']['phase2_games']==current['safeguards']['phase2_seeds']==0,'spell-face safeguards')
     check(current['admitted'] is False and current['status']=='SPELL_FACE_SUCCESSOR_QUALIFICATION_RESERVED','spell-face reserved before admission')
     successor=current['spell_face_successor']
-    check(successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activations']==1,'spell-face single reservation before actual start')
+    check(successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activation_reservations']==1 and successor['hosted_activations']==0,'spell-face single reservation before actual activation')
     check(successor['state']=='QUALIFICATION_RESERVED' and successor['source_freeze']==q,'spell-face exact reserved freeze')
     check(q['candidate_index']=='02' and q['source']==source and q['source_basis']=='9ae883029afe28e1969179b00343e2ebafc836e8' and q['binding_count']==381,'spell-face Candidate02 source')
     check(q['validation']==validation and q['workflow_path']==HOST_WORKFLOW_PATH,'spell-face validation and workflow')

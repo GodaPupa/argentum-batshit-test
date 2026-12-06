@@ -47,7 +47,7 @@ jobs:
           parents=git('show','-s','--format=%P',event).split(); assert len(parents)==2
           first,validation=parents; current=json.loads(raw(first,root+'/CURRENT.json')); successor=current['spell_face_successor']; q=successor['source_freeze']
           assert current['status']=='SPELL_FACE_SUCCESSOR_QUALIFICATION_RESERVED' and successor['state']=='QUALIFICATION_RESERVED'
-          assert successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activations']==1
+          assert successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activation_reservations']==1 and successor['hosted_activations']==0
           assert q['source']==source_pin and q['source_tree']==source_tree_pin and q['candidate_pins_blob']==pins_blob
           assert q['candidate_index']=='02' and q['binding_count']==381 and q['run_number']==int(os.environ['GITHUB_RUN_NUMBER'])
           assert git('rev-parse',source_pin+'^{tree}')==source_tree_pin and git('rev-parse',source_pin+':'+record+'/CANDIDATE_PINS.json')==pins_blob
