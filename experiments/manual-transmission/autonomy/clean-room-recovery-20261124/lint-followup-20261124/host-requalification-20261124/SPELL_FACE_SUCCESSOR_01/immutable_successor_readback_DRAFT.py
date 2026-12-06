@@ -353,11 +353,12 @@ class Reader:
         ledger_bytes=self.raw(commit,claim['current_path']);need(sha(ledger_bytes)==claim['current_sha256'],'download claim ledger hash')
         claim_current=parse(ledger_bytes);prior=parse(self.raw('8ba711c0395fedc59be5aff50c6034b3314a665c',NAMESPACE+'/CURRENT.json'))
         need(claim_current['attempts']==prior['attempts'] and claim_current['artifact_recovery_01']==prior['artifact_recovery_01'],'historical counters and unknown receiving unchanged')
+        need(claim_current['status']=='SPELL_FACE_SUCCESSOR_ARTIFACT_DOWNLOAD_RESERVED' and claim_current['safeguards']==prior['safeguards'],'actual pretransport state and safeguards')
         need(claim_current['owner']==claim_current['lease']['owner']==OWNER and claim_current['lease']['sole_source_writer'] is True and claim_current['lease']['scheduled_executor_enabled'] is False and claim_current['lease']['writable_ref']==REF,'sole writer pretransport')
         successor=claim_current['spell_face_successor'];need(successor['source_freeze']==self.q and claim_current['admitted'] is False,'pretransport freeze and admission boundary')
-        transport=successor['receiving'];need(transport['state']=='DOWNLOAD_RESERVED','durable successor download reservation')
-        for key,value in (('download_reservations',1),('download_invocations',0),('download_completed',0),('receiving_invocations',0)):
-            exact_int(transport[key],value,'pretransport '+key)
+        transport=successor['receiving'];need(transport['state']=='DOWNLOAD_RESERVED' and transport['source_freeze_sha256']==self.q['source_freeze_sha256'],'durable successor download reservation and source identity')
+        for key,expected_count in (('download_reservations',1),('download_invocations',0),('download_completed',0),('receiving_invocations',0)):
+            exact_int(transport[key],expected_count,'pretransport '+key)
         for key in ('run_id','job_id','artifact_id','artifact_digest','artifact_size'):
             need(transport[key]==self.meta[key] and claim[key]==self.meta[key],'exact reserved provider artifact '+key)
         self.claim_runtime_counts=runtime_counter_observation({'attempts':transport['runtime_counts'],'runtime_counts_pending_original_artifact':transport['runtime_counts_pending_original_artifact']},allow_pending=True)
@@ -365,9 +366,12 @@ class Reader:
         changes=self.text('diff','--name-only',self.meta['event'],commit).splitlines();need(all(path.startswith(NAMESPACE+'/') for path in changes),'pretransport namespace only')
         changes=self.text('diff','--name-only',commit,self.args.receipt_commit).splitlines();need(all(path.startswith(NAMESPACE+'/') for path in changes),'receipt namespace only')
         published=parse(self.raw(self.args.receipt_commit,NAMESPACE+'/CURRENT.json'));need(published['attempts']==prior['attempts'] and published['artifact_recovery_01']==prior['artifact_recovery_01'],'historical counters remain preserved after receipt')
+        need(published['owner']==published['lease']['owner']==OWNER and published['lease']['sole_source_writer'] is True and published['lease']['scheduled_executor_enabled'] is False and published['lease']['writable_ref']==REF,'published sole writer')
+        need(published['status']=='SPELL_FACE_SUCCESSOR_RECEIPT_PUBLISHED_READBACK_PENDING' and published['safeguards']==prior['safeguards'],'published receipt state and safeguards')
         ps=published['spell_face_successor'];pt=ps['receiving'];need(ps['source_freeze']==self.q and published['admitted'] is False,'published exact freeze and pre-admission')
-        for key,value in (('download_reservations',1),('download_invocations',1),('download_completed',1),('receiving_invocations',1)):
-            exact_int(pt[key],value,'published successor transport '+key)
+        need(pt['state']=='RECEIPT_PUBLISHED' and pt['source_freeze_sha256']==self.q['source_freeze_sha256'],'published receipt and source identity')
+        for key,expected_count in (('download_reservations',1),('download_invocations',1),('download_completed',1),('receiving_invocations',1)):
+            exact_int(pt[key],expected_count,'published successor transport '+key)
         for key in ('run_id','job_id','artifact_id','artifact_digest','artifact_size'):need(pt[key]==self.meta[key],'published artifact identity '+key)
         self.published_runtime_counts=runtime_counter_observation({'attempts':pt['runtime_counts'],'runtime_counts_pending_original_artifact':pt['runtime_counts_pending_original_artifact']},allow_pending=False)
         self.report['pretransport_provenance']={'claim_commit':commit,'expected_sha256':sha(self.file('EXPECTED.json')),'receiver_sha256':RECEIVER_SHA,'successor_download_invocations':1,'successor_receiving_invocations':1}
