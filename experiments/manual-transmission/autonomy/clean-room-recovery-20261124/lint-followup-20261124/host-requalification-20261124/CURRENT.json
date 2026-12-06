@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_ACTIVATION_OBSERVED_RUNTIME_PENDING",
+  "status": "SPELL_FACE_SUCCESSOR_ARTIFACT_DOWNLOAD_RESERVED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:24:32.216Z",
+  "updated_utc": "2026-12-06T07:26:49.157Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -254,8 +254,29 @@
       "run_number": 2,
       "attempt": 1,
       "workflow_id": 430817886,
-      "status": "in_progress",
-      "observed_utc": "2026-12-06T07:24:32.216Z"
+      "status": "completed",
+      "observed_utc": "2026-12-06T07:24:32.216Z",
+      "conclusion": "failure"
+    },
+    "receiving": {
+      "state": "DOWNLOAD_RESERVED",
+      "download_reservations": 1,
+      "download_invocations": 0,
+      "download_completed": 0,
+      "receiving_invocations": 0,
+      "runtime_counts_pending_original_artifact": true,
+      "runtime_counts": {
+        "readiness_started": null,
+        "readiness_completed": null,
+        "qualification_started": null,
+        "qualification_completed": null
+      },
+      "source_freeze_sha256": "26defdac2a605204bd091e9a26b2962cf7c4392b6bf651bc29702ad60fd1c185",
+      "run_id": 47622653167,
+      "job_id": 145996980575,
+      "artifact_id": 15975849504,
+      "artifact_digest": "sha256:cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
+      "artifact_size": 6633
     }
   }
 }
