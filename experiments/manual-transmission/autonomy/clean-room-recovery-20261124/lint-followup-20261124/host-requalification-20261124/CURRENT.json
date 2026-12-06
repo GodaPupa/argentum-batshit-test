@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_QUALIFICATION_RESERVED",
+  "status": "SPELL_FACE_SUCCESSOR_ACTIVATION_OBSERVED_RUNTIME_PENDING",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:19:42.349Z",
+  "updated_utc": "2026-12-06T07:24:32.216Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -208,10 +208,10 @@
   "qualification_outcome": "UNSUCCESSFUL_ORDINARY_ASSERTION_AND_INCOMPLETE_INVENTORY",
   "spell_face_successor": {
     "authority": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/AUTHORIZATION.json",
-    "state": "QUALIFICATION_RESERVED",
+    "state": "ACTIVATION_OBSERVED_RUNTIME_PENDING",
     "formal_qualification_authorized": 1,
-    "formal_qualification_started": 0,
-    "hosted_activations": 0,
+    "formal_qualification_started": null,
+    "hosted_activations": 1,
     "session": "6afe2f08-d3f4-83e9-a188-96ea6a8fa020",
     "prior_owner_and_lease": "PRESERVED",
     "source_predecessor": "9ae883029afe28e1969179b00343e2ebafc836e8",
@@ -245,6 +245,17 @@
       "readiness_helper_sha256": "07c9841519d1d8664a0dd6d19692c087497cdf3b22490c3f284e690b700bfded",
       "readiness_helper_blob": "875bdb21b0408ebbbb59224ebb6ab7967870bb2c",
       "run_number": 2
+    },
+    "runtime_counts_pending_original_artifact": true,
+    "activation": {
+      "event": "b021bae85ceee50d28a0f409831229f07c417219",
+      "run_id": 47622653167,
+      "job_id": 145996980575,
+      "run_number": 2,
+      "attempt": 1,
+      "workflow_id": 430817886,
+      "status": "in_progress",
+      "observed_utc": "2026-12-06T07:24:32.216Z"
     }
   }
 }
