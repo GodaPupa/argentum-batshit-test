@@ -1,0 +1,16 @@
+SYNTHETIC exact reservation preserves historical counters and uncertainty PASS
+SYNTHETIC pending transport remains unknown PASS
+SYNTHETIC pending receiver remains unknown PASS
+SYNTHETIC failed qualification receipt preserved without admission PASS
+duplicate reservation REJECT successor receipt already reserved
+unverified ZIP REJECT original ZIP size and digest
+duplicate invocation REJECT single reserved transport
+receipt before invocation REJECT receiver invocation pending
+duplicate receipt REJECT receiver invocation pending
+changed source freeze REJECT reserved source freeze unchanged
+impossible runtime order REJECT runtime completion order
+changed provider already_received REJECT no prior successor receipt
+changed provider prior_receipt_count REJECT no prior successor receipt
+changed provider branch REJECT exact repository and branch
+changed provider artifact_id REJECT positive provider identities
+changed provider attempt REJECT exact successor attempt
