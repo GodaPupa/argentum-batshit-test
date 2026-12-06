@@ -280,7 +280,11 @@ class Reader:
         verifier_bytes=self.raw(SOURCE,RECORD+'/verify_dispatch.py')
         module=types.ModuleType('_manual_successor_immutable_verifier');module.__file__=str(self.args.repo/RECORD/'verify_dispatch.py')
         exec(compile(verifier_bytes,module.__file__,'exec'),module.__dict__);module.ROOT=self.args.repo
-        module.verify_spell_face_source_draft(SOURCE);module.verify_host_successor(SOURCE_BASIS)
+        module.verify_m14_successor(module.LINT_PREDECESSOR)
+        module.verify_lint_successor(module.HOST_PREDECESSOR)
+        module.verify_host_successor(SOURCE_BASIS)
+        module.verify_spell_face_source_draft(SOURCE)
+        self.report['source_verifier_invocations']=4
         self.verifier=module;self.pins=pins;self.pins_bytes=pins_bytes;self.charter_bytes=authority;self.charter=parse(authority)
         self.report['source_bindings_verified']=381;self.report['source_pins_sha256']=PINS_SHA
         return True
