@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_DOWNLOAD_INVOCATION_PENDING",
+  "status": "SPELL_FACE_SUCCESSOR_DOWNLOAD_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:27:20.142Z",
+  "updated_utc": "2026-12-06T07:28:10.526Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -259,10 +259,10 @@
       "conclusion": "failure"
     },
     "receiving": {
-      "state": "DOWNLOAD_INVOCATION_PENDING",
+      "state": "DOWNLOAD_VERIFIED",
       "download_reservations": 1,
-      "download_invocations": null,
-      "download_completed": 0,
+      "download_invocations": 1,
+      "download_completed": 1,
       "receiving_invocations": 0,
       "runtime_counts_pending_original_artifact": true,
       "runtime_counts": {
