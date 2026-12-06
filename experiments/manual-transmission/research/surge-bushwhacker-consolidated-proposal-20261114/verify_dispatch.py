@@ -626,9 +626,12 @@ def verify_spell_face_source_draft(source):
     for path,pin in new['bindings'].items():
         data=raw(source,path)
         check(pin==dict(sha256=digest(data),bytes=len(data)),'spell-face source binding '+path)
-    metadata=new['spell_face_successor']
-    check(metadata['state']=='DRAFT_NOT_FROZEN' and metadata['qualification_started']==0,'spell-face proof is draft only')
-    check((metadata['ordinary_baseline'],metadata['ordinary_additive'],metadata['ordinary_total'],metadata['historical_skips'])==(19429,17,19446,43),'spell-face ordinary contract')
+    metadata=dict(state='DRAFT_NOT_FROZEN',source_predecessor=prior,
+                  authority_commit='cc5d7b8db123ffb3ea66f9ad01f662ad38bd88c7',
+                  baseline_bindings=378,added_bindings=[context,enum,test],binding_count=381,
+                  ordinary_baseline=19429,ordinary_additive=17,ordinary_total=19446,
+                  historical_skips=43,qualification_limit=1,qualification_started=0)
+    check(new['spell_face_successor']==metadata,'spell-face exact successor metadata')
     data=raw(source,test);names=re.findall(r'^\s*test\("([^\"]+)"\)',data.decode(),re.M)
     inventory=json.loads(raw(source,inventory_path))
     prefix='mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'
@@ -655,6 +658,63 @@ def verify_spell_face_source_draft(source):
     before,tail=actual.split(begin);_,after=tail.split(finish)
     check(before+after==previous,'spell-face historical verifier bytes unchanged')
     return new
+
+def verify_spell_face_authority_draft(envelope):
+    """Fail-closed successor activation proof; not yet connected to dispatch."""
+    check(not ({'clean_room','lint_followup','host_requalification'}&set(envelope)),'spell-face exclusive authority')
+    expected=dict(recovery_id=HOST_EPOCH,branch=CLEAN_BRANCH,attempt=1,
+                  attempt_id=HOST_EPOCH+'/spell-face-ci-01',candidate_index='02')
+    check(envelope['spell_face_successor']==expected,'spell-face authority identity')
+    first=envelope['first_parent'];source=envelope['source'];validation=envelope['validation'];event=envelope['event']
+    q=envelope['qualification'];ns=HOST_NAMESPACE+'/SPELL_FACE_SUCCESSOR_01'
+    authority=raw('cc5d7b8db123ffb3ea66f9ad01f662ad38bd88c7',ns+'/AUTHORIZATION.json')
+    check(raw(first,ns+'/AUTHORIZATION.json')==authority==raw(source,ns+'/AUTHORIZATION.json'),'spell-face immutable grant')
+    grant=json.loads(authority)
+    check(grant['recovery_id']==HOST_EPOCH and grant['source_predecessor']=='9ae883029afe28e1969179b00343e2ebafc836e8','spell-face prior source authority')
+    check(grant['counters']==dict(formal_qualification_authorized=1,formal_qualification_started=0,hosted_activations=0),'spell-face one-run grant')
+    current=json.loads(raw(first,HOST_NAMESPACE+'/CURRENT.json'))
+    prior=json.loads(raw('8ba711c0395fedc59be5aff50c6034b3314a665c',HOST_NAMESPACE+'/CURRENT.json'))
+    check(current['recovery_id']==HOST_EPOCH and current['branch']==CLEAN_BRANCH,'spell-face ledger identity')
+    check(current['owner']==current['lease']['owner']==HOST_OWNER and current['lease']['sole_source_writer'] is True,'spell-face sole owner')
+    check(current['lease']['scheduled_executor_enabled'] is False and current['lease']['writable_ref']=='refs/heads/'+CLEAN_BRANCH,'spell-face scheduled executor disabled')
+    check(current['attempts']==prior['attempts'] and current['prior_consumed_attempts']==prior['prior_consumed_attempts'],'spell-face historical counters preserved')
+    check(current['artifact_recovery_01']==prior['artifact_recovery_01'],'spell-face historical recovery and uncertainty preserved')
+    check(current['safeguards']==prior['safeguards'] and current['safeguards']['phase2_games']==current['safeguards']['phase2_seeds']==0,'spell-face safeguards')
+    check(current['admitted'] is False and current['status']=='SPELL_FACE_SUCCESSOR_QUALIFICATION_RESERVED','spell-face reserved before admission')
+    successor=current['spell_face_successor']
+    check(successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activations']==1,'spell-face single reservation before actual start')
+    check(successor['state']=='QUALIFICATION_RESERVED' and successor['source_freeze']==q,'spell-face exact reserved freeze')
+    check(q['candidate_index']=='02' and q['source']==source and q['binding_count']==381,'spell-face Candidate02 source')
+    check(q['validation']==validation and q['workflow_path']==HOST_WORKFLOW_PATH,'spell-face validation and workflow')
+    check(git('merge-base','--is-ancestor',source,first)=='','spell-face source before reservation')
+    intervening=set(git('diff','--name-only',source,first).splitlines())
+    check(all(path.startswith(HOST_NAMESPACE+'/') for path in intervening),'spell-face only operational carrier changes')
+    check(git('show','-s','--format=%P',event).split()==[first,validation],'spell-face event ordered parents')
+    check(git('show','-s','--format=%P',validation)==source,'spell-face validation parent')
+    check(git('diff','--name-only',source,validation)==HOST_WORKFLOW_PATH and git('diff','--name-only',first,event)==HOST_WORKFLOW_PATH,'spell-face workflow-only event')
+    check(git('rev-parse',source+'^{tree}')==q['source_tree'] and git('rev-parse',validation+'^{tree}')==q['validation_tree'],'spell-face immutable trees')
+    check(git('rev-parse',source+':'+RECORD+'/CANDIDATE_PINS.json')==q['candidate_pins_blob'],'spell-face immutable pins blob')
+    workflow=raw(first,ns+'/CI_ACTIVATION_SUCCESSOR.yml')
+    check(raw(event,HOST_WORKFLOW_PATH)==raw(validation,HOST_WORKFLOW_PATH)==workflow,'spell-face exact workflow bytes')
+    check(git('rev-parse',event+':'+HOST_WORKFLOW_PATH)==q['workflow_blob'] and digest(workflow)==q['workflow_sha256'],'spell-face workflow binding')
+    freeze=raw(first,ns+'/SOURCE_FREEZE_SUCCESSOR.json')
+    check(digest(freeze)==q['source_freeze_sha256'],'spell-face freeze hash')
+    frozen=json.loads(freeze)['qualification']
+    check(all(q[k]==v for k,v in frozen.items()),'spell-face freeze fields')
+    extensions={'validation','validation_tree','workflow_path','workflow_blob','workflow_sha256',
+                'source_freeze_sha256','receiver_sha256','receiver_blob','readback_sha256','readback_blob',
+                'readiness_contract_sha256','readiness_helper_sha256','readiness_helper_blob','run_number'}
+    check(set(q)==set(frozen)|extensions,'spell-face exact freeze fields')
+    for filename,key in [('hosted_runtime_successor.py','readiness_helper'),('receive_successor.py','receiver'),('immutable_successor_readback.py','readback')]:
+        path=ns+'/'+filename;data=raw(first,path)
+        check(digest(data)==q[key+'_sha256'] and git('rev-parse',first+':'+path)==q[key+'_blob'],'spell-face '+key+' bytes')
+    contract=raw(first,ns+'/READINESS_CONTRACT_SUCCESSOR.json')
+    check(digest(contract)==q['readiness_contract_sha256'] and json.loads(contract)['full_source_bindings']==381,'spell-face readiness contract')
+    check(type(envelope['job_id']) is int and envelope['job_id']>0 and str(envelope['run']).isdigit() and envelope['attempt']==1,'spell-face provider identities')
+    check(type(q['run_number']) is int and q['run_number']>0,'spell-face frozen workflow run number')
+    verify_spell_face_source_draft(source)
+    verify_host_successor('9ae883029afe28e1969179b00343e2ebafc836e8')
+    return current
 # END DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)
 def verify(envelope):
     source=envelope['source'];q=envelope['qualification'];grant=envelope['grant']
