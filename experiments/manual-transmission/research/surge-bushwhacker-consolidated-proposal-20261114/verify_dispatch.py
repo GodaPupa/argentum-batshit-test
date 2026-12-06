@@ -656,7 +656,11 @@ def verify_spell_face_source_draft(source):
     finish=b'# END DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)\n'
     check(actual.count(begin)==actual.count(finish)==1,'spell-face bounded verifier addition')
     before,tail=actual.split(begin);_,after=tail.split(finish)
-    check(before+after==previous,'spell-face historical verifier bytes unchanged')
+    restored=before+after
+    for old_route,new_route in SPELL_FACE_ROUTE_REPLACEMENTS:
+        check(restored.count(new_route.encode())==1,'spell-face exact successor routing')
+        restored=restored.replace(new_route.encode(),old_route.encode(),1)
+    check(restored==previous,'spell-face historical verifier bytes unchanged')
     return new
 
 def verify_spell_face_authority_draft(envelope):
@@ -715,18 +719,44 @@ def verify_spell_face_authority_draft(envelope):
     verify_spell_face_source_draft(source)
     verify_host_successor('9ae883029afe28e1969179b00343e2ebafc836e8')
     return current
+
+def verify_spell_face_readiness_draft(envelope):
+    """Require the actual hosted readiness evidence before successor qualification."""
+    import importlib.util
+    q=envelope['qualification'];first=envelope['first_parent'];ns=HOST_NAMESPACE+'/SPELL_FACE_SUCCESSOR_01'
+    expected=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='GodaPupa/argentum-batshit-test',
+                  GITHUB_REF='refs/heads/'+CLEAN_BRANCH,GITHUB_EVENT_NAME='push',
+                  GITHUB_SHA=envelope['event'],GITHUB_RUN_ID=envelope['run'],GITHUB_RUN_ATTEMPT='1',
+                  GITHUB_RUN_NUMBER=str(q['run_number']),GITHUB_JOB='verify')
+    check(all(os.environ.get(k)==v for k,v in expected.items()),'spell-face actual hosted execution environment')
+    check(git('rev-parse','HEAD')==envelope['validation'],'spell-face exact validation checkout')
+    runtime=Path(os.environ['RUNNER_TEMP'])/'manual-host-requalification-runtime'
+    helper=Path(os.environ['RUNNER_TEMP'])/'manual-host-requalification-tools'/'hosted_runtime.py'
+    helper_bytes=raw(first,ns+'/hosted_runtime_successor.py')
+    check(helper.is_file() and not helper.is_symlink() and helper.read_bytes()==helper_bytes and digest(helper_bytes)==q['readiness_helper_sha256'],'spell-face exact readiness helper')
+    contract_bytes=raw(first,ns+'/READINESS_CONTRACT_SUCCESSOR.json')
+    check((runtime/'READINESS_CONTRACT.json').read_bytes()==contract_bytes,'spell-face exact readiness contract')
+    check(json.loads((runtime/'RECOVERY_EVENT.json').read_bytes())==envelope,'spell-face exact runtime envelope')
+    spec=importlib.util.spec_from_file_location('_manual_spell_face_readiness_frozen',helper)
+    check(spec is not None and spec.loader is not None,'spell-face readiness auditor import')
+    module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+    result=module.audit_readiness(runtime,json.loads(contract_bytes),envelope)
+    check(isinstance(result,dict) and result.get('state')=='READINESS_AUDIT_PASS','spell-face hosted readiness passed')
+SPELL_FACE_ROUTE_REPLACEMENTS=(("    host_requalification='host_requalification' in envelope\n    if host_requalification:verify_host_requalification_authority(envelope)\n", "    host_requalification='host_requalification' in envelope\n    spell_face='spell_face_successor' in envelope\n    if spell_face:verify_spell_face_authority_draft(envelope)\n    elif host_requalification:verify_host_requalification_authority(envelope)\n"), ('    proof_source=LINT_PREDECESSOR if (lint_followup or host_requalification) else source\n    normalization_source=NORMALIZED_SOURCE if (clean_room or lint_followup or host_requalification) else source\n', '    proof_source=LINT_PREDECESSOR if (lint_followup or host_requalification or spell_face) else source\n    normalization_source=NORMALIZED_SOURCE if (clean_room or lint_followup or host_requalification or spell_face) else source\n'), ('    if clean_room or lint_followup or host_requalification:amended_audit_sha=verify_m14_successor(proof_source)\n    if lint_followup or host_requalification:verify_lint_successor(HOST_PREDECESSOR if host_requalification else source)\n    if host_requalification:verify_host_successor(source)\n', "    if clean_room or lint_followup or host_requalification or spell_face:amended_audit_sha=verify_m14_successor(proof_source)\n    if lint_followup or host_requalification or spell_face:verify_lint_successor(HOST_PREDECESSOR if (host_requalification or spell_face) else source)\n    if host_requalification or spell_face:verify_host_successor('9ae883029afe28e1969179b00343e2ebafc836e8' if spell_face else source)\n"), ("    if q['candidate_index']=='02':exceptions.add('rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt')\n", "    if q['candidate_index']=='02':exceptions.add('rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt')\n    if spell_face:exceptions.update({'rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/actions/spell/CastSpellHandler.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/EnumerationContext.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastSpellEnumerator.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt'})\n"), ("    current=json.loads(raw(HISTORICAL_CHECKPOINT if (clean_room or lint_followup or host_requalification) else envelope['first_parent'],'experiments/manual-transmission/autonomy/CURRENT.json'))\n    if not (clean_room or lint_followup or host_requalification):\n", "    current=json.loads(raw(HISTORICAL_CHECKPOINT if (clean_room or lint_followup or host_requalification or spell_face) else envelope['first_parent'],'experiments/manual-transmission/autonomy/CURRENT.json'))\n    if not (clean_room or lint_followup or host_requalification or spell_face):\n"), ('    if host_requalification:verify_host_runtime_readiness(envelope)\n    return pins\n', '    if spell_face:verify_spell_face_readiness_draft(envelope)\n    elif host_requalification:verify_host_runtime_readiness(envelope)\n    return pins\n'))
 # END DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)
 def verify(envelope):
     source=envelope['source'];q=envelope['qualification'];grant=envelope['grant']
     clean_room='clean_room' in envelope
     lint_followup='lint_followup' in envelope
     host_requalification='host_requalification' in envelope
-    if host_requalification:verify_host_requalification_authority(envelope)
+    spell_face='spell_face_successor' in envelope
+    if spell_face:verify_spell_face_authority_draft(envelope)
+    elif host_requalification:verify_host_requalification_authority(envelope)
     elif lint_followup:verify_lint_followup_authority(envelope)
     elif clean_room:verify_clean_room_authority(envelope)
     # Historical proofs still read S1; actual source bindings read S2 or the authorized S3.
-    proof_source=LINT_PREDECESSOR if (lint_followup or host_requalification) else source
-    normalization_source=NORMALIZED_SOURCE if (clean_room or lint_followup or host_requalification) else source
+    proof_source=LINT_PREDECESSOR if (lint_followup or host_requalification or spell_face) else source
+    normalization_source=NORMALIZED_SOURCE if (clean_room or lint_followup or host_requalification or spell_face) else source
     amended_audit_sha='ef6e33a446f30bd8d4e64bd5649baba9bc4a0c0e96b9e91057ff22fe4dfe7e9d'
     proposal='888ad9f24b0a6f9dc84376f0204ee24bf9538838'
     check(grant['explicit_user_grant'] is True and grant['proposal_commit']==proposal,'explicit grant')
@@ -791,9 +821,9 @@ def verify(envelope):
         check(all(new_pins[k]==v for k,v in old_pins.items() if k!='bindings'),'unrelated pin metadata unchanged')
         check(set(new_pins['bindings'])==set(old_pins['bindings']),'exact binding path set unchanged')
         check({path for path in old_pins['bindings'] if old_pins['bindings'][path]!=new_pins['bindings'][path]}=={audit_path,RECORD+'/verify_dispatch.py'},'only audit/verifier pins changed')
-    if clean_room or lint_followup or host_requalification:amended_audit_sha=verify_m14_successor(proof_source)
-    if lint_followup or host_requalification:verify_lint_successor(HOST_PREDECESSOR if host_requalification else source)
-    if host_requalification:verify_host_successor(source)
+    if clean_room or lint_followup or host_requalification or spell_face:amended_audit_sha=verify_m14_successor(proof_source)
+    if lint_followup or host_requalification or spell_face:verify_lint_successor(HOST_PREDECESSOR if (host_requalification or spell_face) else source)
+    if host_requalification or spell_face:verify_host_successor('9ae883029afe28e1969179b00343e2ebafc836e8' if spell_face else source)
     for name,pin in manifest['files'].items():
         check(digest(raw(proposal,RECORD+'/'+name))==pin['sha256'],'immutable proposal history '+name)
         if audit_grant is not None and name=='audit_reports.py':
@@ -849,10 +879,11 @@ def verify(envelope):
     changes=set(git('diff','--name-only',reviewed,source).splitlines())
     exceptions={docs,proto['snapshot_path'],proto['shipping_production_paths'][1]['path']}
     if q['candidate_index']=='02':exceptions.add('rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt')
+    if spell_face:exceptions.update({'rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/actions/spell/CastSpellHandler.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/EnumerationContext.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastSpellEnumerator.kt','rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt'})
     for path,pin in protected['bindings'].items():
         if path not in exceptions:check(raw(source,path)==raw(reviewed,path),'protected original '+path)
-    current=json.loads(raw(HISTORICAL_CHECKPOINT if (clean_room or lint_followup or host_requalification) else envelope['first_parent'],'experiments/manual-transmission/autonomy/CURRENT.json'))
-    if not (clean_room or lint_followup or host_requalification):
+    current=json.loads(raw(HISTORICAL_CHECKPOINT if (clean_room or lint_followup or host_requalification or spell_face) else envelope['first_parent'],'experiments/manual-transmission/autonomy/CURRENT.json'))
+    if not (clean_room or lint_followup or host_requalification or spell_face):
         check(current['owner'] is not None and current['lease']['owner']==current['owner'],'sole foreground lease')
         check(current['status']=='WORKING' and current['automation']['enabled_at_latest_readback'] is False,'execution state')
         check(current['safeguards']['phase2_games']==current['safeguards']['phase2_seeds']==0,'official counters')
@@ -882,7 +913,8 @@ def verify(envelope):
         check(pins['predecessor']['source']=='2b195520143045981fe4fdb64a16169473f0dbde','predecessor identity')
         check(pins['predecessor']['archive_sha256']==prior['local_archive']['sha256'],'predecessor archive pin')
     else:check(q['candidate_index']=='01','candidate cap')
-    if host_requalification:verify_host_runtime_readiness(envelope)
+    if spell_face:verify_spell_face_readiness_draft(envelope)
+    elif host_requalification:verify_host_runtime_readiness(envelope)
     return pins
 if __name__=='__main__':
     path=Path(sys.argv[1]) if len(sys.argv)>1 else Path(os.environ['RUNNER_TEMP'])/'RECOVERY_EVENT.json'
