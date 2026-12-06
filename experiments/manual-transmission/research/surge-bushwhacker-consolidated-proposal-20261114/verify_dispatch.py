@@ -688,7 +688,7 @@ def verify_spell_face_authority_draft(envelope):
     successor=current['spell_face_successor']
     check(successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activations']==1,'spell-face single reservation before actual start')
     check(successor['state']=='QUALIFICATION_RESERVED' and successor['source_freeze']==q,'spell-face exact reserved freeze')
-    check(q['candidate_index']=='02' and q['source']==source and q['binding_count']==381,'spell-face Candidate02 source')
+    check(q['candidate_index']=='02' and q['source']==source and q['source_basis']=='9ae883029afe28e1969179b00343e2ebafc836e8' and q['binding_count']==381,'spell-face Candidate02 source')
     check(q['validation']==validation and q['workflow_path']==HOST_WORKFLOW_PATH,'spell-face validation and workflow')
     check(git('merge-base','--is-ancestor',source,first)=='','spell-face source before reservation')
     intervening=set(git('diff','--name-only',source,first).splitlines())
@@ -704,6 +704,7 @@ def verify_spell_face_authority_draft(envelope):
     freeze=raw(first,ns+'/SOURCE_FREEZE_SUCCESSOR.json')
     check(digest(freeze)==q['source_freeze_sha256'],'spell-face freeze hash')
     frozen=json.loads(freeze)['qualification']
+    check(set(frozen)=={'source','source_tree','source_basis','candidate_index','binding_count','candidate_pins_blob','receiving_ledger_sha256'},'spell-face exact base freeze fields')
     check(all(q[k]==v for k,v in frozen.items()),'spell-face freeze fields')
     extensions={'validation','validation_tree','workflow_path','workflow_blob','workflow_sha256',
                 'source_freeze_sha256','receiver_sha256','receiver_blob','readback_sha256','readback_blob',
