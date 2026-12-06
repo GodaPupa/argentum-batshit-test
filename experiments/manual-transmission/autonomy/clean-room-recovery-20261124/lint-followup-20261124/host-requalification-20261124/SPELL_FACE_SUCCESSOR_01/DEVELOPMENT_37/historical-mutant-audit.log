@@ -1,0 +1,15 @@
+M01-surge-price PASS {"executed": 2, "failures": 1, "rows": 5, "skips": 3}
+M02-red-payment PASS {"executed": 2, "failures": 1, "rows": 20, "skips": 18}
+M03-paid-guard PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M04-other-filter PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M05-controller-filter PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M06-toughness PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M07-granted-haste PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M08-duration PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M09-intrinsic-haste PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M10-entity-only-exclusion PASS {"executed": 2, "failures": 1, "rows": 10, "skips": 8}
+M11-exclude-none PASS {"executed": 2, "failures": 1, "rows": 10, "skips": 8}
+M12-followed-origin PASS {"executed": 2, "failures": 1, "rows": 10, "skips": 8}
+M13-missing-choice PASS {"executed": 2, "failures": 1, "rows": 32, "skips": 30}
+M14-copy-choice PASS {"executed": 2, "failures": 1, "rows": 20, "skips": 18}
+AUDIT-ONLY: original prior reports, no mutation, build, qualification or CI invocation

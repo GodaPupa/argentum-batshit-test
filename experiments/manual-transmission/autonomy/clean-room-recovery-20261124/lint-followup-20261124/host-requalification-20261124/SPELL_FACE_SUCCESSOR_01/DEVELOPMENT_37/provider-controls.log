@@ -1,0 +1,8 @@
+SYNTHETIC matching provider run/job/artifact PASS; no real artifact
+wrong run number REJECT API run number
+rerun attempt REJECT API run attempt
+wrong event REJECT API run repository/branch/event
+wrong job REJECT API actual job ID
+self hosted runner REJECT API standard Ubuntu24.04 hosted runner labels
+wrong artifact digest REJECT API original artifact name/digest/availability
+expired artifact REJECT API original artifact name/digest/availability
