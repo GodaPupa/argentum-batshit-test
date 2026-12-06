@@ -598,6 +598,64 @@ def verify_host_runtime_readiness(envelope):
     result=module.audit_readiness(runtime,json.loads(contract_bytes),envelope)
     check(isinstance(result,dict) and result.get('state')=='READINESS_AUDIT_PASS','host actual MockK and nine Flyway cases passed before qualification')
 # END EXACT HOST REQUALIFICATION AUTHORITY
+# BEGIN DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)
+def verify_spell_face_source_draft(source):
+    """Verify prospective source bytes; this does not authorize or launch a run."""
+    import re
+    base='8ba711c0395fedc59be5aff50c6034b3314a665c'
+    prior='9ae883029afe28e1969179b00343e2ebafc836e8'
+    ns=HOST_NAMESPACE+'/SPELL_FACE_SUCCESSOR_01'
+    auth=ns+'/AUTHORIZATION.json';inventory_path=ns+'/PROSPECTIVE_ORDINARY_INVENTORY_DRAFT_02.json'
+    cost='rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt'
+    handler='rules-engine/src/main/kotlin/com/wingedsheep/engine/handlers/actions/spell/CastSpellHandler.kt'
+    zone='rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt'
+    context='rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/EnumerationContext.kt'
+    enum='rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastSpellEnumerator.kt'
+    test='mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt'
+    audit=RECORD+'/audit_reports.py';verifier=RECORD+'/verify_dispatch.py';pin_path=RECORD+'/CANDIDATE_PINS.json'
+    check(git('merge-base','--is-ancestor',base,source)=='','spell-face source lineage')
+    check(raw(source,auth)==raw(base,auth),'spell-face exact original authority')
+    delta=set(git('diff','--name-only',base,source).splitlines())
+    changed={cost,handler,zone,audit,verifier};added={context,enum,test}
+    outside={path for path in delta if not path.startswith(HOST_NAMESPACE+'/')}
+    check(outside==changed|added|{pin_path},'spell-face exact source allowlist')
+    old=json.loads(raw(prior,pin_path));new=json.loads(raw(source,pin_path))
+    check({k:v for k,v in old.items() if k!='bindings'}=={k:v for k,v in new.items() if k not in ('bindings','spell_face_successor')},'spell-face historical metadata')
+    check(len(old['bindings'])==378 and len(new['bindings'])==381 and set(new['bindings'])==set(old['bindings'])|added,'spell-face full binding paths')
+    check({p for p in old['bindings'] if old['bindings'][p]!=new['bindings'][p]}==changed,'spell-face exact changed historical bindings')
+    for path,pin in new['bindings'].items():
+        data=raw(source,path)
+        check(pin==dict(sha256=digest(data),bytes=len(data)),'spell-face source binding '+path)
+    metadata=new['spell_face_successor']
+    check(metadata['state']=='DRAFT_NOT_FROZEN' and metadata['qualification_started']==0,'spell-face proof is draft only')
+    check((metadata['ordinary_baseline'],metadata['ordinary_additive'],metadata['ordinary_total'],metadata['historical_skips'])==(19429,17,19446,43),'spell-face ordinary contract')
+    data=raw(source,test);names=re.findall(r'^\s*test\("([^\"]+)"\)',data.decode(),re.M)
+    inventory=json.loads(raw(source,inventory_path))
+    prefix='mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\t'
+    check(len(names)==len(set(names))==17 and inventory['identities']==[prefix+n for n in names],'spell-face exact prospective identities')
+    check((inventory['baseline_total'],inventory['additive_total'],inventory['successor_total'],inventory['baseline_historical_skips'],inventory['added_skips'])==(19429,17,19446,43,0),'spell-face inventory totals')
+    check(inventory['test_sha256']==digest(data),'spell-face exact test bytes')
+    current=raw(source,audit);historical=raw(prior,audit)
+    start=b'    # Successor: retain all baseline identities and add only the seventeen frozen regressions.\n'
+    end=b"    require(sum(ordinary.values())==19446 and sum(baseline['ordinary']['skips'].values())==43,'spell-face ordinary inventory count drift')\n"
+    check(current.count(start)==current.count(end)==1,'spell-face one audit addition')
+    before,tail=current.split(start);addition,after=tail.split(end)
+    check(before+after==historical,'spell-face historical audit preserved')
+    expected=['    spell_face_names=(']+['        '+repr(n)+',' for n in names]+[
+        '    )',
+        "    spell_face_rows=Counter({'mtg-sets/2023/tests\\tcom.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest\\t'+name:1 for name in spell_face_names})",
+        "    require(len(spell_face_names)==len(spell_face_rows)==17 and not (set(spell_face_rows)&set(ordinary)),'spell-face exact additive ordinary identities')",
+        '    ordinary.update(spell_face_rows)',
+    ]
+    check(addition.decode()=='\n'.join(expected)+'\n','spell-face exact audit addition')
+    previous=raw(prior,verifier);actual=raw(source,verifier)
+    begin=b'# BEGIN DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)\n'
+    finish=b'# END DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)\n'
+    check(actual.count(begin)==actual.count(finish)==1,'spell-face bounded verifier addition')
+    before,tail=actual.split(begin);_,after=tail.split(finish)
+    check(before+after==previous,'spell-face historical verifier bytes unchanged')
+    return new
+# END DRAFT SPELL-FACE SOURCE PROOF (NOT DISPATCH AUTHORITY)
 def verify(envelope):
     source=envelope['source'];q=envelope['qualification'];grant=envelope['grant']
     clean_room='clean_room' in envelope
