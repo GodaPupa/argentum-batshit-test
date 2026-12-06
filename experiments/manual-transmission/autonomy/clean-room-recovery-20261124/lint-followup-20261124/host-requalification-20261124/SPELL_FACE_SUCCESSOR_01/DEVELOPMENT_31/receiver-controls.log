@@ -1,0 +1,13 @@
+unfinalized source pins REJECT invalid immutable object identity SOURCE
+SYNTHETIC matching failed terminal metadata PASS (not admission)
+duplicate prior receipt REJECT wrong independently observed prior_receipt_count
+wrong run number REJECT successor attempt and workflow run number
+rerun attempt REJECT successor attempt and workflow run number
+already received REJECT already received artifact
+unverified reconciliation REJECT live receiving gate
+artifact substitution REJECT wrong artifact_id
+bad digest REJECT wrong artifact_digest
+owner conflict REJECT live receiving gate
+adverse scheduler REJECT live receiving gate
+SYNTHETIC safe original zip and manifest PASS
+unsafe archive path REJECT unsafe original ZIP path
