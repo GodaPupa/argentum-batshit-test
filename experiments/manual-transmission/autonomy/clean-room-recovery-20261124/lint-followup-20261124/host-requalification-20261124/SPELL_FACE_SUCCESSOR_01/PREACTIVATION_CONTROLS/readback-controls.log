@@ -1,0 +1,11 @@
+SYNTHETIC exact full gate counts PASS (no qualification)
+missing ordinary row REJECT raw audit count: ordinary/rows
+extra skip REJECT raw audit count: ordinary/skips
+missing mutation witness REJECT raw audit count: M14-copy-choice/failures
+missing mutation control REJECT raw audit count: M14-copy-choice/executed
+missing restored suite row REJECT raw audit count: restored/rows
+missing client gate REJECT full client/typecheck audit
+unsafe path REJECT ../escape
+unsafe path REJECT /absolute
+unsafe path REJECT a/../../escape
+unsafe path REJECT a\b
