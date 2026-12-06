@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_RECEIPT_PUBLISHED_READBACK_PENDING",
+  "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-06T07:30:22.422Z",
+  "updated_utc": "2026-12-06T07:31:52.411Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -168,7 +168,7 @@
     "selected_plan": "B_HOSTED_ONCE",
     "retry_allowed": false
   },
-  "next": "Finalize successor receipt/readback and workflow controls, freeze source and procedures, reconcile and run the one authorized hosted qualification.",
+  "next": "No automatic retry: review Java setup version resolution and determine authorization for any additional hosted activation.",
   "ci_receiving_reservation": {
     "run_id": 45695073375,
     "job_id": 139490227770,
@@ -208,7 +208,7 @@
   "qualification_outcome": "HOSTED_SETUP_FAILURE_QUALIFICATION_NOT_STARTED",
   "spell_face_successor": {
     "authority": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/AUTHORIZATION.json",
-    "state": "HOSTED_SETUP_FAILURE_QUALIFICATION_NOT_STARTED",
+    "state": "HOSTED_SETUP_FAILURE_QUALIFICATION_NOT_STARTED_EVIDENCE_VERIFIED",
     "formal_qualification_authorized": 1,
     "formal_qualification_started": 0,
     "hosted_activations": 1,
@@ -277,6 +277,14 @@
       "artifact_id": 15975849504,
       "artifact_digest": "sha256:cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
       "artifact_size": 6633
+    },
+    "readback": {
+      "state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+      "receipt_commit": "cd29ba06ad6947af8966150824a1ba8cbcac3b4a",
+      "report_sha256": "b2e4fc0389afd81881d9e39c3a483f50467b19c147f3d6f4c13781c24392c5eb",
+      "archive_sha256": "cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
+      "qualification_started": 0,
+      "admitted": false
     }
   }
 }

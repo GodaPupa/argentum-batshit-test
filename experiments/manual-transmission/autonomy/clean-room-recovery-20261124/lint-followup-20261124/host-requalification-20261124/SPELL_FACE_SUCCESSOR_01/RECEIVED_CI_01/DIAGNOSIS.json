@@ -1,0 +1,23 @@
+{
+  "schema": "manual-transmission/spell-face-hosted-failure-diagnosis/v1",
+  "state": "JAVA_SETUP_VERSION_RESOLUTION_FAILURE",
+  "event": "b021bae85ceee50d28a0f409831229f07c417219",
+  "run_id": 47622653167,
+  "job_id": 145996980575,
+  "run_number": 2,
+  "attempt": 1,
+  "failed_step": "actions/setup-java",
+  "requested_version": "21.0.13+9",
+  "observed_error": "Could not find satisfied version for SemVer '21.0.13+9'.",
+  "provider_list_included": "21.0.13+9.0.LTS",
+  "readiness_starts": 0,
+  "qualification_starts": 0,
+  "ordinary_results": "NOT_EXECUTED",
+  "mutation_witness_results": "NOT_EXECUTED",
+  "artifact_id": 15975849504,
+  "artifact_bytes": 6633,
+  "artifact_sha256": "cd2d2e090557023226cf632425ce2e95b91400567d0b9ae6bb302b7958ca2346",
+  "readback_state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+  "proposal": "Review a supported setup-java version specifier for the same Temurin build, verify actual runtime and provenance, and obtain authorization for any additional hosted activation before executing it.",
+  "admitted": false
+}
