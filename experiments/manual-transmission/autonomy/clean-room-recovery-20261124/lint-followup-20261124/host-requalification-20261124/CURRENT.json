@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-08T06:31:30.083755+00:00",
+  "updated_utc": "2026-12-08T06:34:59.732824+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -291,14 +291,25 @@
     }
   },
   "java_preflight_01": {
-    "state": "RESERVED_NOT_ACTIVATED",
+    "state": "COMPLETED_SETUP_ONLY_EVIDENCE_PUBLISHED",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/AUTHORIZATION.json",
     "plan": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/PLAN.json",
     "preflight_activation_reservations": 1,
-    "preflight_activations": 0,
+    "preflight_activations": 1,
     "readiness_starts": 0,
     "qualification_starts": 0,
     "previous_hosted_activation_count_preserved": 1,
-    "formal_launch_authorized": false
+    "formal_launch_authorized": false,
+    "run_id": 48003110102,
+    "job_id": 147262750216,
+    "event": "54cd7c11cee6c39fd3b16bc42f613572a96e7458",
+    "artifact_id": 16141174245,
+    "artifact_download_invocations": 1,
+    "artifact_sha256": "d35b56b14455cd08dffee3716121abf4887c15b03af7d67350d512d57b46570f",
+    "setup_result": "PASS",
+    "corrected_setup_version": "21.0.13+9.0.LTS",
+    "result": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/RESULT.json",
+    "prospective_bindings": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/PROSPECTIVE_BINDINGS.json",
+    "readback": "PENDING"
   }
 }

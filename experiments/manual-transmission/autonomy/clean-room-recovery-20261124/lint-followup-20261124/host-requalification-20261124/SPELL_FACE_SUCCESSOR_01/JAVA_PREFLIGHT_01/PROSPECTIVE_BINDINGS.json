@@ -1,0 +1,22 @@
+{
+  "schema": "manual-transmission/candidate02-java-pin-prospective-bindings/v1",
+  "state": "JAVA_PIN_REPAIRED_PREFLIGHT_VERIFIED_NOT_FORMALLY_AUTHORIZED",
+  "prior_source": "dd29030c432e91018c88e693823a7bb46684d224",
+  "prior_validation": "0b9b1fc909044c1a356d94bdc9370f0bcfd51f2c",
+  "prior_event": "b021bae85ceee50d28a0f409831229f07c417219",
+  "prior_workflow_sha256": "03070ec02850b9fc74c7bc1caf04377b63d2be22e22d7ed3c0f12703da160d61",
+  "corrected_workflow_sha256": "aa14edecc75c0dc11d6f4c8c9c31e89600498eaf31bd2779a19deb3ec965f402",
+  "workflow_changes": [
+    "setup-java java-version: 21.0.13+9 -> 21.0.13+9.0.LTS"
+  ],
+  "corrected_workflow_copy": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/CI_ACTIVATION_JAVA_PIN_PROSPECTIVE.yml",
+  "prior_readiness_contract_sha256": "0d01ba5cf035cd73a31d9fde45e9357182c9e4c599ef1da6d0a8c4c1fec6a6ab",
+  "corrected_readiness_contract_sha256": "81024489e293e52b336e296be7010ce626898071e3de6522fdcf0bd66384bcc1",
+  "readiness_contract_changes": [
+    "jdk_setup_version only"
+  ],
+  "preflight_run_id": 48003110102,
+  "qualification_authorized": false,
+  "qualification_ready_to_dispatch": false,
+  "reason": "Prior successor authorization and verifier bind the historical workflow and run number; a prospective formal grant and corresponding bindings are required."
+}
