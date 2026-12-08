@@ -1,0 +1,76 @@
+name: Manual Candidate 02 Java setup preflight
+on:
+  push:
+    branches: [manual-transmission/clean-room-recovery-20261124]
+    paths: ['experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/ACTIVATE.json']
+permissions: {contents: read}
+jobs:
+  java-setup-only:
+    if: github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Initialize setup-only evidence
+        run: mkdir -p "$RUNNER_TEMP/manual-java-preflight"
+      - name: Reproduce original setup-java request
+        id: original
+        continue-on-error: true
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: {distribution: temurin, java-version: '21.0.13+9'}
+      - name: Resolve exact listed version
+        id: corrected
+        if: steps.original.outcome == 'failure'
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: {distribution: temurin, java-version: '21.0.13+9.0.LTS'}
+      - name: Verify runtime and official release provenance
+        if: always()
+        shell: bash
+        env:
+          ORIGINAL_OUTCOME: ${{ steps.original.outcome }}
+          CORRECTED_OUTCOME: ${{ steps.corrected.outcome }}
+          CORRECTED_OUTPUT: ${{ steps.corrected.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/manual-java-preflight"
+          mkdir -p "$out"
+          printf 'original=%s\ncorrected=%s\noutput=%s\nrunner_os=%s\nrunner_arch=%s\nrunner_environment=%s\nrun_id=%s\nattempt=%s\n' "$ORIGINAL_OUTCOME" "$CORRECTED_OUTCOME" "$CORRECTED_OUTPUT" "$RUNNER_OS" "$RUNNER_ARCH" "$RUNNER_ENVIRONMENT" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$out/STEP_OUTCOMES.txt"
+          test "$ORIGINAL_OUTCOME" = failure
+          test "$CORRECTED_OUTCOME" = success
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          java -XshowSettings:properties -version > "$out/JAVA_PROPERTIES.txt" 2>&1
+          javac -version > "$out/JAVAC_VERSION.txt" 2>&1
+          cp "$JAVA_HOME/release" "$out/JAVA_RELEASE.txt"
+          grep -Fx 'IMPLEMENTOR="Eclipse Adoptium"' "$out/JAVA_RELEASE.txt"
+          grep -Fx 'JAVA_RUNTIME_VERSION="21.0.13+9-LTS"' "$out/JAVA_RELEASE.txt"
+          grep -Fx 'OS_ARCH="x86_64"' "$out/JAVA_RELEASE.txt"
+          grep -Fx 'javac 21.0.13' "$out/JAVAC_VERSION.txt"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/adoptium/temurin21-binaries/releases/tags/jdk-21.0.13%2B9' > "$out/ADOPTIUM_RELEASE.json"
+          python3 - "$out/ADOPTIUM_RELEASE.json" <<'PY'
+          import json,sys
+          release=json.load(open(sys.argv[1]))
+          assert release['tag_name']=='jdk-21.0.13+9'
+          asset=[a for a in release['assets'] if a['name']=='OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz']
+          assert len(asset)==1 and asset[0]['digest']=='sha256:d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c'
+          assert asset[0]['browser_download_url']=='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz'
+          PY
+          archive="$RUNNER_TEMP/temurin-21.0.13-9.tar.gz"
+          curl --fail --silent --show-error --location 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz' -o "$archive"
+          printf '%s  %s\n' d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c "$archive" | sha256sum -c | tee "$out/ARCHIVE_CHECK.txt"
+          for member in release bin/java bin/javac lib/modules; do
+            expected=$(tar -xOzf "$archive" "jdk-21.0.13+9/$member" | sha256sum | cut -d' ' -f1)
+            actual=$(sha256sum "$JAVA_HOME/$member" | cut -d' ' -f1)
+            printf '%s %s %s\n' "$member" "$expected" "$actual" | tee -a "$out/INSTALLED_FILES.txt"
+            test "$expected" = "$actual"
+          done
+          printf 'PASS: original mismatch reproduced; exact installed release matches official archive\n' | tee "$out/RESULT.txt"
+      - name: Preserve setup-only evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: manual-candidate02-java-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/manual-java-preflight/
+          if-no-files-found: error
+          retention-days: 90
