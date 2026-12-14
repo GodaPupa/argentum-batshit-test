@@ -1,0 +1,20 @@
+{
+  "schema": "manual-transmission/java-pin-entrypoint-boundary/v1",
+  "state": "BLOCKED_NEW_RUN_REJECTED_BY_FROZEN_ENTRYPOINT",
+  "checkpoint": "bbce6ce70c85681af786c8c9810b91e79b99058c",
+  "observed_utc": "2026-12-14T17:19:50.429615+00:00",
+  "frozen_source": "dd29030c432e91018c88e693823a7bb46684d224",
+  "probe_type": "SYNTHETIC_INVALID_ENVELOPES_ACTUAL_FROZEN_QUALIFIER_ENTRYPOINT",
+  "first_rejection": "spell-face authority identity",
+  "second_rejection": "spell-face reserved before admission",
+  "positive_successor_acceptance": "NOT_IMPLEMENTED_OR_TESTED",
+  "reason": "The frozen qualifier imports verify_dispatch.verify directly. That function unconditionally routes spell_face_successor through a historical exact attempt identity and historical unspent-ledger checks. A supplemental identity check before it cannot make the unchanged function accept a distinct new identity and preserved consumed state.",
+  "controls_performed": "Two actual entry-point rejections; zero build/test commands; both 381-binding restorations exact.",
+  "formal_qualification_starts": 0,
+  "candidate_qualified": false,
+  "admitted": false,
+  "phase2_seeds": 0,
+  "phase2_games": 0,
+  "no_bypass_attempted": true,
+  "next": "Resolve the incompatibility with an explicitly allowed versioned qualification-control entry point or narrowly scoped prospective control-source rebinding; preserve historical evidence and all behavioral gates. Do not dispatch until positive and negative actual-entry checks pass."
+}

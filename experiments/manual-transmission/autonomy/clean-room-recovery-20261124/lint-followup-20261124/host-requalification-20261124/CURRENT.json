@@ -315,13 +315,17 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "AUTHORIZED_PROSPECTIVE_BINDINGS_NOT_COMPLETE",
+    "state": "BLOCKED_FROZEN_QUALIFIER_REJECTS_NEW_IDENTITY",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
     "hosted_activations": 0,
     "qualification_starts": 0,
     "prior_attempt_preserved": true,
-    "admitted": false
+    "admitted": false,
+    "entrypoint_control": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/BOUNDARY.json",
+    "control_archive_sha256": "8cf1c59aa7215289869d465d6ca902b126eafb1be49abdf844a033d86a0bdc42",
+    "positive_entrypoint_acceptance": "NOT_IMPLEMENTED_OR_TESTED",
+    "next": "Resolve prospective authority integration without bypassing frozen verification; do not dispatch until controls pass."
   }
 }
