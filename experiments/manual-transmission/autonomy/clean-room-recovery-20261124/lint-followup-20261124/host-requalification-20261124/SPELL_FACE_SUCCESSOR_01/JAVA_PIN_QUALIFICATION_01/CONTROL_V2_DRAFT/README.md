@@ -23,8 +23,9 @@ reservation/activation transitions; it never writes a ref or dispatches.
 separate artifact to that attempt while preserving the old receipt ledger and
 the original raw-report gates.
 
-The exact control hashes and results are in `CHECKPOINT.json`. `REHEARSAL_02`
-contains the final command output; `REHEARSAL_01` preserves earlier probes.
+The exact control hashes and results are in `CHECKPOINT.json`. `REHEARSAL_03`
+contains the postpublication rerun; `REHEARSAL_01` and `REHEARSAL_02` preserve
+the earlier probes.
 The entry-point rehearsal used real
 historical Git/source checks and the real readiness auditor, but synthetic Git
 objects, provider identity, HEAD, and readiness records. A trap stopped the

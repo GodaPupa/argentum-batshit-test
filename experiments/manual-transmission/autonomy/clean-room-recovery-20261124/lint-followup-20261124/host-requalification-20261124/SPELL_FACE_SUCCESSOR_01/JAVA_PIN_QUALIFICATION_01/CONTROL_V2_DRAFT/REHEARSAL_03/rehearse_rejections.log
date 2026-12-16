@@ -1,0 +1,90 @@
+wrong_workflow REJECT v2 exact workflow bytes
+mismatched_run REJECT v2 actual hosted environment
+stale_run_number REJECT v2 actual hosted environment
+spent_allowance REJECT v2 preserved successor record hosted_activations
+boolean_allowance REJECT v2 strict reservation counter types
+old_attempt_identity REJECT v2 exclusive attempt identity
+changed_rehearsal_binding REJECT v2 exact rehearsed control bytes
+altered_historical_attempt REJECT v2 exact historical ledger spell_face_successor
+altered_successor_history REJECT v2 preserved successor record entrypoint_control
+altered_source_freeze REJECT v2 exact historical source freeze
+replayed_attempt REJECT v2 actual hosted environment
+mismatched_job REJECT v2 original provider job discovery
+{
+  "state": "SYNTHETIC_ENTRY_REJECTIONS_PASS",
+  "results": [
+    {
+      "case": "wrong_workflow",
+      "expected_rejection": "v2 exact workflow bytes",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "mismatched_run",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "stale_run_number",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "spent_allowance",
+      "expected_rejection": "v2 preserved successor record hosted_activations",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "boolean_allowance",
+      "expected_rejection": "v2 strict reservation counter types",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "old_attempt_identity",
+      "expected_rejection": "v2 exclusive attempt identity",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "changed_rehearsal_binding",
+      "expected_rejection": "v2 exact rehearsed control bytes",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "altered_historical_attempt",
+      "expected_rejection": "v2 exact historical ledger spell_face_successor",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "altered_successor_history",
+      "expected_rejection": "v2 preserved successor record entrypoint_control",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "altered_source_freeze",
+      "expected_rejection": "v2 exact historical source freeze",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "replayed_attempt",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "mismatched_job",
+      "expected_rejection": "v2 original provider job discovery",
+      "passed": true,
+      "build_commands": 0
+    }
+  ],
+  "formal_runs": 0
+}
