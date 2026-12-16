@@ -49,7 +49,8 @@ def commit(tree,parents,label):
 
 
 def create():
-    assert git('rev-parse','HEAD')==a.BASELINE
+    head=git('rev-parse','HEAD')
+    assert git('merge-base','--is-ancestor',a.BASELINE,head)==''
     files={name:(HERE/name).read_bytes() for name in a.CONTROL_FILES}
     control_entries={name:dict(sha256=sha(data),blob=git('hash-object','-w','--stdin',inp=data)) for name,data in files.items()}
     with tempfile.TemporaryDirectory(prefix='manual-synthetic-git-index-') as tmp:
