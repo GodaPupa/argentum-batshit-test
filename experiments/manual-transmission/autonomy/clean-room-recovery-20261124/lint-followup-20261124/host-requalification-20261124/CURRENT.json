@@ -315,7 +315,7 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "BLOCKED_FROZEN_QUALIFIER_REJECTS_NEW_IDENTITY",
+    "state": "CONTROL_V2_REHEARSED_NOT_RESERVED",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
@@ -325,10 +325,30 @@
     "admitted": false,
     "entrypoint_control": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/BOUNDARY.json",
     "control_archive_sha256": "8cf1c59aa7215289869d465d6ca902b126eafb1be49abdf844a033d86a0bdc42",
-    "positive_entrypoint_acceptance": "NOT_IMPLEMENTED_OR_TESTED",
-    "next": "Resolve prospective authority integration without bypassing frozen verification; do not dispatch until controls pass.",
+    "positive_entrypoint_acceptance": "SYNTHETIC_FIRST_BUILD_BOUNDARY_PASS",
+    "next": "Remain unreserved; on a later continuation independently reconcile provider state, freeze the exact controls, and use the existing CAS/readback protocol.",
     "control_readback": "PASS",
     "control_readback_checked_head": "3240edae6102c1c4ad92f91eb8958b83734547dd",
-    "control_readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/INDEPENDENT_READBACK.json"
+    "control_readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/INDEPENDENT_READBACK.json",
+    "control_v2_rehearsal": {
+      "state": "PASS",
+      "synthetic_only": true,
+      "formal_runs": 0,
+      "control_sha256": {
+        "authority_v2.py": "d4e61e03152d4d40476c9023ec6eaa0a53d653f4ae1915a32c147a62481cd549",
+        "verify_dispatch_v2.py": "fe005bf9d5a14e960884c20f55bb3ac1e2cb0440cd0d8ed103817a9b7a02a712",
+        "qualify_v2.py": "da616b8fa9c482cc1e1812df944143aaf8cf89f199494c166ef360e9bc5c0dcd",
+        "hosted_runtime_v2.py": "785a1e3b14caff5347543dfc7c20f9464592fab7d83861899d42290a5e670741",
+        "receive_v2.py": "9ef5eef52b745e36a7ee463526d52647c8e3f0747dc527dcb330c3c5fbd439cb",
+        "immutable_readback_v2.py": "0b5e8fdff86be26b4bf15ad2bdaa43c0866be9d456f4c98742b5c7102af307f0",
+        "qualification_ledger_v2.py": "11c79e2d3a6c58d3510ceefefd1697833623f6f3b2e97f4df74dbb5041268118",
+        "receipt_ledger_v2.py": "2de155d828ab59b645089e65d9b7495fe7373d28776afcbb8f6ef65738173a35",
+        "READINESS_CONTRACT_V2.json": "81024489e293e52b336e296be7010ce626898071e3de6522fdcf0bd66384bcc1",
+        "CI_ACTIVATION_V2.yml": "55e9e43fb837a4c0ec05cff63ec5002591bed65b0d9fa6c92b2f84f5893f3fdd"
+      },
+      "checkpoint": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/CHECKPOINT.json",
+      "logs": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/REHEARSAL_02",
+      "reservation_published": false
+    }
   }
 }

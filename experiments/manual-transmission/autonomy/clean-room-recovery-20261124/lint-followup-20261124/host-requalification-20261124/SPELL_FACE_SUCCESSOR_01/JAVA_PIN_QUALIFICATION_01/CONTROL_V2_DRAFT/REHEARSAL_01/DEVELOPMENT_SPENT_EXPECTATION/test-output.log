@@ -1,0 +1,33 @@
+wrong_workflow REJECT v2 exact workflow bytes
+mismatched_run REJECT v2 actual hosted environment
+stale_run_number REJECT v2 actual hosted environment
+Traceback (most recent call last):
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/rehearse_rejections.py", line 83, in main
+    try:runpy.run_path(str(r.HERE/'qualify_v2.py'),run_name='__main__')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/qualify_v2.py", line 105, in <module>
+    envelope=read(Path(os.environ['RUNNER_TEMP'])/'RECOVERY_EVENT.json');verify(envelope);bind()
+                                                                         ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/verify_dispatch_v2.py", line 758, in verify
+    if java_pin:validate_authority(sys.modules[__name__],envelope)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/authority_v2.py", line 95, in validate_authority
+    check(new[key] == prior_new[key], 'v2 preserved successor record ' + key)
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/verify_dispatch_v2.py", line 12, in check
+    if not ok:raise ValueError(label)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: v2 preserved successor record hosted_activations
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/rehearse_rejections.py", line 97, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/eb9839d43aec/manual-evidence/experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/rehearse_rejections.py", line 84, in main
+    except ValueError as exc:assert str(exc)==expected,(name,str(exc))
+                                    ^^^^^^^^^^^^^^^^^^
+AssertionError: ('spent_allowance', 'v2 preserved successor record hosted_activations')

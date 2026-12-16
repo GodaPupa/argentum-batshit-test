@@ -1,0 +1,69 @@
+wrong_workflow REJECT v2 exact workflow bytes
+mismatched_run REJECT v2 actual hosted environment
+stale_run_number REJECT v2 actual hosted environment
+spent_allowance REJECT v2 unspent sole reservation
+boolean_allowance REJECT v2 strict reservation counter types
+old_attempt_identity REJECT v2 exclusive attempt identity
+changed_rehearsal_binding REJECT v2 exact rehearsed control bytes
+replayed_attempt REJECT v2 actual hosted environment
+mismatched_job REJECT v2 original provider job discovery
+{
+  "state": "SYNTHETIC_ENTRY_REJECTIONS_PASS",
+  "results": [
+    {
+      "case": "wrong_workflow",
+      "expected_rejection": "v2 exact workflow bytes",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "mismatched_run",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "stale_run_number",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "spent_allowance",
+      "expected_rejection": "v2 unspent sole reservation",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "boolean_allowance",
+      "expected_rejection": "v2 strict reservation counter types",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "old_attempt_identity",
+      "expected_rejection": "v2 exclusive attempt identity",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "changed_rehearsal_binding",
+      "expected_rejection": "v2 exact rehearsed control bytes",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "replayed_attempt",
+      "expected_rejection": "v2 actual hosted environment",
+      "passed": true,
+      "build_commands": 0
+    },
+    {
+      "case": "mismatched_job",
+      "expected_rejection": "v2 original provider job discovery",
+      "passed": true,
+      "build_commands": 0
+    }
+  ],
+  "formal_runs": 0
+}

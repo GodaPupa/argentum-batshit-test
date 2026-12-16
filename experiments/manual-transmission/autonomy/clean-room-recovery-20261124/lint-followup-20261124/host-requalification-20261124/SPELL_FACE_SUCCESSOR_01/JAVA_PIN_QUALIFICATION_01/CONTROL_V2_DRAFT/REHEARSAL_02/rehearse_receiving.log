@@ -1,0 +1,34 @@
+{
+  "state": "SYNTHETIC_RECEIPT_AND_READBACK_PASS",
+  "synthetic_failed_archive": true,
+  "receiver_state": "FAILED_OR_INCOMPLETE_ORIGINAL_PRESERVED",
+  "readback_state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+  "receiver_rejections": [
+    "run_id",
+    "job_id",
+    "workflow_blob",
+    "artifact_digest",
+    "run_number",
+    "attempt_id"
+  ],
+  "readback_rejections": [
+    "GITHUB_JOB.json:id",
+    "GITHUB_RUN.json:run_number",
+    "GITHUB_ARTIFACT.json:digest"
+  ],
+  "ledger_rejections": [
+    "duplicate_receipt_reservation",
+    "stale_run_number",
+    "wrong_attempt",
+    "wrong_event",
+    "wrong_archive_bytes"
+  ],
+  "activation_replay": "REJECTED",
+  "activation_wrong_run": "REJECTED",
+  "remote_observation": "SYNTHETIC",
+  "hosted_qualification_pass": false,
+  "actual_downloads": 0,
+  "actual_receives": 0,
+  "refs_updated": 0,
+  "formal_runs": 0
+}
