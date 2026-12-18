@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-18T07:51:30.430Z",
+  "updated_utc": "2026-12-18T17:03:39.163Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -315,7 +315,7 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "RECEIPT_PUBLISHED_READBACK_PENDING",
+    "state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
@@ -326,7 +326,7 @@
     "entrypoint_control": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/BOUNDARY.json",
     "control_archive_sha256": "8cf1c59aa7215289869d465d6ca902b126eafb1be49abdf844a033d86a0bdc42",
     "positive_entrypoint_acceptance": "SYNTHETIC_FIRST_BUILD_BOUNDARY_PASS",
-    "next": "Remain unreserved; on a later continuation independently reconcile provider state, freeze the exact controls, and use the existing CAS/readback protocol.",
+    "next": "Prepare and verify a separate minimal permitted-zone free-cast display correction; no new freeze, reservation, activation push, or hosted run.",
     "control_readback": "PASS",
     "control_readback_checked_head": "3240edae6102c1c4ad92f91eb8958b83734547dd",
     "control_readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/INDEPENDENT_READBACK.json",
@@ -444,6 +444,17 @@
       "artifact_digest": "sha256:599dc7332112a3295e9b183a485e2d712b77e84004c03a84829177fbcb112611",
       "artifact_size": 9980277
     },
-    "qualification_completions": 1
+    "qualification_completions": 1,
+    "independent_readback": {
+      "state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+      "receipt_commit": "4a4690a880bf3bb65334096fe5a2b32119fb233c",
+      "report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/INDEPENDENT_READBACK.json",
+      "report_sha256": "6fd8961f1285f24d65e0349ac19a444a9e0e216c6c26e4ede69fe30fbd5a53da",
+      "first_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/INDEPENDENT_READBACK_FIRST.json",
+      "first_report_sha256": "f8437006af50e917e9f3ff2188d0a48b1ca9b59635718f30786730aa4ce0971b",
+      "complete_failure_evidence_readback": true,
+      "qualification_pass": false,
+      "admitted": false
+    }
   }
 }
