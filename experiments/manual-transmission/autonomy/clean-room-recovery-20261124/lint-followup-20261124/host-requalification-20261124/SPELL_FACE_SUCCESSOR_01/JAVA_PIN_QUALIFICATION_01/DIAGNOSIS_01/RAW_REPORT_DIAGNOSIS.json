@@ -1,0 +1,434 @@
+{
+  "schema": "manual-transmission/qualification-raw-report-diagnosis/v1",
+  "source": "immutable original safely extracted archive",
+  "ordinary_counts": {
+    "expected": 19446,
+    "observed": 19446,
+    "passed": 19402,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 43,
+    "missing_count": 0,
+    "unexpected_count": 0,
+    "expected_skips": 43,
+    "missing_skips": {},
+    "unexpected_skips": {}
+  },
+  "missing": {},
+  "unexpected": {},
+  "failures": [
+    {
+      "identity": "mtg-sets/2026/tests\tcom.wingedsheep.engine.scenarios.InsideInformationScenarioTest\texiles the top X cards and lets the caster play lands or cast spells for life this turn",
+      "kind": "failure",
+      "type": "org.opentest4j.AssertionFailedError",
+      "message": "org.opentest4j.AssertionFailedError: expected:<{0}> but was:<<empty string>>",
+      "xml": "mtg-sets/2026/tests/build/test-results/test/TEST-com.wingedsheep.engine.scenarios.InsideInformationScenarioTest.xml",
+      "stack_trace": "org.opentest4j.AssertionFailedError: expected:<{0}> but was:<<empty string>>\n\tat com.wingedsheep.engine.scenarios.InsideInformationScenarioTest$1$1.invokeSuspend(InsideInformationScenarioTest.kt:63)\n\tat com.wingedsheep.engine.scenarios.InsideInformationScenarioTest$1$1.invoke(InsideInformationScenarioTest.kt)\n\tat com.wingedsheep.engine.scenarios.InsideInformationScenarioTest$1$1.invoke(InsideInformationScenarioTest.kt)\n\tat io.kotest.core.spec.style.scopes.FunSpecRootScope$test$1.invokeSuspend(FunSpecRootScope.kt:88)\n\tat io.kotest.core.spec.style.scopes.FunSpecRootScope$test$1.invoke(FunSpecRootScope.kt)\n\tat io.kotest.core.spec.style.scopes.FunSpecRootScope$test$1.invoke(FunSpecRootScope.kt)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$base$1.invoke(TestCaseExecutor.kt:118)\n\tat io.kotest.engine.test.TestInvocationInterceptor$runBeforeTestAfter$executeWithBeforeAfter$1.invoke(TestInvocationInterceptor.kt:93)\n\tat io.kotest.engine.test.interceptors.InvocationTimeoutInterceptor$intercept$3.invokeSuspend(InvocationTimeoutInterceptor.kt:49)\n\tat io.kotest.engine.test.interceptors.InvocationTimeoutInterceptor$intercept$3.invoke(InvocationTimeoutInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.InvocationTimeoutInterceptor$intercept$3.invoke(InvocationTimeoutInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturnIgnoreTimeout(Undispatched.kt:50)\n\tat kotlinx.coroutines.TimeoutKt.setupTimeout(Timeout.kt:233)\n\tat kotlinx.coroutines.TimeoutKt.withTimeoutOrNull(Timeout.kt:159)\n\tat kotlinx.coroutines.TimeoutKt.withTimeoutOrNull-KLykuaI(Timeout.kt:221)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptorKt.withAppropriateTimeoutOrNull-KLykuaI(TimeoutInterceptor.kt:103)\n\tat io.kotest.engine.test.interceptors.InvocationTimeoutInterceptor.intercept(InvocationTimeoutInterceptor.kt:48)\n\tat io.kotest.engine.test.TestInvocationInterceptor$runBeforeTestAfter$wrappedTest$1$1.invoke(TestInvocationInterceptor.kt:102)\n\tat io.kotest.engine.test.TestInvocationInterceptor.runBeforeTestAfter(TestInvocationInterceptor.kt:105)\n\tat io.kotest.engine.test.TestInvocationInterceptor.access$runBeforeTestAfter(TestInvocationInterceptor.kt:18)\n\tat io.kotest.engine.test.TestInvocationInterceptor$invokeWithRetry$2.invokeSuspend(TestInvocationInterceptor.kt:53)\n\tat io.kotest.engine.test.TestInvocationInterceptor$invokeWithRetry$2.invoke(TestInvocationInterceptor.kt)\n\tat io.kotest.engine.test.TestInvocationInterceptor$invokeWithRetry$2.invoke(TestInvocationInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)\n\tat kotlinx.coroutines.CoroutineScopeKt.coroutineScope(CoroutineScope.kt:848)\n\tat io.kotest.engine.test.TestInvocationInterceptor.invokeWithRetry(TestInvocationInterceptor.kt:51)\n\tat io.kotest.engine.test.TestInvocationInterceptor.intercept(TestInvocationInterceptor.kt:33)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.MarkOpenTest4jAbortedExceptionsAsSkippedTestInterceptor.intercept(MarkOpenTest4jAbortedExceptionsAsSkippedTestInterceptor.kt:22)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.HandleSkippedExceptionsTestInterceptor.intercept(HandleSkippedExceptionsTestInterceptor.kt:15)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptor$intercept$3.invokeSuspend(TimeoutInterceptor.kt:61)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptor$intercept$3.invoke(TimeoutInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptor$intercept$3.invoke(TimeoutInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturnIgnoreTimeout(Undispatched.kt:50)\n\tat kotlinx.coroutines.TimeoutKt.setupTimeout(Timeout.kt:233)\n\tat kotlinx.coroutines.TimeoutKt.withTimeout(Timeout.kt:29)\n\tat kotlinx.coroutines.TimeoutKt.withTimeout-KLykuaI(Timeout.kt:141)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptorKt.withAppropriateTimeout-KLykuaI(TimeoutInterceptor.kt:90)\n\tat io.kotest.engine.test.interceptors.TimeoutInterceptor.intercept(TimeoutInterceptor.kt:60)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.CoroutineDebugProbeInterceptor.intercept(CoroutineDebugProbeInterceptor.kt:33)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.BlockedThreadTimeoutInterceptor.intercept(BlockedThreadTimeoutInterceptor.kt:87)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.CoroutineLoggingInterceptor.intercept(CoroutineLoggingInterceptor.kt:38)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.SoftAssertInterceptor.intercept(SoftAssertInterceptor.kt:26)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.AssertionModeInterceptor.intercept(AssertionModeInterceptor.kt:29)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.LifecycleInterceptor.intercept(LifecycleInterceptor.kt:48)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.TestCaseExtensionInterceptor$intercept$2.invoke(TestCaseExtensionInterceptor.kt:21)\n\tat io.kotest.engine.test.TestExtensions$intercept$execute$1$1$1.invokeSuspend(TestExtensions.kt:146)\n\tat io.kotest.engine.test.TestExtensions$intercept$execute$1$1$1.invoke(TestExtensions.kt)\n\tat io.kotest.engine.test.TestExtensions$intercept$execute$1$1$1.invoke(TestExtensions.kt)\n\tat com.wingedsheep.engine.support.HardTimeoutWatchdog.intercept(TestHangGuard.kt:69)\n\tat io.kotest.engine.test.TestExtensions$intercept$execute$1$1.invoke(TestExtensions.kt:143)\n\tat io.kotest.engine.test.TestExtensions.intercept(TestExtensions.kt:151)\n\tat io.kotest.engine.test.interceptors.TestCaseExtensionInterceptor.intercept(TestCaseExtensionInterceptor.kt:21)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.TestEnabledCheckInterceptor.intercept(TestEnabledCheckInterceptor.kt:41)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.CoroutineErrorCollectorInterceptor$intercept$3.invokeSuspend(CoroutineErrorCollectorInterceptor.kt:39)\n\tat io.kotest.engine.test.interceptors.CoroutineErrorCollectorInterceptor$intercept$3.invoke(CoroutineErrorCollectorInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.CoroutineErrorCollectorInterceptor$intercept$3.invoke(CoroutineErrorCollectorInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)\n\tat kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)\n\tat kotlinx.coroutines.BuildersKt.withContext(Unknown Source)\n\tat io.kotest.engine.test.interceptors.CoroutineErrorCollectorInterceptor.intercept(CoroutineErrorCollectorInterceptor.kt:38)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.CoroutineDispatcherFactoryTestInterceptor.intercept(CoroutineDispatcherFactoryTestInterceptor.kt:41)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.SupervisorScopeInterceptor$intercept$2.invokeSuspend(SupervisorScopeInterceptor.kt:23)\n\tat io.kotest.engine.test.interceptors.SupervisorScopeInterceptor$intercept$2.invoke(SupervisorScopeInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.SupervisorScopeInterceptor$intercept$2.invoke(SupervisorScopeInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)\n\tat kotlinx.coroutines.SupervisorKt.supervisorScope(Supervisor.kt:105)\n\tat io.kotest.engine.test.interceptors.SupervisorScopeInterceptor.intercept(SupervisorScopeInterceptor.kt:22)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.InvocationCountCheckInterceptor.intercept(InvocationCountCheckInterceptor.kt:33)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.TestFinishedInterceptor.intercept(TestFinishedInterceptor.kt:23)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.FailFastInterceptor.intercept(FailFastInterceptor.kt:24)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.TestNameContextInterceptor$intercept$2.invokeSuspend(TestNameContextInterceptor.kt:21)\n\tat io.kotest.engine.test.interceptors.TestNameContextInterceptor$intercept$2.invoke(TestNameContextInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.TestNameContextInterceptor$intercept$2.invoke(TestNameContextInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)\n\tat kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)\n\tat kotlinx.coroutines.BuildersKt.withContext(Unknown Source)\n\tat io.kotest.engine.test.interceptors.TestNameContextInterceptor.intercept(TestNameContextInterceptor.kt:20)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.interceptors.DescriptorPathContextInterceptor$intercept$2.invokeSuspend(DescriptorPathContextInterceptor.kt:21)\n\tat io.kotest.engine.test.interceptors.DescriptorPathContextInterceptor$intercept$2.invoke(DescriptorPathContextInterceptor.kt)\n\tat io.kotest.engine.test.interceptors.DescriptorPathContextInterceptor$intercept$2.invoke(DescriptorPathContextInterceptor.kt)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)\n\tat kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)\n\tat kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)\n\tat kotlinx.coroutines.BuildersKt.withContext(Unknown Source)\n\tat io.kotest.engine.test.interceptors.DescriptorPathContextInterceptor.intercept(DescriptorPathContextInterceptor.kt:20)\n\tat io.kotest.engine.test.TestCaseExecutor$execute$3$1.invoke(TestCaseExecutor.kt:123)\n\tat io.kotest.engine.test.TestCaseExecutor.execute(TestCaseExecutor.kt:124)\n\tat io.kotest.engine.spec.execution.SingleInstanceSpecExecutor.executeTest(SingleInstanceSpecExecutor.kt:76)\n\tat io.kotest.engine.spec.execution.SingleInstanceSpecExecutor.access$executeTest(SingleInstanceSpecExecutor.kt:26)\n\tat io.kotest.engine.spec.execution.SingleInstanceSpecExecutor$launchRootTests$2$1$1.invokeSuspend(SingleInstanceSpecExecutor.kt:57)\n\tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)\n\tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)\n\tat kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)\n\tat kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)\n\tat kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)\n\tat kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)\n\tat kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)\n\tat kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)\n\tat kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:22)\n\tat kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)\n\tat kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:20)\n\tat kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)\n\tat io.kotest.runner.junit.platform.KotestJunitPlatformTestEngine.execute(KotestJunitPlatformTestEngine.kt:86)\n\tat io.kotest.runner.junit.platform.KotestJunitPlatformTestEngine.execute(KotestJunitPlatformTestEngine.kt:56)\n"
+    }
+  ],
+  "normal_restored_mutation_and_card_checks": {
+    "normal": {
+      "state": "PASS",
+      "result": {
+        "rows": 67,
+        "skips": 0,
+        "failures": 0
+      }
+    },
+    "restored": {
+      "state": "PASS",
+      "result": {
+        "rows": 67,
+        "skips": 0,
+        "failures": 0
+      }
+    },
+    "cards": {
+      "state": "PASS",
+      "result": {
+        "rows": 401,
+        "skips": 0,
+        "failures": 0
+      }
+    },
+    "M01-surge-price": {
+      "state": "PASS",
+      "result": {
+        "rows": 5,
+        "executed": 2,
+        "skips": 3,
+        "failures": 1
+      }
+    },
+    "M02-red-payment": {
+      "state": "PASS",
+      "result": {
+        "rows": 20,
+        "executed": 2,
+        "skips": 18,
+        "failures": 1
+      }
+    },
+    "M03-paid-guard": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M04-other-filter": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M05-controller-filter": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M06-toughness": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M07-granted-haste": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M08-duration": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M09-intrinsic-haste": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M10-entity-only-exclusion": {
+      "state": "PASS",
+      "result": {
+        "rows": 10,
+        "executed": 2,
+        "skips": 8,
+        "failures": 1
+      }
+    },
+    "M11-exclude-none": {
+      "state": "PASS",
+      "result": {
+        "rows": 10,
+        "executed": 2,
+        "skips": 8,
+        "failures": 1
+      }
+    },
+    "M12-followed-origin": {
+      "state": "PASS",
+      "result": {
+        "rows": 10,
+        "executed": 2,
+        "skips": 8,
+        "failures": 1
+      }
+    },
+    "M13-missing-choice": {
+      "state": "PASS",
+      "result": {
+        "rows": 32,
+        "executed": 2,
+        "skips": 30,
+        "failures": 1
+      }
+    },
+    "M14-copy-choice": {
+      "state": "PASS",
+      "result": {
+        "rows": 20,
+        "executed": 2,
+        "skips": 18,
+        "failures": 1
+      }
+    }
+  },
+  "woe_rows": [
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tSeek Thrills mills seven and pulls only the cards that have an Adventure back to hand",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tan adventurer permanent spell costs {1} less with Beluna out",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\twithout Beluna the same two lands are not enough \u2014 the discount is doing the work",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tthe Adventure half of an adventurer gets no discount \u2014 it is not a permanent spell",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tBurn Together sacrifices its own creature, and the Sell-Sword then counts it",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\twith nothing dead this turn the Sell-Sword enters as a plain 2/2",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tthe top two cards go to their owner's exile face down, visible and playable only to you",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tthe Dragon makes a Treasure whenever it attacks",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tyour upkeep reanimates a creature card out of an opponent's graveyard under your control",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tLocthwain Scorn kills a 2/2, gains 2 life, and the enchantment is cast from exile after",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tthe sacrifice ability returns a card that has an Adventure from your graveyard",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\ta plain instant in the graveyard is not a legal target",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    },
+    {
+      "identity": "mtg-sets/2023/tests\tcom.wingedsheep.engine.scenarios.WoeCardsBatch12ScenarioTest\tthe mana ability adds the color chosen as the Inn entered, not a fresh choice",
+      "skipped": false,
+      "failed": false,
+      "error": false
+    }
+  ],
+  "new_regression": {
+    "observed": 17,
+    "passing": 17
+  },
+  "commands": [
+    {
+      "name": "compile-normal",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M01-surge-price",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M02-red-payment",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M03-paid-guard",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M04-other-filter",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M05-controller-filter",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M06-toughness",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M07-granted-haste",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M08-duration",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M09-intrinsic-haste",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M10-entity-only-exclusion",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M11-exclude-none",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M12-followed-origin",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M13-missing-choice",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "compile-M14-copy-choice",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "normal",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "M01-surge-price",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M02-red-payment",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M03-paid-guard",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M04-other-filter",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M05-controller-filter",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M06-toughness",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M07-granted-haste",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M08-duration",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M09-intrinsic-haste",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M10-entity-only-exclusion",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M11-exclude-none",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M12-followed-origin",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M13-missing-choice",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "M14-copy-choice",
+      "returncode": 1,
+      "timed_out": null
+    },
+    {
+      "name": "restored",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "cards",
+      "returncode": 0,
+      "timed_out": null
+    },
+    {
+      "name": "ordinary",
+      "returncode": 1,
+      "timed_out": null
+    }
+  ],
+  "source_restoration_exact": true,
+  "binding_count": 381
+}

@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-18T07:45:50.231Z",
+  "updated_utc": "2026-12-18T07:51:30.430Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -315,12 +315,12 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "RECEIVING_INVOCATION_PENDING",
+    "state": "RECEIPT_PUBLISHED_READBACK_PENDING",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
     "hosted_activations": 1,
-    "qualification_starts": null,
+    "qualification_starts": 1,
     "prior_attempt_preserved": true,
     "admitted": false,
     "entrypoint_control": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/ENTRYPOINT_REJECTION_CONTROLS_01/BOUNDARY.json",
@@ -425,17 +425,17 @@
       "workflow_path": ".github/workflows/manual-host-requalification-surge-bushwhacker-20261124.yml"
     },
     "receiving": {
-      "state": "RECEIVING_INVOCATION_PENDING",
+      "state": "RECEIPT_PUBLISHED",
       "download_reservations": 1,
       "download_invocations": 1,
       "download_completed": 1,
-      "receiving_invocations": null,
-      "runtime_counts_pending_original_artifact": true,
+      "receiving_invocations": 1,
+      "runtime_counts_pending_original_artifact": false,
       "runtime_counts": {
-        "readiness_started": null,
-        "readiness_completed": null,
-        "qualification_started": null,
-        "qualification_completed": null
+        "readiness_started": 1,
+        "readiness_completed": 1,
+        "qualification_started": 1,
+        "qualification_completed": 1
       },
       "source_freeze_sha256": "26defdac2a605204bd091e9a26b2962cf7c4392b6bf651bc29702ad60fd1c185",
       "run_id": 50243601761,
@@ -443,6 +443,7 @@
       "artifact_id": 17204984940,
       "artifact_digest": "sha256:599dc7332112a3295e9b183a485e2d712b77e84004c03a84829177fbcb112611",
       "artifact_size": 9980277
-    }
+    },
+    "qualification_completions": 1
   }
 }
