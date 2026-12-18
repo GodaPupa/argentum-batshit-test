@@ -16,7 +16,7 @@ env:
   GRADLE_LOCK_SLOTS: '1'
 jobs:
   verify:
-    if: github.run_number == 2 && github.run_attempt == 1
+    if: github.run_number == 3 && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
@@ -37,7 +37,7 @@ jobs:
           def write(path,value): path.write_text(json.dumps(value,indent=2)+'\n')
           source_pin='dd29030c432e91018c88e693823a7bb46684d224'; source_tree_pin='7bc43997be4b9c6facc0a584525cc3b0b0991384'; pins_blob='1110093bc3b41c301f1e157ac3e0d81bf18e2597'
           assert not any(x.startswith('PENDING_') for x in (source_pin,source_tree_pin,pins_blob)), 'Unfinalized successor workflow'
-          record=os.environ['RECORD']; root=os.environ['RECOVERY']; ns=root+'/SPELL_FACE_SUCCESSOR_01'; wf=os.environ['WORKFLOW']
+          record=os.environ['RECORD']; root=os.environ['RECOVERY']; ns=root+'/SPELL_FACE_SUCCESSOR_01'; controls=ns+'/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT'; wf=os.environ['WORKFLOW']
           branch='manual-transmission/clean-room-recovery-20261124'; epoch='manual-host-requalification-20261124-01'
           event=os.environ['GITHUB_SHA']; assert os.environ['GITHUB_REPOSITORY']=='GodaPupa/argentum-batshit-test'
           assert os.environ['GITHUB_ACTIONS']=='true' and os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
@@ -45,15 +45,17 @@ jobs:
           assert os.environ['GITHUB_REF']=='refs/heads/'+branch and os.environ['GITHUB_EVENT_NAME']=='push'
           assert os.environ['GITHUB_RUN_ATTEMPT']=='1' and os.environ['GITHUB_JOB']=='verify' and git('rev-parse','HEAD')==event
           parents=git('show','-s','--format=%P',event).split(); assert len(parents)==2
-          first,validation=parents; current=json.loads(raw(first,root+'/CURRENT.json')); successor=current['spell_face_successor']; q=successor['source_freeze']
-          assert current['status']=='SPELL_FACE_SUCCESSOR_QUALIFICATION_RESERVED' and successor['state']=='QUALIFICATION_RESERVED'
-          assert successor['formal_qualification_authorized']==1 and successor['formal_qualification_started']==0 and successor['hosted_activation_reservations']==1 and successor['hosted_activations']==0
+          first,validation=parents; current=json.loads(raw(first,root+'/CURRENT.json')); successor=current['java_pin_qualification_01']; q=successor['source_freeze']
+          assert successor['state']=='QUALIFICATION_RESERVED' and current['spell_face_successor']['hosted_activations']==1
+          assert successor['hosted_activations_authorized']==1 and successor['qualification_starts']==0 and successor['hosted_activation_reservations']==1 and successor['hosted_activations']==0
           assert q['source']==source_pin and q['source_tree']==source_tree_pin and q['candidate_pins_blob']==pins_blob
           assert q['candidate_index']=='02' and q['binding_count']==381 and q['run_number']==int(os.environ['GITHUB_RUN_NUMBER'])
           assert git('rev-parse',source_pin+'^{tree}')==source_tree_pin and git('rev-parse',source_pin+':'+record+'/CANDIDATE_PINS.json')==pins_blob
-          assert git('show','-s','--format=%P',validation)==source_pin and git('diff','--name-only',source_pin,validation)==wf
+          assert git('show','-s','--format=%P',validation)==source_pin
+          expected_paths={wf}|{controls+'/'+name for name in q['control_files']}
+          assert set(git('diff','--name-only',source_pin,validation).splitlines())==expected_paths
           assert git('diff','--name-only',first,event)==wf and git('rev-parse',validation+'^{tree}')==q['validation_tree']
-          workflow=raw(first,ns+'/CI_ACTIVATION_SUCCESSOR.yml'); assert raw(validation,wf)==raw(event,wf)==workflow
+          workflow=raw(first,controls+'/CI_ACTIVATION_V2.yml'); assert raw(validation,wf)==raw(event,wf)==workflow
           assert sha(workflow)==q['workflow_sha256'] and git('rev-parse',event+':'+wf)==q['workflow_blob']
           verifier=Path(record+'/verify_dispatch.py'); assert verifier.read_bytes()==raw(source_pin,record+'/verify_dispatch.py')
           pins=json.loads(raw(source_pin,record+'/CANDIDATE_PINS.json')); verifier_bytes=verifier.read_bytes()
@@ -67,17 +69,20 @@ jobs:
           job_id=matching[0]['id']; assert type(job_id) is int and job_id>0
           historical=json.loads(raw('62b95ee8f854cb9a29830832c287106ad8baaac4','experiments/manual-transmission/autonomy/CURRENT.json'))
           grant=historical['surge_bushwhacker_production_authorization']
-          scope=dict(recovery_id=epoch,branch=branch,attempt=1,attempt_id=epoch+'/spell-face-ci-01',candidate_index='02')
+          scope=dict(recovery_id=epoch,branch=branch,attempt=1,attempt_id=epoch+'/java-pin-ci-01',candidate_index='02')
           envelope=dict(event=event,first_parent=first,validation=validation,source=source_pin,qualification=q,grant=grant,
-                        run=str(run_id),attempt=1,job_id=job_id,local_execution=False,spell_face_successor=scope)
-          spec=importlib.util.spec_from_file_location('_successor_verifier',verifier); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-          module.verify_spell_face_authority_draft(envelope)
+                        run=str(run_id),attempt=1,job_id=job_id,local_execution=False,java_pin_qualification=scope)
+          for name in ('authority_v2.py','verify_dispatch_v2.py'):
+              data=raw(first,controls+'/'+name); assert (Path(controls)/name).read_bytes()==data and sha(data)==q['control_files'][name]['sha256']
+          sys.path.insert(0,str(Path(controls).resolve()))
+          spec=importlib.util.spec_from_file_location('_successor_verifier',Path(controls)/'verify_dispatch_v2.py'); module=importlib.util.module_from_spec(spec); sys.modules[spec.name]=module; spec.loader.exec_module(module)
+          module.validate_authority(module,envelope)
           runtime=Path(os.environ['RUNNER_TEMP'])/'manual-host-requalification-runtime';runtime.mkdir(exist_ok=False)
           tools=Path(os.environ['RUNNER_TEMP'])/'manual-host-requalification-tools';tools.mkdir(exist_ok=False)
           (runtime/'GITHUB_JOB_DISCOVERY.json').write_bytes(jobs_bytes)
           write(runtime/'RECOVERY_EVENT.json',envelope);write(Path(os.environ['RUNNER_TEMP'])/'RECOVERY_EVENT.json',envelope)
-          (runtime/'READINESS_CONTRACT.json').write_bytes(raw(first,ns+'/READINESS_CONTRACT_SUCCESSOR.json'))
-          (tools/'hosted_runtime.py').write_bytes(raw(first,ns+'/hosted_runtime_successor.py'))
+          (runtime/'READINESS_CONTRACT.json').write_bytes(raw(first,controls+'/READINESS_CONTRACT_V2.json'))
+          (tools/'hosted_runtime.py').write_bytes(raw(first,controls+'/hosted_runtime_v2.py'))
           write(runtime/'ACTIVATION_CONTEXT.json',dict(event=event,first_parent=first,validation=validation,source=source_pin,
                 run_id=run_id,job_id=job_id,selected_plan='B_HOSTED_ONCE',execution_environment='github_hosted',local_pass=False,
                 runtime=str(runtime),helper_sha256=q['readiness_helper_sha256'],charter_commit='cc5d7b8db123ffb3ea66f9ad01f662ad38bd88c7'))
