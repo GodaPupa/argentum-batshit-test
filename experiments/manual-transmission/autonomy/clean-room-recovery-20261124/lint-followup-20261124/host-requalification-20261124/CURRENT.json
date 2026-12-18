@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-18T07:37:12.303Z",
+  "updated_utc": "2026-12-18T07:37:50.775Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -315,7 +315,7 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "ARTIFACT_DOWNLOAD_RESERVED",
+    "state": "DOWNLOAD_INVOCATION_PENDING",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
@@ -425,9 +425,9 @@
       "workflow_path": ".github/workflows/manual-host-requalification-surge-bushwhacker-20261124.yml"
     },
     "receiving": {
-      "state": "DOWNLOAD_RESERVED",
+      "state": "DOWNLOAD_INVOCATION_PENDING",
       "download_reservations": 1,
-      "download_invocations": 0,
+      "download_invocations": null,
       "download_completed": 0,
       "receiving_invocations": 0,
       "runtime_counts_pending_original_artifact": true,
