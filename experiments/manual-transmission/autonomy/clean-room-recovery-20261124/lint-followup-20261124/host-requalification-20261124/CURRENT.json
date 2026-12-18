@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-08T06:34:59.732824+00:00",
+  "updated_utc": "2026-12-18T06:50:25.801Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -315,7 +315,7 @@
     "readback_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PREFLIGHT_01/INDEPENDENT_READBACK.json"
   },
   "java_pin_qualification_01": {
-    "state": "CONTROL_V2_REHEARSED_NOT_RESERVED",
+    "state": "QUALIFICATION_RESERVED",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/RECONCILIATION.json",
     "hosted_activations_authorized": 1,
@@ -352,6 +352,68 @@
       "postpublication_tested_head": "f16757f858630546c441737149b221bf4cd3acb8",
       "postpublication_report": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/CONTROL_V2_DRAFT/REHEARSAL_03/POSTPUBLICATION_REHEARSAL.json",
       "postpublication_rehearsal": "PASS"
+    },
+    "hosted_activation_reservations": 1,
+    "attempt_id": "manual-host-requalification-20261124-01/java-pin-ci-01",
+    "source_freeze": {
+      "source": "dd29030c432e91018c88e693823a7bb46684d224",
+      "source_tree": "7bc43997be4b9c6facc0a584525cc3b0b0991384",
+      "source_basis": "9ae883029afe28e1969179b00343e2ebafc836e8",
+      "candidate_index": "02",
+      "binding_count": 381,
+      "candidate_pins_blob": "1110093bc3b41c301f1e157ac3e0d81bf18e2597",
+      "receiving_ledger_sha256": "abfd1ccd4a17f8d25caabf7c3756cd2e677945252d797701cfd3d78e2935ca7a",
+      "validation": "1fecc1bf9a37305ac97ed85cc16e0812b3bd73a6",
+      "validation_tree": "d068827ebb6587713a26bd2b41a77e93463f186f",
+      "workflow_path": ".github/workflows/manual-host-requalification-surge-bushwhacker-20261124.yml",
+      "workflow_blob": "1ee2e39abdece9b2fff2ffe852a1da151325d192",
+      "workflow_sha256": "55e9e43fb837a4c0ec05cff63ec5002591bed65b0d9fa6c92b2f84f5893f3fdd",
+      "source_freeze_sha256": "26defdac2a605204bd091e9a26b2962cf7c4392b6bf651bc29702ad60fd1c185",
+      "run_number": 3,
+      "control_files": {
+        "authority_v2.py": {
+          "sha256": "d4e61e03152d4d40476c9023ec6eaa0a53d653f4ae1915a32c147a62481cd549",
+          "blob": "ab79a0f825db63dee5bd64d979d552a9fc5dd2db"
+        },
+        "verify_dispatch_v2.py": {
+          "sha256": "fe005bf9d5a14e960884c20f55bb3ac1e2cb0440cd0d8ed103817a9b7a02a712",
+          "blob": "52afb6b03e173d4128abf26280eb254335794716"
+        },
+        "qualify_v2.py": {
+          "sha256": "da616b8fa9c482cc1e1812df944143aaf8cf89f199494c166ef360e9bc5c0dcd",
+          "blob": "00f5bfbc81be5ce661c57dba92a97e8e3f4c66f6"
+        },
+        "hosted_runtime_v2.py": {
+          "sha256": "785a1e3b14caff5347543dfc7c20f9464592fab7d83861899d42290a5e670741",
+          "blob": "b2ee59c9e976eb6eeafba271b830636d1e2e41be"
+        },
+        "receive_v2.py": {
+          "sha256": "9ef5eef52b745e36a7ee463526d52647c8e3f0747dc527dcb330c3c5fbd439cb",
+          "blob": "d7e1b21301a35541592251d298026fabb51437b7"
+        },
+        "immutable_readback_v2.py": {
+          "sha256": "0b5e8fdff86be26b4bf15ad2bdaa43c0866be9d456f4c98742b5c7102af307f0",
+          "blob": "a9fff99060ca6172b8d66148732e9362f0bad741"
+        },
+        "qualification_ledger_v2.py": {
+          "sha256": "11c79e2d3a6c58d3510ceefefd1697833623f6f3b2e97f4df74dbb5041268118",
+          "blob": "06981e5ac73b14313c3295a68165f7165f8fe128"
+        },
+        "receipt_ledger_v2.py": {
+          "sha256": "2de155d828ab59b645089e65d9b7495fe7373d28776afcbb8f6ef65738173a35",
+          "blob": "29ca304f3a7cc2d515c5add544d206bf19763ee6"
+        },
+        "READINESS_CONTRACT_V2.json": {
+          "sha256": "81024489e293e52b336e296be7010ce626898071e3de6522fdcf0bd66384bcc1",
+          "blob": "68461d0ac898160081f08bb56755c421bb9d5e9f"
+        },
+        "CI_ACTIVATION_V2.yml": {
+          "sha256": "55e9e43fb837a4c0ec05cff63ec5002591bed65b0d9fa6c92b2f84f5893f3fdd",
+          "blob": "1ee2e39abdece9b2fff2ffe852a1da151325d192"
+        }
+      },
+      "readiness_contract_sha256": "81024489e293e52b336e296be7010ce626898071e3de6522fdcf0bd66384bcc1",
+      "readiness_helper_sha256": "785a1e3b14caff5347543dfc7c20f9464592fab7d83861899d42290a5e670741"
     }
   }
 }
