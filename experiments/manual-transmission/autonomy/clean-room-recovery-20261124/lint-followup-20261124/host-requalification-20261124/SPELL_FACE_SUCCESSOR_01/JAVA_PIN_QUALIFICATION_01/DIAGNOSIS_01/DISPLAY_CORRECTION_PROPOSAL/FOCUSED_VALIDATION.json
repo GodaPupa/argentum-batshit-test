@@ -1,0 +1,39 @@
+{
+  "schema": "manual-transmission/display-correction-focused-validation/v1",
+  "state": "PROPOSED_UNFROZEN_FOCUSED_CHECKS_PASS",
+  "base_checkpoint": "66fe1e5325ca6f2d0c50aab01488974d95d2e963",
+  "frozen_candidate_02": "dd29030c432e91018c88e693823a7bb46684d224",
+  "original_hosted_run": 50243601761,
+  "original_hosted_outcome": "failure",
+  "execution_environment": "local",
+  "local_results_are_hosted_qualification": false,
+  "hosted_activations_in_this_followup": 0,
+  "new_freeze": false,
+  "admitted": false,
+  "phase2_games": 0,
+  "phase2_seeds": 0,
+  "production_patch": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/DIAGNOSIS_01/DISPLAY_CORRECTION_PROPOSAL/CAST_DISPLAY.patch",
+  "focused_tests_patch": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/DIAGNOSIS_01/DISPLAY_CORRECTION_PROPOSAL/FOCUSED_TESTS.patch",
+  "gradle_test_configuration": "just test-class, single Gradle compiler process, one worker, Temurin 21.0.13+9",
+  "focused_results": [
+    {
+      "class": "com.wingedsheep.engine.scenarios.InsideInformationScenarioTest",
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "raw_xml": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/DIAGNOSIS_01/DISPLAY_CORRECTION_PROPOSAL/INSIDE_INFORMATION.xml"
+    },
+    {
+      "class": "com.wingedsheep.engine.scenarios.AdventureSpellFaceCostRegressionTest",
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "raw_xml": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/JAVA_PIN_QUALIFICATION_01/DIAGNOSIS_01/DISPLAY_CORRECTION_PROPOSAL/ADVENTURE_CHOSEN_FACE.xml"
+    }
+  ],
+  "local_setup_retries": "The initial environment lacked a JDK and Java proxy trust; a later parallel compiler attempt lost the Gradle daemon. The recorded single-process focused runs completed successfully."
+}
