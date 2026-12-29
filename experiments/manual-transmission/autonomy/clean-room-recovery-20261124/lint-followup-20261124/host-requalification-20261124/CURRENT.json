@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-29T05:47:20.993818+00:00",
+  "updated_utc": "2026-12-29T05:49:22.968865+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -468,7 +468,7 @@
     }
   },
   "post_failure_qualification_20261228": {
-    "state": "RECEIVING_INVOCATION_PENDING",
+    "state": "RECEIPT_PUBLISHED_READBACK_PENDING",
     "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
@@ -477,8 +477,8 @@
     "hosted_activations_authorized": 1,
     "hosted_activation_reservations": 1,
     "hosted_activations": 1,
-    "qualification_starts": null,
-    "qualification_completions": null,
+    "qualification_starts": 1,
+    "qualification_completions": 1,
     "admitted": false,
     "phase2_games": 0,
     "phase2_seeds": 0,
@@ -589,17 +589,17 @@
       "workflow_path": ".github/workflows/manual-candidate02-postfailure-20261228.yml"
     },
     "receiving": {
-      "state": "RECEIVING_INVOCATION_PENDING",
+      "state": "RECEIPT_PUBLISHED",
       "download_reservations": 1,
       "download_invocations": 1,
       "download_completed": 1,
-      "receiving_invocations": null,
-      "runtime_counts_pending_original_artifact": true,
+      "receiving_invocations": 1,
+      "runtime_counts_pending_original_artifact": false,
       "runtime_counts": {
-        "readiness_started": null,
-        "readiness_completed": null,
-        "qualification_started": null,
-        "qualification_completed": null
+        "readiness_started": 1,
+        "readiness_completed": 1,
+        "qualification_started": 1,
+        "qualification_completed": 1
       },
       "source_freeze_sha256": "e7c616aa5b5ba3604b492884c0a5adc3a08071023345feb3a914e04b37f04f44",
       "run_id": 52428453043,
