@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-18T17:26:59.559Z",
+  "updated_utc": "2026-12-29T01:05:52.106Z",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -466,5 +466,21 @@
       "qualification_attempted": false,
       "admitted": false
     }
+  },
+  "post_failure_qualification_20261228": {
+    "state": "AUTHORIZED_PREPARATION",
+    "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
+    "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
+    "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
+    "predecessor": "dd29030c432e91018c88e693823a7bb46684d224",
+    "prior_attempt_run": 50243601761,
+    "hosted_activations_authorized": 1,
+    "hosted_activation_reservations": 0,
+    "hosted_activations": 0,
+    "qualification_starts": 0,
+    "qualification_completions": 0,
+    "admitted": false,
+    "phase2_games": 0,
+    "phase2_seeds": 0
   }
 }
