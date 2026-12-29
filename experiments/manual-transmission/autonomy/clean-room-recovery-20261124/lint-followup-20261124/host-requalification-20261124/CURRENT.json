@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-29T05:45:25.820631+00:00",
+  "updated_utc": "2026-12-29T05:47:20.993818+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -468,7 +468,7 @@
     }
   },
   "post_failure_qualification_20261228": {
-    "state": "DOWNLOAD_VERIFIED",
+    "state": "RECEIVING_INVOCATION_PENDING",
     "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
@@ -589,11 +589,11 @@
       "workflow_path": ".github/workflows/manual-candidate02-postfailure-20261228.yml"
     },
     "receiving": {
-      "state": "DOWNLOAD_VERIFIED",
+      "state": "RECEIVING_INVOCATION_PENDING",
       "download_reservations": 1,
       "download_invocations": 1,
       "download_completed": 1,
-      "receiving_invocations": 0,
+      "receiving_invocations": null,
       "runtime_counts_pending_original_artifact": true,
       "runtime_counts": {
         "readiness_started": null,
