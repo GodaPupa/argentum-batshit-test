@@ -4,6 +4,8 @@ import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.core.PaymentStrategy
 import com.wingedsheep.engine.core.PlayLand
 import com.wingedsheep.engine.state.components.identity.PlayWithAdditionalCostComponent
+import com.wingedsheep.engine.state.components.player.ManaPoolComponent
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.support.GameTestDriver
 import com.wingedsheep.engine.support.TestCards
 import com.wingedsheep.mtg.sets.definitions.hob.cards.InsideInformation
@@ -13,6 +15,7 @@ import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.model.EntityId
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.shouldNotBe
 
 /** Inside Information — opponent-library exile and its life-for-mana play permission. */
 class InsideInformationScenarioTest : FunSpec({
@@ -75,6 +78,38 @@ class InsideInformationScenarioTest : FunSpec({
 
         driver.getLifeTotal(caster) shouldBe lifeBefore - 4
         driver.findPermanent(caster, "Hill Giant") shouldBe hillGiant
+    }
+
+    test("a free cast still displays and pays a mana tax as well as life") {
+        val driver = createDriver()
+        val caster = driver.activePlayer!!
+        val opponent = driver.getOpponent(caster)
+        val bolt = driver.putCardOnTopOfLibrary(opponent, "Lightning Bolt")
+        driver.castInsideInformation(caster, opponent, xValue = 1)
+        driver.putPermanentOnBattlefield(opponent, "Thorn of Amethyst")
+
+        val cast = CastSpell(
+            playerId = caster,
+            cardId = bolt,
+            targets = listOf(ChosenTarget.Player(opponent)),
+            paymentStrategy = PaymentStrategy.FromPool,
+        )
+        val initialAction = driver.legalActions(caster).single { (it.action as? CastSpell)?.cardId == bolt }
+        initialAction.manaCostString shouldBe "{1}"
+        initialAction.affordable shouldBe false
+        initialAction.additionalCostInfo?.description shouldBe "Pay 1 life"
+        driver.submit(cast).error shouldNotBe null
+        driver.getLifeTotal(caster) shouldBe 20
+
+        driver.giveColorlessMana(caster, 1)
+        val affordableAction = driver.legalActions(caster).single { (it.action as? CastSpell)?.cardId == bolt }
+        affordableAction.manaCostString shouldBe "{1}"
+        affordableAction.affordable shouldBe true
+        driver.submit(cast).error shouldBe null
+        driver.state.getEntity(caster)!!.get<ManaPoolComponent>()!!.colorless shouldBe 0
+        driver.getLifeTotal(caster) shouldBe 19
+        driver.resolveAll()
+        driver.getLifeTotal(opponent) shouldBe 17
     }
 
     test("a spell whose mana value exceeds the caster's life is shown unaffordable and rejected") {

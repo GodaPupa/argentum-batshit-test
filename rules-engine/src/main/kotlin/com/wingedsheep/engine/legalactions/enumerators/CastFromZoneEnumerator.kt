@@ -542,7 +542,7 @@ class CastFromZoneEnumerator : ActionEnumerator {
                     if (!playForFree && runtimeCostIncrease != null) {
                         effectiveCost = effectiveCost + ManaCost.parse("{${runtimeCostIncrease.amount}}")
                     }
-                    val costString = effectiveCost.toString()
+                    val costString = if (playForFree && effectiveCost.isEmpty()) "{0}" else effectiveCost.toString()
                     // Hama, the Bloodbender: the fixed alternative cost is a *waterbend* cost, so its
                     // whole generic can be paid by tapping artifacts/creatures. Fold the tap help into
                     // affordability (CR 701.67); the tap metadata is attached to the emitted actions
