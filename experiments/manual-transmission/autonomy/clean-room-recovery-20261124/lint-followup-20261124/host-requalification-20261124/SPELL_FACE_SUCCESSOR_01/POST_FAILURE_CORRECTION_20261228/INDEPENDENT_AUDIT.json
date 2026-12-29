@@ -1,0 +1,136 @@
+{
+  "schema": "manual-transmission/post-failure-independent-audit/v1",
+  "state": "PASS",
+  "receipt_commit": "9fb2d5ec5dd4451f6d57dd33bfceb33d3bae0493",
+  "readback_sha256": "8b9c94225ebe0f4311490de1f8269a6e70b282e57f25d459ab65ee2f7fdbae68",
+  "source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+  "source_bindings": 382,
+  "artifact_sha256": "39654788a9062cbdc7b3e6037a63b4859364ce49ff88ef8aecfad67f9df9f586",
+  "readiness": {
+    "errors": 0,
+    "failures": 0,
+    "flyway": 9,
+    "mockk": 11,
+    "passed": 20,
+    "rows": 20,
+    "skipped": 0
+  },
+  "raw_audit": {
+    "auditor_sha256": "f48978c55cab18803d291422e48c8cc52e69c5bc8341cf5d3cba3021880ce8da",
+    "auditor_source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+    "local_pass": false,
+    "result": {
+      "M01-surge-price": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 5,
+        "skips": 3
+      },
+      "M02-red-payment": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 20,
+        "skips": 18
+      },
+      "M03-paid-guard": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M04-other-filter": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M05-controller-filter": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M06-toughness": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M07-granted-haste": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M08-duration": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M09-intrinsic-haste": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M10-entity-only-exclusion": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 10,
+        "skips": 8
+      },
+      "M11-exclude-none": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 10,
+        "skips": 8
+      },
+      "M12-followed-origin": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 10,
+        "skips": 8
+      },
+      "M13-missing-choice": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 32,
+        "skips": 30
+      },
+      "M14-copy-choice": {
+        "executed": 2,
+        "failures": 1,
+        "rows": 20,
+        "skips": 18
+      },
+      "cards": {
+        "failures": 0,
+        "rows": 401,
+        "skips": 0
+      },
+      "client": {
+        "focused": 70,
+        "full": 841,
+        "typecheck": true
+      },
+      "normal": {
+        "failures": 0,
+        "rows": 67,
+        "skips": 0
+      },
+      "ordinary": {
+        "failures": 0,
+        "rows": 19447,
+        "skips": 43
+      },
+      "restored": {
+        "failures": 0,
+        "rows": 67,
+        "skips": 0
+      }
+    },
+    "state": "PASS"
+  },
+  "admitted": false
+}
