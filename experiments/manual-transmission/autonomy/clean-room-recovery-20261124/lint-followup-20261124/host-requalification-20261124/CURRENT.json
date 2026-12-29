@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-29T01:48:47.738602+00:00",
+  "updated_utc": "2026-12-29T01:52:52.159219+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -468,7 +468,7 @@
     }
   },
   "post_failure_qualification_20261228": {
-    "state": "QUALIFICATION_RESERVED",
+    "state": "ACTIVATION_OBSERVED",
     "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
@@ -476,9 +476,9 @@
     "prior_attempt_run": 50243601761,
     "hosted_activations_authorized": 1,
     "hosted_activation_reservations": 1,
-    "hosted_activations": 0,
-    "qualification_starts": 0,
-    "qualification_completions": 0,
+    "hosted_activations": 1,
+    "qualification_starts": null,
+    "qualification_completions": null,
     "admitted": false,
     "phase2_games": 0,
     "phase2_seeds": 0,
@@ -578,6 +578,15 @@
     "pre_dispatch": {
       "path": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/PRE_DISPATCH.json",
       "sha256": "0cebeccd92fb38dd6460f6d24f041c41264f855993bac2c72a5695bb5d32e16f"
+    },
+    "activation": {
+      "event": "c782a4f5817c6873a7650dc71a0b14b4f033c757",
+      "first_parent": "a6c0f967e956ffe8e143ba455fb11339e594c2d5",
+      "run_id": 52428453043,
+      "job_id": 162181694501,
+      "run_number": 1,
+      "attempt": 1,
+      "workflow_path": ".github/workflows/manual-candidate02-postfailure-20261228.yml"
     }
   }
 }
