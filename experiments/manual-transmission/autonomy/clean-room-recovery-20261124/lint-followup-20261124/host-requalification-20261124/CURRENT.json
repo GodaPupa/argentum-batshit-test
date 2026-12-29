@@ -8,9 +8,9 @@
   "charter_sha256": "5b4e30d8594b6c1e4a6d8f2ec2f4a0bdb0a6dba7e314e8deddffcad66b06f701",
   "base_checkpoint": "a6dd2a6d84a9b046a7f77ac426c5dcbe9bb47b76",
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
-  "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
+  "status": "CORRECTED_CANDIDATE_02_QUALIFIED_AND_ADMITTED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-29T05:52:47.125405+00:00",
+  "updated_utc": "2026-12-29T05:55:20.874429+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -107,7 +107,7 @@
       "6adbad91b90881918859ad0cba22b881"
     ]
   },
-  "admitted": false,
+  "admitted": true,
   "prior_consumed_attempts": {
     "lint_followup": {
       "preflight_reserved": 1,
@@ -468,7 +468,7 @@
     }
   },
   "post_failure_qualification_20261228": {
-    "state": "ORIGINAL_HOSTED_PASS_READBACK_VERIFIED_ADMISSION_PENDING",
+    "state": "CORRECTED_CANDIDATE_02_ADMITTED",
     "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
@@ -479,7 +479,7 @@
     "hosted_activations": 1,
     "qualification_starts": 1,
     "qualification_completions": 1,
-    "admitted": false,
+    "admitted": true,
     "phase2_games": 0,
     "phase2_seeds": 0,
     "source_freeze": {
@@ -1112,6 +1112,16 @@
         "uncompressed_bytes": 28349872
       },
       "zip_members_and_crc_verified": true
+    },
+    "admission": {
+      "state": "ADMITTED",
+      "path": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/ADMISSION.json",
+      "sha256": "7b4f4c248bb3e6071a14a475827ee4c3472ca4394a0735b69cb4255fdd417afa",
+      "source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+      "run_id": 52428453043,
+      "receipt_commit": "9fb2d5ec5dd4451f6d57dd33bfceb33d3bae0493",
+      "readback_commit": "f4c71a407bc305a89009616973031978f62a1024",
+      "scope": "Corrected Candidate 02 successor within the frozen qualification and audited capability boundaries"
     }
   }
 }

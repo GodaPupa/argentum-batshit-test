@@ -1,0 +1,67 @@
+{
+  "schema": "manual-transmission/candidate02-bounded-admission/v1",
+  "state": "ADMITTED",
+  "candidate_index": "02",
+  "scope": "Corrected Candidate 02 successor within the frozen qualification and audited capability boundaries",
+  "source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+  "source_tree": "5365872e0af4220c970682153fda9c2906610085",
+  "source_bindings": 382,
+  "predecessor": "dd29030c432e91018c88e693823a7bb46684d224",
+  "run_id": 52428453043,
+  "job_id": 162181694501,
+  "artifact_id": 18106869544,
+  "artifact_bytes": 10060994,
+  "artifact_sha256": "39654788a9062cbdc7b3e6037a63b4859364ce49ff88ef8aecfad67f9df9f586",
+  "receipt_commit": "9fb2d5ec5dd4451f6d57dd33bfceb33d3bae0493",
+  "independent_readback_publication": "f4c71a407bc305a89009616973031978f62a1024",
+  "first_readback_sha256": "8b9c94225ebe0f4311490de1f8269a6e70b282e57f25d459ab65ee2f7fdbae68",
+  "second_readback_sha256": "573fb6eb351993260a6c0ca0c17669cdb078f62a34f1b7b34000f95b45aac173",
+  "readiness": {
+    "errors": 0,
+    "failures": 0,
+    "flyway": 9,
+    "mockk": 11,
+    "passed": 20,
+    "rows": 20,
+    "skipped": 0
+  },
+  "compile_forms": 15,
+  "ordinary": {
+    "failures": 0,
+    "rows": 19447,
+    "skips": 43
+  },
+  "normal": {
+    "failures": 0,
+    "rows": 67,
+    "skips": 0
+  },
+  "restored": {
+    "failures": 0,
+    "rows": 67,
+    "skips": 0
+  },
+  "card_registry": {
+    "failures": 0,
+    "rows": 401,
+    "skips": 0
+  },
+  "mutation_witnesses_and_controls": 14,
+  "client": {
+    "focused": 70,
+    "full": 841,
+    "typecheck": true
+  },
+  "metadata_printing": "PASS",
+  "assay_all_rows_classified": true,
+  "assay_rows": 19,
+  "independent_raw_audit": "PASS",
+  "immutable_readback": "PASS",
+  "phase2_games": 0,
+  "phase2_seeds": 0,
+  "main_promotion": false,
+  "additional_hosted_attempts": 0,
+  "prior_failure_run": 50243601761,
+  "prior_failure_preserved": true,
+  "decided_utc": "2026-12-29T05:55:20.874216+00:00"
+}
