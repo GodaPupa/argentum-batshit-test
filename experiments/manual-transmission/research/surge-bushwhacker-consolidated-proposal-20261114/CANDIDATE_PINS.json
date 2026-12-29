@@ -834,8 +834,8 @@
       "bytes": 1988
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt": {
-      "sha256": "ddaaf22a2cb4c2a9a4f5af2ce4d7b870c4cdd8632b61275b1c5ce6e45ac7be4b",
-      "bytes": 163392
+      "sha256": "8267c819ce42aca6ce5bc57fa08f8bcd2c21f80adfc0e4fa9ca43a9ed7f5bfed",
+      "bytes": 163447
     },
     "rules-engine/src/main/kotlin/com/wingedsheep/engine/mechanics/mana/CostCalculator.kt": {
       "sha256": "599fa663eac4797ecdbdff0c05f3aa2f8c7dfeadfbd99e505decd1f35b8c0e63",
@@ -1528,6 +1528,10 @@
     "mtg-sets/2023/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/AdventureSpellFaceCostRegressionTest.kt": {
       "sha256": "f1bcd3430f4009aab22913896e690bccb3fa1ee12d60b7d724fd0a0dd85405ba",
       "bytes": 26122
+    },
+    "mtg-sets/2026/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/InsideInformationScenarioTest.kt": {
+      "sha256": "5dda8de8f69a2b1b272cd6a8333285222e336c3ab4c9cfaaa9472b345dfd89d4",
+      "bytes": 6514
     }
   },
   "workflow": {
@@ -1795,5 +1799,22 @@
     "historical_skips": 43,
     "qualification_limit": 1,
     "qualification_started": 0
+  },
+  "post_failure_successor": {
+    "state": "AUTHORIZED_SOURCE_CORRECTION",
+    "predecessor": "dd29030c432e91018c88e693823a7bb46684d224",
+    "authorization_commit": "e80a40645f1ff845dfddb5e3c74a2ff18914065e",
+    "candidate_index": "02",
+    "baseline_bindings": 381,
+    "binding_count": 382,
+    "changed_binding": "rules-engine/src/main/kotlin/com/wingedsheep/engine/legalactions/enumerators/CastFromZoneEnumerator.kt",
+    "added_binding": "mtg-sets/2026/tests/src/test/kotlin/com/wingedsheep/engine/scenarios/InsideInformationScenarioTest.kt",
+    "ordinary_baseline": 19429,
+    "prior_additive": 17,
+    "new_additive": 1,
+    "ordinary_total": 19447,
+    "historical_skips": 43,
+    "new_identity": "mtg-sets/2026/tests\tcom.wingedsheep.engine.scenarios.InsideInformationScenarioTest\ta free cast still displays and pays a mana tax as well as life",
+    "qualification_limit": 1
   }
 }
