@@ -1,0 +1,69 @@
+{
+  "state": "PASS",
+  "synthetic_only": true,
+  "formal_runs": 0,
+  "refs_updated": 0,
+  "receipt": {
+    "synthetic_setup_failure": true,
+    "receiver_state": "FAILED_OR_INCOMPLETE_ORIGINAL_PRESERVED",
+    "readback_state": "ORIGINAL_HOSTED_FAILURE_EVIDENCE_READBACK_VERIFIED",
+    "immutable_byte_readback": true,
+    "remote_observation": "SYNTHETIC",
+    "admitted": false
+  },
+  "success_receipt": {
+    "synthetic_only": true,
+    "receipt_state": "RAW_AUDIT_PASS_READBACK_PENDING",
+    "readback_state": "ORIGINAL_HOSTED_PASS_READBACK_VERIFIED_ADMISSION_PENDING",
+    "historical_raw_auditor": "PASS_ON_SYNTHETIC_REPORTS",
+    "ordinary": {
+      "rows": 19447,
+      "skips": 43,
+      "failures": 0
+    },
+    "admitted": false
+  },
+  "qualifier_reached_first_build": true,
+  "behavioral_commands": 0,
+  "real_historical_proofs": true,
+  "synthetic_readiness_with_real_auditor": true,
+  "source_bindings": 382,
+  "negative_controls": [
+    "duplicate_reservation",
+    "active_hosted_run",
+    "old_spent_attempt",
+    "wrong_candidate",
+    "wrong_source",
+    "old_authority_scope",
+    "changed_ordinary_total",
+    "changed_qualifier_hash",
+    "wrong_event_parent",
+    "wrong_run_attempt",
+    "activation_replay",
+    "receiver_run_id",
+    "receiver_job_id",
+    "receiver_workflow_blob",
+    "receiver_artifact_digest",
+    "receiver_run_number",
+    "receiver_attempt_id",
+    "wrong_original_bytes",
+    "readback_GITHUB_JOB.json_id",
+    "readback_GITHUB_RUN.json_run_number",
+    "readback_GITHUB_ARTIFACT.json_digest"
+  ],
+  "negative_count": 21,
+  "control_sha256": {
+    "authority_v3.py": "c3607ba60eb901d9418d6921d037696015b59123bc198bb8c50d8b42251aeb71",
+    "verify_dispatch_v3.py": "3cd70245bbde3c0bbf28b415cf6724f7ced2e7e438c5dca8b36009cf2da02457",
+    "qualify_v3.py": "a6039c488e1a5f03d5557bc477cbecb72cfc597e7e340bb4c600d82adf358f4d",
+    "hosted_runtime_v3.py": "901af0239ab52398d83162fac6762db1a76d508aaa70fbf05fb07ceabe85ce29",
+    "receive_v3.py": "4f734a2f7e466f54e81e79130702bebf0d73b48d67e8bbd61c8f525e731cfab6",
+    "immutable_readback_v3.py": "39fa0be0030560868860239d95affc1993e367f3f8c413574637ff36e1eb4666",
+    "qualification_ledger_v3.py": "321c4e8575b2632dda2101323c5f771f03f57dd76c4d3f1ecb5a218b72a4702f",
+    "receipt_ledger_v3.py": "2878607459a82d2fbc76b8d24923e392f74037c2c648305c468a00f53724a777",
+    "audit_v3.py": "a4e8612882edfb4d886cfd7aba219e716a1837d711dddffbaac1310c4702da01",
+    "INVENTORY_V3.json": "ce3ab5cbb3cdc248d8646cebd0f58e3d36d6d6a43e61ee209f52779f65d5e56f",
+    "READINESS_CONTRACT_V3.json": "5515157ee7bfd6f740ad0ed0b236ccbce3b854eafb16bc20caf26d390b4873ff",
+    "CI_ACTIVATION_V3.yml": "16a8932a118eaca5f41e3c4bd12f64f03e8aa997b7a50e4b82c36b10c5d286de"
+  }
+}

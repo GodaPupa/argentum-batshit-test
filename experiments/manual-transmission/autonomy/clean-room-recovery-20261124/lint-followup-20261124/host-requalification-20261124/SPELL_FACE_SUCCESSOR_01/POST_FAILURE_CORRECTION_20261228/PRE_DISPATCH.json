@@ -1,0 +1,75 @@
+{
+  "schema": "manual-transmission/post-failure-pre-dispatch/v1",
+  "state": "PASS",
+  "observed_utc": "2026-12-29T01:48:00.152968+00:00",
+  "source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+  "source_tree": "5365872e0af4220c970682153fda9c2906610085",
+  "validation": "6f7d5d7470d5220f672a358b77d5ecd8c86547dc",
+  "validation_tree": "b2311d1edb9027de5b1cb9c8561d8cb2335853ea",
+  "binding_count": 382,
+  "ordinary_total": 19447,
+  "historical_skips": 43,
+  "new_identity": "mtg-sets/2026/tests\tcom.wingedsheep.engine.scenarios.InsideInformationScenarioTest\ta free cast still displays and pays a mana tax as well as life",
+  "hosted_activations": 0,
+  "admitted": false,
+  "focused": {
+    "inside_information": 4,
+    "woe": 13,
+    "adventure": 17,
+    "surge": 20
+  },
+  "controls": {
+    "inventory": "PASS",
+    "historical_evidence": "PASS",
+    "source_integrity": "PASS",
+    "mutation_structure": "PASS",
+    "readiness_derivation": "PASS",
+    "control_rehearsal": "PASS"
+  },
+  "focused_xml": {
+    "InsideInformationScenarioTest": {
+      "tests": 4,
+      "sha256": "5f18c64fe0f6c491484108d1d34501a876a2661ea6fbc668ae181074f6e07894"
+    },
+    "WoeCardsBatch12ScenarioTest": {
+      "tests": 13,
+      "sha256": "475fc43b6278fd34a4cd80279829a270fdfdc1560dd5bcf90f47378d6582f568"
+    },
+    "AdventureSpellFaceCostRegressionTest": {
+      "tests": 17,
+      "sha256": "dc2fa3130daa3f2af59eaca2aa02dda1edd997bb53f0472bcfcfee3d208f85f7"
+    },
+    "SurgeCostCompositionTest": {
+      "tests": 20,
+      "sha256": "e3249fa4dab7ca614fdeb4041f4db50bc89210b34d90775ba237729db3eec484"
+    }
+  },
+  "ordinary_baseline": 19429,
+  "previous_additive": 17,
+  "new_additive": 1,
+  "ordinary_pass_required": 19404,
+  "mutation_witnesses": 14,
+  "mutation_behavioral_execution": "PENDING_FULL_HOSTED_QUALIFICATION",
+  "hosted_readiness": "REQUIRED_IN_SAME_DOCKER_CAPABLE_HOST_BEFORE_QUALIFICATION",
+  "prior_failure_run": 50243601761,
+  "prior_failure_immutable_readback": "VERIFIED",
+  "qualification_state": "NOT_STARTED",
+  "local_focused_tests_are_not_formal_acceptance": true,
+  "workflow_path": ".github/workflows/manual-candidate02-postfailure-20261228.yml",
+  "workflow_blob": "ed4c730f00b6825f4c09ae08a8491184ddf31e1d",
+  "control_sha256": {
+    "authority_v3.py": "c3607ba60eb901d9418d6921d037696015b59123bc198bb8c50d8b42251aeb71",
+    "verify_dispatch_v3.py": "3cd70245bbde3c0bbf28b415cf6724f7ced2e7e438c5dca8b36009cf2da02457",
+    "qualify_v3.py": "a6039c488e1a5f03d5557bc477cbecb72cfc597e7e340bb4c600d82adf358f4d",
+    "hosted_runtime_v3.py": "901af0239ab52398d83162fac6762db1a76d508aaa70fbf05fb07ceabe85ce29",
+    "receive_v3.py": "4f734a2f7e466f54e81e79130702bebf0d73b48d67e8bbd61c8f525e731cfab6",
+    "immutable_readback_v3.py": "39fa0be0030560868860239d95affc1993e367f3f8c413574637ff36e1eb4666",
+    "qualification_ledger_v3.py": "321c4e8575b2632dda2101323c5f771f03f57dd76c4d3f1ecb5a218b72a4702f",
+    "receipt_ledger_v3.py": "2878607459a82d2fbc76b8d24923e392f74037c2c648305c468a00f53724a777",
+    "audit_v3.py": "a4e8612882edfb4d886cfd7aba219e716a1837d711dddffbaac1310c4702da01",
+    "INVENTORY_V3.json": "ce3ab5cbb3cdc248d8646cebd0f58e3d36d6d6a43e61ee209f52779f65d5e56f",
+    "READINESS_CONTRACT_V3.json": "5515157ee7bfd6f740ad0ed0b236ccbce3b854eafb16bc20caf26d390b4873ff",
+    "CI_ACTIVATION_V3.yml": "16a8932a118eaca5f41e3c4bd12f64f03e8aa997b7a50e4b82c36b10c5d286de"
+  },
+  "provider_reconciliation_sha256": "d668eaf06d1b88e7a580ca5251b63eb62098167a8cc02e1029ded0765d7ad05f"
+}

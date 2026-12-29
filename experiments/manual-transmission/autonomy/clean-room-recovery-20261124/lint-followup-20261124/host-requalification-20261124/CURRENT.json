@@ -10,7 +10,7 @@
   "source_basis": "82ec335573572edfd2a2e4d734d2f0d81801139f",
   "status": "SPELL_FACE_SUCCESSOR_HOST_SETUP_FAILED_READBACK_VERIFIED",
   "owner": "manual-host-requalification-foreground-20261124",
-  "updated_utc": "2026-12-29T01:05:52.106Z",
+  "updated_utc": "2026-12-29T01:48:47.738602+00:00",
   "selected_plan": "B_HOSTED_ONCE",
   "execution_environment": "github_hosted",
   "local_pass": false,
@@ -468,19 +468,116 @@
     }
   },
   "post_failure_qualification_20261228": {
-    "state": "AUTHORIZED_PREPARATION",
+    "state": "QUALIFICATION_RESERVED",
     "attempt_id": "manual-host-requalification-20261124-01/post-failure-ci-20261228-01",
     "authorization": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/AUTHORIZATION.json",
     "reconciliation": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/RECONCILIATION.json",
     "predecessor": "dd29030c432e91018c88e693823a7bb46684d224",
     "prior_attempt_run": 50243601761,
     "hosted_activations_authorized": 1,
-    "hosted_activation_reservations": 0,
+    "hosted_activation_reservations": 1,
     "hosted_activations": 0,
     "qualification_starts": 0,
     "qualification_completions": 0,
     "admitted": false,
     "phase2_games": 0,
-    "phase2_seeds": 0
+    "phase2_seeds": 0,
+    "source_freeze": {
+      "source": "7b3af13f2b866d37d9f7c5bcec0babb1c4c0095a",
+      "source_tree": "5365872e0af4220c970682153fda9c2906610085",
+      "source_basis": "dd29030c432e91018c88e693823a7bb46684d224",
+      "candidate_index": "02",
+      "binding_count": 382,
+      "candidate_pins_blob": "3209435242f85408ecf0bfbc80215735fe7f629f",
+      "inventory_sha256": "ce3ab5cbb3cdc248d8646cebd0f58e3d36d6d6a43e61ee209f52779f65d5e56f",
+      "authorization_sha256": "0aa684b36d6e90950b2dd6cee81be1f61d237cd26197aad5be918dc4a054ccfc",
+      "ordinary_total": 19447,
+      "ordinary_skips": 43,
+      "new_identity": "mtg-sets/2026/tests\tcom.wingedsheep.engine.scenarios.InsideInformationScenarioTest\ta free cast still displays and pays a mana tax as well as life",
+      "validation": "6f7d5d7470d5220f672a358b77d5ecd8c86547dc",
+      "validation_tree": "b2311d1edb9027de5b1cb9c8561d8cb2335853ea",
+      "workflow_path": ".github/workflows/manual-candidate02-postfailure-20261228.yml",
+      "workflow_blob": "ed4c730f00b6825f4c09ae08a8491184ddf31e1d",
+      "workflow_sha256": "16a8932a118eaca5f41e3c4bd12f64f03e8aa997b7a50e4b82c36b10c5d286de",
+      "source_freeze_sha256": "e7c616aa5b5ba3604b492884c0a5adc3a08071023345feb3a914e04b37f04f44",
+      "run_number": 1,
+      "control_files": {
+        "authority_v3.py": {
+          "sha256": "c3607ba60eb901d9418d6921d037696015b59123bc198bb8c50d8b42251aeb71",
+          "blob": "65ad4eef64692efbeb0618e1890baf29f19802f7"
+        },
+        "verify_dispatch_v3.py": {
+          "sha256": "3cd70245bbde3c0bbf28b415cf6724f7ced2e7e438c5dca8b36009cf2da02457",
+          "blob": "275cf799e0d0cf64c3e83d74210baa763121e03d"
+        },
+        "qualify_v3.py": {
+          "sha256": "a6039c488e1a5f03d5557bc477cbecb72cfc597e7e340bb4c600d82adf358f4d",
+          "blob": "15690751ebeae9918383af91c98d552997548bfd"
+        },
+        "hosted_runtime_v3.py": {
+          "sha256": "901af0239ab52398d83162fac6762db1a76d508aaa70fbf05fb07ceabe85ce29",
+          "blob": "e6310c7a6a3afffdedfb995caf54f8734397032e"
+        },
+        "receive_v3.py": {
+          "sha256": "4f734a2f7e466f54e81e79130702bebf0d73b48d67e8bbd61c8f525e731cfab6",
+          "blob": "7e4d37a52514615110f1a8b87baa982042acad2f"
+        },
+        "immutable_readback_v3.py": {
+          "sha256": "39fa0be0030560868860239d95affc1993e367f3f8c413574637ff36e1eb4666",
+          "blob": "9cffd2e3e2fa9ef6c609a4f1c15e877173d73257"
+        },
+        "qualification_ledger_v3.py": {
+          "sha256": "321c4e8575b2632dda2101323c5f771f03f57dd76c4d3f1ecb5a218b72a4702f",
+          "blob": "3ca40658987594aaf181484fd7a16590d9e8a552"
+        },
+        "receipt_ledger_v3.py": {
+          "sha256": "2878607459a82d2fbc76b8d24923e392f74037c2c648305c468a00f53724a777",
+          "blob": "4551cbe179edcef8928e4084af2c056ce32d49ef"
+        },
+        "audit_v3.py": {
+          "sha256": "a4e8612882edfb4d886cfd7aba219e716a1837d711dddffbaac1310c4702da01",
+          "blob": "ecb95eb7f7e9f0d20f0e6f96b7e074f84ae6d53d"
+        },
+        "INVENTORY_V3.json": {
+          "sha256": "ce3ab5cbb3cdc248d8646cebd0f58e3d36d6d6a43e61ee209f52779f65d5e56f",
+          "blob": "731f68a7fc22ef0384b34a850a000f1bb1052ac6"
+        },
+        "READINESS_CONTRACT_V3.json": {
+          "sha256": "5515157ee7bfd6f740ad0ed0b236ccbce3b854eafb16bc20caf26d390b4873ff",
+          "blob": "02b24c33fe049dd2dd287577f4b0159f5b93b861"
+        },
+        "CI_ACTIVATION_V3.yml": {
+          "sha256": "16a8932a118eaca5f41e3c4bd12f64f03e8aa997b7a50e4b82c36b10c5d286de",
+          "blob": "ed4c730f00b6825f4c09ae08a8491184ddf31e1d"
+        }
+      },
+      "readiness_contract_sha256": "5515157ee7bfd6f740ad0ed0b236ccbce3b854eafb16bc20caf26d390b4873ff",
+      "readiness_helper_sha256": "901af0239ab52398d83162fac6762db1a76d508aaa70fbf05fb07ceabe85ce29"
+    },
+    "control_rehearsal": {
+      "state": "PASS",
+      "synthetic_only": true,
+      "formal_runs": 0,
+      "control_sha256": {
+        "authority_v3.py": "c3607ba60eb901d9418d6921d037696015b59123bc198bb8c50d8b42251aeb71",
+        "verify_dispatch_v3.py": "3cd70245bbde3c0bbf28b415cf6724f7ced2e7e438c5dca8b36009cf2da02457",
+        "qualify_v3.py": "a6039c488e1a5f03d5557bc477cbecb72cfc597e7e340bb4c600d82adf358f4d",
+        "hosted_runtime_v3.py": "901af0239ab52398d83162fac6762db1a76d508aaa70fbf05fb07ceabe85ce29",
+        "receive_v3.py": "4f734a2f7e466f54e81e79130702bebf0d73b48d67e8bbd61c8f525e731cfab6",
+        "immutable_readback_v3.py": "39fa0be0030560868860239d95affc1993e367f3f8c413574637ff36e1eb4666",
+        "qualification_ledger_v3.py": "321c4e8575b2632dda2101323c5f771f03f57dd76c4d3f1ecb5a218b72a4702f",
+        "receipt_ledger_v3.py": "2878607459a82d2fbc76b8d24923e392f74037c2c648305c468a00f53724a777",
+        "audit_v3.py": "a4e8612882edfb4d886cfd7aba219e716a1837d711dddffbaac1310c4702da01",
+        "INVENTORY_V3.json": "ce3ab5cbb3cdc248d8646cebd0f58e3d36d6d6a43e61ee209f52779f65d5e56f",
+        "READINESS_CONTRACT_V3.json": "5515157ee7bfd6f740ad0ed0b236ccbce3b854eafb16bc20caf26d390b4873ff",
+        "CI_ACTIVATION_V3.yml": "16a8932a118eaca5f41e3c4bd12f64f03e8aa997b7a50e4b82c36b10c5d286de"
+      },
+      "evidence_path": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/DEVELOPMENT_VALIDATION_01/SYNTHETIC_CONTROL_REHEARSAL.json",
+      "evidence_sha256": "2a235722c391f0d982438eec499257bec4a755388eefd2ccf844bd61853eb930"
+    },
+    "pre_dispatch": {
+      "path": "experiments/manual-transmission/autonomy/clean-room-recovery-20261124/lint-followup-20261124/host-requalification-20261124/SPELL_FACE_SUCCESSOR_01/POST_FAILURE_CORRECTION_20261228/PRE_DISPATCH.json",
+      "sha256": "0cebeccd92fb38dd6460f6d24f041c41264f855993bac2c72a5695bb5d32e16f"
+    }
   }
 }
